@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Aya
+GenericName=School Platform
+Comment=Teach. Learn. Manage.
+Exec=flutter_aya
+Icon=aya
+Terminal=false
+Categories=Education;Office;
+StartupWMClass=app.shamik.aya

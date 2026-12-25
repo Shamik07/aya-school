@@ -311,6 +311,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ../../dist
+          cp linux/runner/assets/aya.png build/linux/x64/release/bundle/aya.png
+          cp linux/runner/assets/aya.desktop build/linux/x64/release/bundle/aya.desktop
           versioned="../../dist/aya-linux-x64-${RELEASE_VERSION}.tar.gz"
           tar -C build/linux/x64/release/bundle -czf "$versioned" .
           cp "$versioned" "../../dist/aya-linux-x64.tar.gz"

@@ -6,22 +6,106 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Aya School — open-source school platform. Teach. Learn. Manage.">
-  <meta name="theme-color" content="#1F362B">
+  <meta name="theme-color" content="#F5EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141715" media="(prefers-color-scheme: dark)">
   <meta name="referrer" content="no-referrer">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aya School — Teach. Learn. Manage.">
+  <meta property="og:description" content="Open-source school platform. Attendance, fees, grades, records, and parent updates in one calm app.">
+  <meta property="og:image" content="https://aya.shamik.app/brand/aya-school-og-1280x640.png">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Aya School">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aya">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
   <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <title>Aya School — Teach. Learn. Manage.</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #F5EFE6;
+      color: #1F362B;
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        background-color: #141715;
+        color: #F5EFE6;
+      }
+      #aya-splash-sub { color: #A3C2B0 !important; }
+      #aya-splash-crest {
+        box-shadow: 0 0 0 1px rgba(216, 165, 117, 0.30);
+        border-radius: 17px;
+      }
+    }
+    #aya-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background-color: inherit;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: opacity 220ms ease-out;
+    }
+    #aya-splash.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #aya-splash-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    #aya-splash-sub {
+      margin-top: -10px;
+      font-size: 13px;
+      color: #5C554D;
+    }
+  </style>
 </head>
 <body>
+  <div id="aya-splash" aria-label="Loading Aya School">
+    <svg id="aya-splash-crest" xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 72 72" fill="none" role="img" aria-hidden="true">
+      <rect width="72" height="72" rx="16" fill="#1F362B"/>
+      <path d="M14 5H58C58 9.5 62.5 14 67 14V58C62.5 58 58 62.5 58 67H14C14 62.5 9.5 58 5 58V14C9.5 14 14 9.5 14 5Z" stroke="#D8A575" stroke-width="1.8" fill="none"/>
+      <g stroke="#F5EFE6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <rect x="27" y="27" width="18" height="18" rx="3" transform="rotate(45 36 36)"/>
+        <path d="M36 14C39.5 14 41.5 17 39.5 20.5L26 34C22.5 37.5 22.5 34.5 26 38L39.5 51.5C41.5 55 39.5 58 36 58C32.5 58 30.5 55 32.5 51.5L46 38C49.5 34.5 49.5 37.5 46 34L32.5 20.5C30.5 17 32.5 14 36 14Z"/>
+        <path d="M14 36C14 32.5 17 30.5 20.5 32.5L34 46C37.5 49.5 34.5 49.5 38 46L51.5 32.5C55 30.5 58 32.5 58 36C58 39.5 55 41.5 51.5 39.5L38 26C34.5 22.5 37.5 22.5 34 26L20.5 39.5C17 41.5 14 39.5 14 36Z"/>
+      </g>
+      <g fill="#D8A575">
+        <circle cx="36" cy="36" r="2.1"/>
+        <circle cx="36" cy="18.5" r="1.7"/>
+        <circle cx="36" cy="53.5" r="1.7"/>
+        <circle cx="18.5" cy="36" r="1.7"/>
+        <circle cx="53.5" cy="36" r="1.7"/>
+      </g>
+    </svg>
+    <div id="aya-splash-title">Aya School</div>
+    <div id="aya-splash-sub">Teach. Learn. Manage.</div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('aya-splash');
+      if (!el) return;
+      el.classList.add('is-hidden');
+      setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 260);
+    }, { once: true });
+  </script>
   <script>
     (function () {
       try {

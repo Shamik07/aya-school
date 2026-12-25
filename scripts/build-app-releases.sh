@@ -211,6 +211,8 @@ build_linux_native() {
   [[ -d "$bundle_dir" ]] || die "Expected Linux bundle not found at ${bundle_dir}"
 
   mkdir -p "$OUT_DIR"
+  command cp -f "${FLUTTER_DIR}/linux/runner/assets/aya.png" "${bundle_dir}/aya.png"
+  command cp -f "${FLUTTER_DIR}/linux/runner/assets/aya.desktop" "${bundle_dir}/aya.desktop"
   tar -C "$bundle_dir" -czf "$archive_path" .
   command cp -f "$archive_path" "$stable_archive"
   log "Created ${archive_path} and ${stable_archive}"
