@@ -255,9 +255,10 @@ export function App() {
             <ThemeToggle />
             <a
               href={`${DEMO_BASE_URL}principal`}
-              className="hidden items-center gap-1.5 rounded-md bg-[var(--cta-bg)] px-4 py-2 text-[13px] font-semibold text-[var(--cta-fg)] transition-opacity hover:opacity-90 sm:inline-flex"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--cta-bg)] px-3 py-2 text-[13px] font-semibold text-[var(--cta-fg)] transition-opacity hover:opacity-90 sm:px-4"
             >
-              <span>Try Live Demo</span>
+              <span className="sm:hidden">Demo</span>
+              <span className="hidden sm:inline">Try Live Demo</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
