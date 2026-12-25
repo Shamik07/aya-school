@@ -18,7 +18,7 @@ final class AppConfig
         public readonly string $authSecret,
         public readonly int $sessionTtlSeconds,
         public readonly array $allowedOrigins,
-        public readonly string $appVersion = '1.0.1',
+        public readonly string $appVersion = '1.0.2',
         public readonly string $dmsStorageDriver = 'local',
         public readonly string $dmsLocalRoot = '/var/lib/aya/dms',
         public readonly int $dmsMaxUploadBytes = 10485760,
