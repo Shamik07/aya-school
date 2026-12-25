@@ -43,9 +43,11 @@ For hands-off VM provisioning, see [`CLOUD_PROVIDERS.md`](https://github.com/Sha
 git clone https://github.com/Shamik07/aya-school.git
 cd aya-school/deploy/self-host
 ./setup.sh --ghcr
+# Or pass --domain to configure HTTPS, AYA_PUBLIC_BASE_URL, and CORS in one command:
+./setup.sh --ghcr --domain aya.myschool.edu.in
 ```
 
-Pulls multi-arch (`amd64` + `arm64`) `ghcr.io/shamik07/aya-php` and `ghcr.io/shamik07/aya-gateway` (with the same-origin Flutter Web UI bundled at `/app/`).
+Pulls multi-arch (`amd64` + `arm64`) `ghcr.io/shamik07/aya-php` and `ghcr.io/shamik07/aya-gateway` (with the same-origin Flutter Web UI bundled at `/app/`). Pin a release tag with `AYA_IMAGE_TAG` in `.env` (defaults to `latest`).
 
 > **First-release GHCR note:** When GHCR packages (`aya-php`, `aya-gateway`) are first published, GitHub marks them **Private** by default. Repository maintainers must switch both packages to **Public** in GitHub Package Settings before `./setup.sh --ghcr` can pull unauthenticated.
 
@@ -62,7 +64,7 @@ cd aya-school/deploy/self-host
 3. Creates `deploy/self-host/web/` and `deploy/self-host/certs/`, starts MySQL 8.4, PHP 8.4-FPM, and Caddy, and runs pending migrations.
 4. Prints your health check URL (`http://localhost/api/v1/health` by default).
 
-> **Evaluation demo warning (`--with-demo`):** Pass `--with-demo` **only** on throwaway test servers. It sets `AYA_SEED_DEMO=true` before initial database creation, seeding synthetic `Aya Demo Academy` accounts (including `founder.main@aya.example.test` / `AyaDemo!2026`). Flipping `AYA_SEED_DEMO=false` later does **not** delete already-seeded demo accounts.
+> **Evaluation demo warning (`--with-demo`):** Pass `AYA_ENV=staging ./setup.sh --with-demo` (or `--allow-prod-demo` to override the production guard) **only** on throwaway test servers. It sets `AYA_SEED_DEMO=true` before initial database creation, seeding synthetic `Aya Demo Academy` accounts (including `founder.main@aya.example.test` / `AyaDemo!2026`). Flipping `AYA_SEED_DEMO=false` later does **not** delete already-seeded demo accounts.
 
 ### Option C: External Managed MySQL 8.4 (RDS / Cloud SQL / Azure MySQL)
 
@@ -75,7 +77,7 @@ cd aya-school/deploy/self-host
    *(Supported modes: `disabled`, `preferred`, `required`, `verify_ca`, `verify_identity`. Both `verify_ca` and `verify_identity` require a readable `AYA_DB_SSL_CA` file.)*
 3. Start Aya:
    ```bash
-   ./setup.sh --ghcr --external-db   # or ./setup.sh --external-db
+   ./setup.sh --ghcr --external-db --domain aya.myschool.edu.in   # or ./setup.sh --external-db
    ```
 4. If the managed database is empty, load the baseline schema **first** and then apply migrations:
    ```bash
@@ -126,21 +128,20 @@ cd aya-school/deploy/self-host
 
 ## Day-1 Onboarding (`AYA_SEED_DEMO=false`)
 
-When `AYA_SEED_DEMO=false` (the production default), the database starts with **zero schools and zero users**. Public self-registration only creates pending user requests for an existing `school_id`, so bootstrap your first school and initial `school_admin` once before signing in:
+When `AYA_SEED_DEMO=false` (the production default), the database starts with **zero schools and zero users**. Public self-registration only creates pending adult requests for an existing `school_id`, so bootstrap your first school and initial `school_admin` once before signing in:
 
-1. Generate a bcrypt password hash using the running `php` container:
-   ```bash
-   docker compose exec -T php php -r 'echo password_hash("CHANGE_ME_STRONG_PASSWORD", PASSWORD_BCRYPT) . "\n";'
-   ```
-2. Replace the school/admin placeholders and run the transactional SQL bootstrap inside a **single-quoted `<<'SQL'` heredoc** (so bash does not expand `$2y$` in the bcrypt hash). Full SQL template is in [`deploy/self-host/README.md`](https://github.com/Shamik07/aya-school/blob/main/deploy/self-host/README.md#day-1-onboarding-aya_seed_demofalse).
-3. Sign in at `https://aya.myschool.edu.in/app/` with `admin@myschool.edu.in` and your chosen password.
+```bash
+./bootstrap-school.sh
+```
+
+`./bootstrap-school.sh` prompts for your school name, short code, admin details, and password (hidden input), creates your first school and `school_admin` atomically via the running `php` container (supports both bundled MySQL and `--external-db` with TLS), and prints your sign-in URL and **School Connect QR** link. For non-interactive flags or the raw SQL fallback, see [`deploy/self-host/README.md`](https://github.com/Shamik07/aya-school/blob/main/deploy/self-host/README.md#day-1-onboarding-aya_seed_demofalse).
 
 ## Connecting Web, Desktop, Android & iOS Clients
 
 Anyone in your school can connect from Aya's shared **Web (`https://aya.shamik.app/app/`), Desktop (macOS/Linux/Windows), Android, or iOS** apps without rebuilding clients:
 
-1. **Web app:** Open `https://aya.shamik.app/app/?server=https://aya.myschool.edu.in` (printed automatically by `./setup.sh`), or tap **School server** on the Sign-In screen (or **Settings -> Server & Connected Devices**). Ensure `https://aya.shamik.app` is in `AYA_ALLOWED_ORIGINS`.
-2. **Android, iOS & Desktop apps:** Scan the **School Connect QR** (`https://aya.shamik.app/app/?server=...` or `aya://connect?server=...`), paste the connect link, or enter `https://aya.myschool.edu.in` under **School server**.
+1. **Web app:** Open `https://aya.shamik.app/app/?server=https://aya.myschool.edu.in` (printed automatically by `./setup.sh` and `./bootstrap-school.sh`), tap **Scan School QR or Pairing Code** on the Sign-In screen, or use **School server** (**Settings -> Server & Connected Devices**). Ensure `https://aya.shamik.app` is in `AYA_ALLOWED_ORIGINS`.
+2. **Android, iOS & Desktop apps:** Tap **Scan School QR or Pairing Code** on Sign-In to scan your **School Connect QR** (`https://aya.shamik.app/app/?server=...` or `aya://connect?server=...`), paste the connect link, or enter `https://aya.myschool.edu.in` under **School server**.
 
 ### School Connect QR vs One-Time Login QR
 
@@ -161,3 +162,19 @@ git pull
 `./export-school.sh` creates a timestamped `./exports/aya-export-YYYYMMDD-HHMMSS.tar.gz` containing `database.sql`, `dms.tar.gz`, and a `.sha256` checksum file compatible with `./restore-school.sh`.
 
 > **External DB & S3 backup note:** When using `--external-db` or `AYA_DMS_STORAGE_DRIVER=s3`, use `mysqldump -h "$AYA_DB_HOST"` (or cloud RDS/Cloud SQL snapshots) plus bucket versioning / `rclone` backups.
+
+## Optional `aya` CLI
+
+For faster diagnostics, health checks, OpenAPI discovery, and an interactive status dashboard, install the optional single-binary `aya` CLI:
+
+```bash
+curl -fsSL https://aya.shamik.app/install.sh | sh
+
+aya doctor --dir .
+aya health --url https://aya.myschool.edu.in
+aya up --dir . --ghcr --domain aya.myschool.edu.in
+aya api list --tag Attendance
+aya tui --url https://aya.myschool.edu.in
+```
+
+Pass `--json` to any non-TUI command for pure machine-readable output.

@@ -33,18 +33,18 @@ describe('Aya School landing page', () => {
 
     const mobileNav = screen.getByRole('navigation', { name: /mobile sections/i })
     expect(within(mobileNav).getByRole('link', { name: 'Features' }).getAttribute('href')).toBe(
-      '#features',
+      '/#features',
     )
     expect(within(mobileNav).getByRole('link', { name: 'Roles' }).getAttribute('href')).toBe(
-      '#roles',
+      '/#roles',
     )
     expect(within(mobileNav).getByRole('link', { name: 'Download' }).getAttribute('href')).toBe(
-      '#download',
+      '/#download',
     )
     expect(within(mobileNav).getByRole('link', { name: 'Pricing' }).getAttribute('href')).toBe(
-      '#pricing',
+      '/#pricing',
     )
-    expect(within(mobileNav).getByRole('link', { name: 'FAQ' }).getAttribute('href')).toBe('#faq')
+    expect(within(mobileNav).getByRole('link', { name: 'FAQ' }).getAttribute('href')).toBe('/#faq')
 
     expect(PILLARS).toHaveLength(6)
     for (const pillar of PILLARS) {

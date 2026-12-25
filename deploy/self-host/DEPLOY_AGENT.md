@@ -11,6 +11,16 @@ Deploy a single, self-contained **Aya-in-a-Box** instance serving:
 
 Do **not** rewrite Aya into Kubernetes, Lambda, Cloud Run, App Service, or Terraform modules. A school of up to 2,000 students runs cleanly on one small Ubuntu VM.
 
+## Fast Path (5 Steps)
+
+1. **Ask missing inputs once** (cloud provider / SSH host, domain name, bundled vs managed MySQL, demo seed yes/no).
+2. **Provision one Ubuntu 24.04 VM** (2 GB RAM recommended; open TCP `22`, `80`, `443` only — never `3306`) and install Docker.
+3. **Start Aya:** `cd /opt/aya/deploy/self-host && sg docker -c './setup.sh --ghcr --domain <DOMAIN>'` (omit `--domain` for initial local/IP testing).
+4. **Bootstrap first school & admin:** Pipe password to `./bootstrap-school.sh --password-stdin` (skip only for throwaway `--with-demo` evaluation servers).
+5. **Verify & hand back:** Confirm `https://<DOMAIN>/api/v1/health` (`"status":"ok"`) and `/app/` (`HTTP 200`), then return the sign-in URL and **School Connect QR** link.
+
+Detailed steps and cloud-provider edge cases follow below.
+
 ## Required Inputs (Ask the Human Once If Missing)
 
 1. Target cloud provider (and confirm their CLI is authenticated, or SSH host/key for an existing VPS).
@@ -176,7 +186,24 @@ Pass criteria:
 
 ## Step 7: Day-1 Post-Deploy Onboarding (`AYA_SEED_DEMO=false`)
 
-When `AYA_SEED_DEMO=false`, the database starts with **zero schools and zero users**. Public self-registration (`POST /api/v1/auth/register`) only creates pending user requests against an existing `school_id` awaiting `school_admin`/`principal` approval (`aya_registration_requests`), so you must bootstrap the first school and initial `school_admin` once before logging in.
+When `AYA_SEED_DEMO=false`, the database starts with **zero schools and zero users**. Public self-registration (`POST /api/v1/auth/register`) only creates pending adult requests against an existing `school_id` awaiting `school_admin`/`principal` approval (`aya_registration_requests`), so bootstrap the first school and initial `school_admin` once before logging in.
+
+### Preferred (Automated / Zero-Quoting-Risk): `./bootstrap-school.sh`
+
+Run `./bootstrap-school.sh` non-interactively with `--password-stdin` (reads the password from stdin so it never appears in process args, executes an atomic parameterized PDO transaction inside the `php` container, and works for both bundled MySQL and `--external-db` with TLS):
+
+```bash
+printf '%s\n' "$ADMIN_PASSWORD" | ./bootstrap-school.sh \
+  --school "My Aya School" \
+  --abb "MAS" \
+  --address "School Address" \
+  --admin-name "School Admin" \
+  --email "admin@myschool.edu.in" \
+  --phone "+910000000101" \
+  --password-stdin
+```
+
+### Fallback (Manual SQL)
 
 1. Generate a bcrypt password hash using the running `php` container:
    ```bash

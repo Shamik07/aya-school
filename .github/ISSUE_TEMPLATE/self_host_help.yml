@@ -1,0 +1,30 @@
+name: Self-Host Setup Issue
+description: Report a reproducible problem with deploy/self-host/
+labels: ["self-host", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For general how-to or deployment questions, please ask in **GitHub Discussions** (`Self-Hosting & Setup`) first so other self-hosters can help and find the answer.
+  - type: input
+    id: host_env
+    attributes:
+      label: Host OS, Docker version, and RAM
+      placeholder: "e.g., Debian 12, Docker 27.3, 2 GB RAM"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Command run & redacted logs
+      description: Paste the exact command and relevant error output with secrets/IPs removed.
+      render: shell
+    validations:
+      required: true
+  - type: checkboxes
+    id: secrets
+    attributes:
+      label: Secrets & PII check
+      options:
+        - label: I confirm I have removed all passwords, `.env` values, tokens, domains, and real school/student data from these logs.
+          required: true

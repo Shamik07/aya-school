@@ -2,6 +2,16 @@
 
 Read [GEMINI.md](GEMINI.md) for the full directory map, hosted vs self-hosted model, and commands, [MATRIX.md](docs/project/MATRIX.md) for stack parity, and [TRACKER.md](docs/project/TRACKER.md) for decisions and progress.
 
+## Quick Routing for AI Agents (KISS)
+
+Pick the one path that matches your task and execute it linearly:
+
+- **Deploy / Self-Host for a School:** Read [`deploy/self-host/DEPLOY_AGENT.md`](deploy/self-host/DEPLOY_AGENT.md) and run:
+  `./setup.sh --ghcr --domain <DOMAIN>` -> `./bootstrap-school.sh` -> verify `https://<DOMAIN>/api/v1/health` and `/app/`.
+  Do **not** rewrite Aya into Kubernetes/Terraform/serverless, and do **not** touch reference ports (`rust`, `fastapi`, `react`, `postgres`).
+- **Local Throwaway Evaluation:** `cd deploy/self-host && AYA_ENV=staging ./setup.sh --ghcr --with-demo` (seeds synthetic `Aya Demo Academy` only; never use on production school data).
+- **Develop / Fix Bugs / PRs:** The live production stack is `stacks/backend/php/`, `stacks/db/mysql/`, `stacks/flutter/`, `site/`, and `docs-portal/`. Run `make check` before finishing.
+
 ## Architecture & Product Rules
 
 1. **Full-Stack Polyglot Monorepo (Zero "Classic vs Modern" Split):**

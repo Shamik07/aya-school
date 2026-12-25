@@ -1,25 +1,43 @@
 # Aya School — Teach. Learn. Manage.
 
-> Open-source school platform connecting principals, teachers, parents, students, and school office staff. Built for Indian schools, free to self-host forever (`AGPL-3.0-only`), and available hosted at cost.
+> Open-source school platform connecting principals, teachers, parents, students, and school office staff. Built for Indian schools, free to self-host forever (`AGPL-3.0-only`), and available hosted at cost (`v1.0.1`).
 
-## Live Links
+## Live Architecture Counts
+- Live release: `app-v1.0.1` (`https://github.com/Shamik07/aya-school/releases/latest`)
+- OpenAPI 3.1 contract: `231` paths / `407` operations (`spec/openapi/aya-v1.yaml`)
+- PHP 8.4 Slim 4 backend: `419` registered route handlers
+- MySQL 8.4 LTS schema: `384` total tables (`330` baseline + `54` across `12` migrations `001..012`)
+- Live production stack: `PHP 8.4 + MySQL 8.4 + Flutter` (`rust`, `fastapi`, `react`, `postgres` are scaffolded reference ports)
+
+## Fastest Path for AI Agents (KISS — Deploy & Configure Aya)
+Do not rewrite Aya into Kubernetes, Terraform, or serverless. Run these 3 steps on one Ubuntu 24.04 VM (1–2 GB RAM, open ports `22/80/443`, never `3306`):
+1. `git clone --depth 1 https://github.com/Shamik07/aya-school.git /opt/aya && cd /opt/aya/deploy/self-host && sg docker -c './setup.sh --ghcr --domain <DOMAIN>'`
+2. Pipe the initial admin password into `./bootstrap-school.sh --password-stdin` (creates first school + `school_admin` atomically and prints the reusable School Connect QR link).
+3. Verify `https://<DOMAIN>/api/v1/health` returns `"status":"ok"` and `https://<DOMAIN>/app/` returns HTTP `200`.
+
+Agent & operator docs:
+- Agent deployment runbook (AWS, GCP, Azure, Oracle Cloud, DigitalOcean, Hetzner): https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/DEPLOY_AGENT.md
+- Cloud provider CLI cheatsheet (`aws`, `gcloud`, `az`, `oci`, `doctl`): https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/CLOUD_PROVIDERS.md
+- Self-host & BYO-cloud guide: https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/README.md
+- Day-1 school & admin bootstrap script: https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/bootstrap-school.sh
+- Cloud-init VM bootstrap: https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/cloud-init.yaml
+
+## Live Links & Demo (Zero Sign-Up, Synthetic Data, Resets 03:30 IST)
 - Product site: https://aya.shamik.app
 - Documentation portal: https://docs.aya.shamik.app
 - Docs llms.txt: https://docs.aya.shamik.app/llms.txt
 - Interactive API reference: https://docs.aya.shamik.app/api-reference/
-- Live demo (synthetic data, resets nightly at 03:30 IST): https://aya.shamik.app/app/?demo=principal
+- Demo roles: [Principal](https://aya.shamik.app/app/?demo=principal) | [Teacher](https://aya.shamik.app/app/?demo=teacher) | [Parent](https://aya.shamik.app/app/?demo=parent) | [Student](https://aya.shamik.app/app/?demo=student) | [Young Kids OS](https://aya.shamik.app/app/?demo=kids)
+- Desktop, Android APK & Web releases: https://github.com/Shamik07/aya-school/releases/latest
 - Source repository: https://github.com/Shamik07/aya-school
 
-## Deploy Aya School (For Humans & AI Agents)
-- Agent deployment runbook (AWS, GCP, Azure, Oracle Cloud, DigitalOcean, Hetzner): https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/DEPLOY_AGENT.md
-- Cloud provider CLI cheatsheet (`aws`, `gcloud`, `az`, `oci`, `doctl`): https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/CLOUD_PROVIDERS.md
-- Self-host & BYO-cloud guide: https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/README.md
-- Cloud-init VM bootstrap: https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/cloud-init.yaml
-- Aya CLI installer (macOS/Linux): `curl -fsSL https://aya.shamik.app/install.sh | sh` (Windows: `irm https://aya.shamik.app/install.ps1 | iex`)
-- Docker Compose (single 1-2 GB RAM Ubuntu VM, 768 MiB cap): `deploy/self-host/compose.yaml` (`./setup.sh --ghcr` for fast pre-built multi-arch images, `--external-db` for RDS / Cloud SQL / Azure MySQL)
+## Optional `aya` CLI
+- Install from source today: `cargo install --path tools/aya-cli --locked`
+- Pre-built installer scripts (once an `aya-cli-v*` release tag is published): `curl -fsSL https://aya.shamik.app/install.sh | sh` (Windows: `irm https://aya.shamik.app/install.ps1 | iex`)
 
 ## Core Specs & Policies
 - OpenAPI 3.1 contract: https://raw.githubusercontent.com/Shamik07/aya-school/main/spec/openapi/aya-v1.yaml
 - Hosting, free seats, and open books: https://raw.githubusercontent.com/Shamik07/aya-school/main/docs/project/SERVICES.md
 - Licensing (`AGPL-3.0-only` apps/deploy, `Apache-2.0` spec): https://raw.githubusercontent.com/Shamik07/aya-school/main/docs/legal/LICENSING.md
 - DPDP Act 2023 School DPA & privacy: https://raw.githubusercontent.com/Shamik07/aya-school/main/docs/legal/SCHOOL_DPA_AND_PRIVACY.md
+- Incident & breach runbook (CERT-In 6h / DPDP 72h): https://raw.githubusercontent.com/Shamik07/aya-school/main/docs/legal/BREACH_RUNBOOK.md

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & Self-Hosting Help
+    url: https://github.com/Shamik07/aya-school/discussions
+    about: Ask setup, school onboarding, and usage questions in GitHub Discussions.
+  - name: Report a Security or Child-Safety Vulnerability
+    url: https://github.com/Shamik07/aya-school/security/advisories/new
+    about: Use private GitHub Security Advisories — never open a public issue.
+  - name: Hosted School Support (aya.shamik.app)
+    url: https://aya.shamik.app
+    about: Hosted schools receive 2-working-day email and forum support (no phone support).

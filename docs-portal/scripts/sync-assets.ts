@@ -195,6 +195,9 @@ function syncRawMarkdown(): DocPageEntry[] {
     const finalMd =
       title && !body.startsWith('# ') ? `# ${title}\n\n${body}\n` : `${body}\n`
     writeFileSync(destPath, finalMd, 'utf8')
+    if (rel.endsWith('/index.md') || rel.endsWith('/index.mdx')) {
+      writeFileSync(path.join(rawDestDir, `${slug}.md`), finalMd, 'utf8')
+    }
 
     entries.push({
       relSource: rel,
@@ -237,6 +240,16 @@ function generateLlmsTxt(entries: DocPageEntry[], pdfFiles: string[], counts: Li
     `- OpenAPI 3.1 Contract (\`/openapi/aya-v1.yaml\`): ${counts.openApiPaths} paths, ${counts.openApiOps} operations`,
     `- MySQL 8.4 Schema: ${counts.mysqlTotalTables} total tables (${counts.mysqlBaseTables} baseline + ${counts.mysqlNewMigrationTables} across ${counts.mysqlMigrationCount} migrations ${counts.mysqlMigrationRange})`,
     `- PHP 8.4 Slim 4 Backend: ${counts.phpRoutes} registered route handlers`,
+    '',
+    '## AI Agent Quick Deploy (KISS)',
+    '',
+    'Deploy Aya School on one Ubuntu 24.04 VM (1–2 GB RAM, ports 22/80/443 only):',
+    '1. `git clone --depth 1 https://github.com/Shamik07/aya-school.git /opt/aya && cd /opt/aya/deploy/self-host && sg docker -c \'./setup.sh --ghcr --domain <DOMAIN>\'`',
+    '2. Pipe the admin password into `./bootstrap-school.sh --password-stdin` (creates first school + `school_admin` and prints School Connect QR).',
+    '3. Verify `https://<DOMAIN>/api/v1/health` returns `"status":"ok"` and `https://<DOMAIN>/app/` returns HTTP `200`.',
+    '',
+    '- [Agent Deployment Runbook (DEPLOY_AGENT.md)](https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/DEPLOY_AGENT.md)',
+    '- [Root LLM Index (aya.shamik.app/llms.txt)](https://aya.shamik.app/llms.txt)',
     '',
     '## School & Developer Guides',
     '',

@@ -1,5 +1,10 @@
 # Aya School — Teach. Learn. Manage.
 
+[![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-1F362B)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Shamik07/aya-school?label=release)](https://github.com/Shamik07/aya-school/releases/latest)
+[![Live Demo](https://img.shields.io/badge/demo-aya.shamik.app-1F362B)](https://aya.shamik.app/app/?demo=principal)
+[![Docs](https://img.shields.io/badge/docs-docs.aya.shamik.app-8C5A2B)](https://docs.aya.shamik.app)
+
 **Aya School** is an open-source school platform connecting principals, teachers, parents, students, and school office staff. Built for Indian schools, free to self-host forever, and available hosted at cost.
 
 - **Try the Live Demo (no sign-up):** [Principal](https://aya.shamik.app/app/?demo=principal) · [Teacher](https://aya.shamik.app/app/?demo=teacher) · [Parent](https://aya.shamik.app/app/?demo=parent) · [Student](https://aya.shamik.app/app/?demo=student) · [Young Kids OS](https://aya.shamik.app/app/?demo=kids) *(synthetic data, resets nightly at 03:30 IST)*
@@ -12,7 +17,7 @@
 
 | Today Workstation (Desktop) | Storybook Young Kids OS |
 |---|---|
-| ![Aya Teacher Today Workstation](marketing/screenshots/track-b-golden-slice/desktop-today-1440x900.png) | ![Aya Storybook Young Kids OS](marketing/screenshots/track-b-golden-slice/kids-desktop-1440x900.png) |
+| ![Aya Teacher Today Workstation](site/public/screenshots/teacher-desktop.webp) | ![Aya Storybook Young Kids OS](site/public/screenshots/kids-desktop.webp) |
 
 ## What's Inside
 
@@ -24,7 +29,7 @@
 
 ## Stack Status (Honest Snapshot)
 
-All clients talk to the same HTTP/JSON contract in [`spec/openapi/aya-v1.yaml`](spec/openapi/aya-v1.yaml) (231 paths / 407 operations; 418 Slim 4 route handlers). See [`docs/project/MATRIX.md`](docs/project/MATRIX.md) for full parity details.
+All clients talk to the same HTTP/JSON contract in [`spec/openapi/aya-v1.yaml`](spec/openapi/aya-v1.yaml) (231 paths / 407 operations; 419 Slim 4 route handlers). See [`docs/project/MATRIX.md`](docs/project/MATRIX.md) for full parity details.
 
 ### Running Live in Production Today
 
@@ -32,7 +37,7 @@ All clients talk to the same HTTP/JSON contract in [`spec/openapi/aya-v1.yaml`](
 |---|---|---|---|
 | **Database** | MySQL 8.4 LTS | `stacks/db/mysql/` | **Live & Verified** |
 | **Backend API** | PHP 8.4-FPM + Slim 4 | `stacks/backend/php/` | **Live & Verified** |
-| **Web & Mobile App** | Flutter 3.44 (Web + FOSS Android APK) | `stacks/flutter/` | **Live & Verified** |
+| **Web & Mobile App** | Flutter 3.44 (Web + FOSS Android APK + Desktop) | `stacks/flutter/` | **Live & Verified** ([`app-v1.0.1` releases](https://github.com/Shamik07/aya-school/releases/latest)) |
 | **Product Landing Site** | React 19 + Vite 8 + Tailwind v4 | `site/` | **Live & Verified** |
 
 ### Reference Ports in Progress & Legacy Baseline
@@ -48,6 +53,8 @@ All clients talk to the same HTTP/JSON contract in [`spec/openapi/aya-v1.yaml`](
 <a id="self-host"></a>
 ## 3-Step Self-Host Quickstart
 
+> **Handing this repo to an AI agent? (KISS)** Paste: *"Read `deploy/self-host/DEPLOY_AGENT.md` and `https://aya.shamik.app/llms.txt`, then deploy Aya School on my Ubuntu VM using `--ghcr`, run `./bootstrap-school.sh`, and verify `/api/v1/health` and `/app/`."*
+
 Requirements: Docker with Compose v2 (`docker compose version >= 2.24.0`) and a 1–2 GB RAM Linux server (or local machine).
 
 1. Clone the repository:
@@ -57,9 +64,11 @@ Requirements: Docker with Compose v2 (`docker compose version >= 2.24.0`) and a 
 2. Run the setup script (generates `.env` with strong random secrets, starts MySQL 8.4 + PHP 8.4 + Caddy, and runs migrations). Use `--ghcr` when you want `/app/` Web UI bundled out of the box (plain `./setup.sh` builds PHP from source without `/app/` unless `deploy/self-host/web/` is populated):
    ```bash
    ./setup.sh --ghcr
+   # Or configure a custom domain & HTTPS in one command:
+   ./setup.sh --ghcr --domain aya.myschool.edu.in
    ```
    *(Pass `AYA_ENV=staging ./setup.sh --with-demo` — or `--allow-prod-demo` to explicitly override the production guard — **only** on throwaway evaluation servers if you want to seed the synthetic `Aya Demo Academy` sample school — including `founder.main@aya.example.test` / `AyaDemo!2026`. Flipping `AYA_SEED_DEMO=false` later does **not** delete already-seeded demo accounts.)*
-3. Verify the API at the URL printed by `setup.sh` (`/api/v1/health`), then open `/app/` (or point your Flutter Web build's `AYA_API_BASE_URL` to your domain). See [`deploy/self-host/README.md`](deploy/self-host/README.md) for custom domains, HTTPS, Day-1 admin bootstrap, backups, and 1-click school export/restore.
+3. Bootstrap your first school & admin with `./bootstrap-school.sh` (prints your sign-in URL plus a reusable **School Connect QR**; **One-Time Login QRs** are generated inside the app for single-use device pairing), then verify `/api/v1/health` and open `/app/`. Pre-built Web, Android APK, macOS, Windows, and Linux binaries are on [`Releases` (`app-v1.0.1`)](https://github.com/Shamik07/aya-school/releases/latest). See [`deploy/self-host/README.md`](deploy/self-host/README.md) for custom domains, HTTPS, backups, and 1-click school export/restore.
 
 > **Deploying on AWS, GCP, Azure, Oracle Cloud, or with an AI agent?** Hand [`deploy/self-host/DEPLOY_AGENT.md`](deploy/self-host/DEPLOY_AGENT.md) (and [`deploy/self-host/CLOUD_PROVIDERS.md`](deploy/self-host/CLOUD_PROVIDERS.md)) to Gemini, Claude, or Codex, or run `./setup.sh --ghcr` on any 1–2 GB Ubuntu VM.
 

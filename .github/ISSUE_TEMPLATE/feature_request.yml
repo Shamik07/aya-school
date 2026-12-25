@@ -1,0 +1,43 @@
+name: Feature Request
+description: Propose a focused improvement for schools or self-hosters
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Live stack focus (D1):** Feature work prioritizes the live production stack (**PHP 8.4 + MySQL 8.4 + Flutter Web/Mobile**).
+        For broad ideas or workflow brainstorming, please start a thread in **GitHub Discussions** (`Ideas & Roadmap`) first before opening an issue.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Target Role
+      description: Who primarily benefits from this change?
+      options:
+        - Principal / Admin
+        - Teacher
+        - Parent
+        - Student
+        - Self-Hoster / IT Admin
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: School problem to solve
+      description: Describe the real workflow friction or gap.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the smallest clean change that solves this problem.
+    validations:
+      required: true
+  - type: checkboxes
+    id: guardrails
+    attributes:
+      label: Child-safety & product guardrails
+      options:
+        - label: "I confirm this proposal respects Aya's child-safety rules: no consumer AI on under-18 flows, no child camera biometrics, no ads/tracking, and no fee-defaulter shaming."
+          required: true

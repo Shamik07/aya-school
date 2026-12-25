@@ -1,6 +1,6 @@
 # Aya School — Stack Status & Parity Matrix
 
-**PHP 8.4 + MySQL 8.4 + Flutter (Web & FOSS Android APK)** is the sole production stack running live today on `aya.shamik.app` and shipped in `deploy/self-host/`. **Rust**, **FastAPI**, **React**, and **PostgreSQL** are reference ports in progress sharing the same OpenAPI 3.1 contract (`spec/openapi/aya-v1.yaml` — `231` paths / `407` operations; `418` Slim 4 route handlers registered in `AppBootstrap.php`).
+**PHP 8.4 + MySQL 8.4 + Flutter (Web & FOSS Android APK)** is the sole production stack running live today on `aya.shamik.app` and shipped in `deploy/self-host/`. **Rust**, **FastAPI**, **React**, and **PostgreSQL** are reference ports in progress sharing the same OpenAPI 3.1 contract (`spec/openapi/aya-v1.yaml` — `231` paths / `407` operations; `419` Slim 4 route handlers registered in `AppBootstrap.php`).
 
 - **Hosted Instance (`https://aya.shamik.app`):** Single-domain production deployment (`/` Chalk & Timber product site, `/app/` Flutter Web app, `/api/v1/*` PHP 8.4 + MySQL 8.4 + Cloudflare R2 DMS 2.0 API).
 - **Self-Hosted Deployments (`deploy/self-host/`):** Operators deploy the live stack with Docker Compose v2.
@@ -22,10 +22,11 @@
 | Layer | Stack | Path | Runtime / Version | Verified Status |
 |---|---|---|---|---|
 | **Database** | MySQL | `stacks/db/mysql/` | MySQL 8.4 LTS (`utf8mb4_0900_ai_ci`) | `384` tables (`330` baseline + `54` in migrations `001`..`012`) + `9` zero-PII synthetic demo seeds ([`README`](../../stacks/db/mysql/README.md)) |
-| **Backend API** | PHP | `stacks/backend/php/` | PHP 8.4-FPM + Slim 4 | `spec/openapi/aya-v1.yaml` (`231` paths / `407` operations; `418` Slim 4 route handlers across `19` controllers), PHPStan 0 errors, DMS 2.0 (Cloudflare R2 `APAC` & local), direct UPI/UTR, `%PDF-1.4` receipts |
-| **Web Frontend** | Flutter Web | `stacks/flutter/` | Flutter 3.44 Web (`/app/`) | 11-role M3 `aya_ui` shells, Storybook Kids OS, 37/37 Stages 0..4 parity (`spec/parity/ANDROID_100_PARITY_CHECKLIST.md`) |
-| **Mobile App** | Flutter Mobile | `stacks/flutter/` | Flutter 3.44 FOSS Android APK & iOS | Shared codebase with Flutter Web (`+128` app tests, `+51` `aya_ui` tests, `0` analyzer issues) |
-| **Product Site** | React Landing | `site/` | React 19 + Vite 8 + Tailwind v4 | Chalk & Timber (`D15`), self-hosted `.woff2` fonts, `/privacy` + `/terms` routes, `make check-site` green |
+| **Backend API** | PHP | `stacks/backend/php/` | PHP 8.4-FPM + Slim 4 | `spec/openapi/aya-v1.yaml` (`231` paths / `407` operations; `419` Slim 4 route handlers across `19` controllers), PHPStan 0 errors, DMS 2.0 (Cloudflare R2 `APAC` & local), direct UPI/UTR, `%PDF-1.4` receipts |
+| **Web Frontend** | Flutter Web | `stacks/flutter/` | Flutter 3.44 Web (`/app/`) | 11-role M3 `aya_ui` shells, Storybook Kids OS, 37/37 Stages 0..4 parity (`spec/parity/ANDROID_100_PARITY_CHECKLIST.md`), instant Chalk & Timber splash, `no-referrer` + `frame-ancestors 'none'` |
+| **Mobile App** | Flutter Mobile | `stacks/flutter/` | Flutter 3.44 FOSS Android APK (`app.shamik.aya`) & iOS | Signed APK published (`app-v1.0.1`), `flutter_secure_storage` origin-scoped sessions, adaptive/mono icon, Android 12+ splash, QR connect & deep links (`aya://connect`) |
+| **Desktop Apps** | Flutter Desktop | `stacks/flutter/` | macOS arm64 `.dmg`, Windows x64 `.zip`, Linux x64 `.tar.gz` | Published unsigned on `Shamik07/aya-school` Releases (`app-v1.0.1`) with SmartScreen/Gatekeeper guidance & bundled branded icons |
+| **Product Site** | React Landing | `site/` | React 19 + Vite 8 + Tailwind v4 | Chalk & Timber (`D15`), self-hosted `.woff2` fonts, `#download` multi-platform section, `/privacy` + `/terms` routes, `make check-site` green (`10/10`) |
 
 ## 2. Reference Ports in Progress & Legacy Baseline
 
@@ -42,7 +43,7 @@
 | Suite | Command | Verified Result |
 |---|---|---|
 | **Guardrails** | `make check-guardrails` | Passing (`10/10` unit tests + repo invariants) |
-| **Contracts** | `make check-contracts` | `231` OpenAPI paths / `407` operations (`418` PHP handlers) |
+| **Contracts** | `make check-contracts` | `231` OpenAPI paths / `407` operations (`419` PHP handlers) |
 | **PHP Static Analysis** | `make check-php` | PHP lint + PHPStan `0` errors |
 | **Flutter App & UI Kit** | `make check-flutter` | `+128` app tests, `+51` `aya_ui` tests, `0` analyzer issues |
 | **Product Site** | `make check-site` | Lint, typecheck, Vitest, and Vite production build green |

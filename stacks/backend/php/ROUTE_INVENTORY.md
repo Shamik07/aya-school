@@ -1,11 +1,11 @@
 # Aya PHP Backend Route Inventory (`stacks/backend/php/`)
 
-> **Live Status (Updated 2026-12-24):** Slim 4 (`src/AppBootstrap.php`) now registers **418 route handlers across 19 controllers** implementing [`spec/openapi/aya-v1.yaml`](../../../spec/openapi/aya-v1.yaml) (`231` paths / `407` operations). Zero legacy `app/api/features/*.php` or `app/api/register.php` routes are loaded or reachable directly.
+> **Live Status (Updated 2026-12-25):** Slim 4 (`src/AppBootstrap.php`) now registers **419 route handlers across 19 controllers** implementing [`spec/openapi/aya-v1.yaml`](../../../spec/openapi/aya-v1.yaml) (`231` paths / `407` operations). Zero legacy `app/api/features/*.php` or `app/api/register.php` routes are loaded or reachable directly.
 
 ## Current Active Surface (`src/AppBootstrap.php`)
 
 - **OpenAPI 3.1 Contract:** `231` paths / `407` operations (`GET: 119`, `POST: 131`, `PATCH: 83`, `DELETE: 70`, `PUT: 4`).
-- **Registered Slim 4 Handlers:** `418` route registrations in `src/AppBootstrap.php` (`GET: 123`, `POST: 137`, `PATCH: 84`, `DELETE: 70`, `PUT: 4` — includes public auth/health/verify/webhook/guest-school endpoints plus `/api/v1/*` authenticated tenant routes).
+- **Registered Slim 4 Handlers:** `419` route registrations in `src/AppBootstrap.php` (`GET: 124`, `POST: 137`, `PATCH: 84`, `DELETE: 70`, `PUT: 4` — includes public auth/health/verify/webhook/guest-school endpoints plus `/api/v1/*` authenticated tenant routes).
 - **Deny-by-Default Posture:** Any unregistered `/api/*` request returns `404` (`not_found`) with the standard JSON error envelope.
 - **Active Controllers (`19` files in `src/Controller/`):**
   `AttendanceController`, `AuthController`, `CampusErpController`, `ClassesController`, `ContextController`, `DashboardController`, `DmsController`, `EvaluationController`, `FinanceExamController`, `HealthController`, `LearningController`, `MastersController`, `NoticeController`, `OpsController`, `ProfileController`, `SettingsController`, `Stage3Controller`, `Stage4Controller`, `TimetableController`.
@@ -14,7 +14,7 @@
 
 ## Historical Wave 1 Baseline Audit (Commit `91ed6c5`, Pre-Stage 1–4 Expansion)
 
-> *The tables below preserve the original Wave 1 baseline audit of the legacy Slim 3 codebase (`67` modules / `788` routes) reconciled against [`docs/audit/MODULE_MIGRATION_PLAN.md`](../../docs/audit/MODULE_MIGRATION_PLAN.md). At Wave 1 start, only the initial 12 core slice routes were migrated; Stages 1–4 subsequently expanded the Slim 4 `/api/v1/*` surface to the current 418 handlers listed above.*
+> *The tables below preserve the original Wave 1 baseline audit of the legacy Slim 3 codebase (`67` modules / `788` routes) reconciled against [`docs/audit/MODULE_MIGRATION_PLAN.md`](../../docs/audit/MODULE_MIGRATION_PLAN.md). At Wave 1 start, only the initial 12 core slice routes were migrated; Stages 1–4 subsequently expanded the Slim 4 `/api/v1/*` surface to the current 419 handlers listed above.*
 
 - **Legacy Surface Audited:** **67 modules / 788 routes** in `MODULE_MIGRATION_PLAN.md` (`temporary/books.php` + `temporary/hello.php` = 2 routes were already deleted in baseline commit `91ed6c5`, leaving **65 files / 786 legacy route definitions** at branch start).
 - **Legacy Security Cleanup:** Removed unauthenticated `fileUpload.php`, `tasks.php`, `updateToken.php`, `register.php` test-token endpoints (`generateTestApiToken`, `verifyTestApiToken`), debug `/hello/{name}`, `temporary/*`, and `gzcompress()`/`gzencode()` payload modes. All modern endpoints use Slim 4 PSR-7 controllers, prepared statements, and `aya_sessions`.
@@ -120,4 +120,4 @@
 | `app/api/updateToken.php` | 4 | 1 | `retired` | Legacy FCM device token endpoint removed & unwired |
 | `app/api/temporary/*` (`books.php`, `hello.php`, `DbConnection.php`, `dbconnectTest.php`) | 4 | 2 | `retired` | Deleted in bootstrap commit `91ed6c5` |
 | `public/index.php` (`GET /hello/{name}`) | 4 | 1 | `retired` | Debug route removed; Slim 4 serves `/api/v1/*` only |
-| **Total (Historical Baseline)** | | **788** | | **12 initial routes at commit `91ed6c5` (expanded to 418 live handlers in `AppBootstrap.php`)** |
+| **Total (Historical Baseline)** | | **788** | | **12 initial routes at commit `91ed6c5` (expanded to 419 live handlers in `AppBootstrap.php`)** |

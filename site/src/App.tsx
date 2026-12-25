@@ -200,7 +200,7 @@ export function App() {
             className="hidden items-center gap-7 text-[13px] font-semibold text-muted-foreground md:flex"
           >
             <a
-              href="#features"
+              href="/#features"
               onClick={(event) => {
                 event.preventDefault()
                 navigate('#features')
@@ -210,7 +210,7 @@ export function App() {
               Features
             </a>
             <a
-              href="#roles"
+              href="/#roles"
               onClick={(event) => {
                 event.preventDefault()
                 navigate('#roles')
@@ -220,7 +220,7 @@ export function App() {
               Roles
             </a>
             <a
-              href="#download"
+              href="/#download"
               onClick={(event) => {
                 event.preventDefault()
                 navigate('#download')
@@ -230,7 +230,7 @@ export function App() {
               Download
             </a>
             <a
-              href="#pricing"
+              href="/#pricing"
               onClick={(event) => {
                 event.preventDefault()
                 navigate('#pricing')
@@ -240,7 +240,7 @@ export function App() {
               Pricing
             </a>
             <a
-              href="#faq"
+              href="/#faq"
               onClick={(event) => {
                 event.preventDefault()
                 navigate('#faq')
@@ -270,7 +270,7 @@ export function App() {
           >
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 text-[13px] font-semibold text-muted-foreground">
               <a
-                href="#features"
+                href="/#features"
                 onClick={(event) => {
                   event.preventDefault()
                   navigate('#features')
@@ -280,7 +280,7 @@ export function App() {
                 Features
               </a>
               <a
-                href="#roles"
+                href="/#roles"
                 onClick={(event) => {
                   event.preventDefault()
                   navigate('#roles')
@@ -290,7 +290,7 @@ export function App() {
                 Roles
               </a>
               <a
-                href="#download"
+                href="/#download"
                 onClick={(event) => {
                   event.preventDefault()
                   navigate('#download')
@@ -300,7 +300,7 @@ export function App() {
                 Download
               </a>
               <a
-                href="#pricing"
+                href="/#pricing"
                 onClick={(event) => {
                   event.preventDefault()
                   navigate('#pricing')
@@ -310,7 +310,7 @@ export function App() {
                 Pricing
               </a>
               <a
-                href="#faq"
+                href="/#faq"
                 onClick={(event) => {
                   event.preventDefault()
                   navigate('#faq')
@@ -1182,7 +1182,7 @@ export function App() {
                 </li>
                 <li>
                   <a
-                    href="#download"
+                    href="/#download"
                     onClick={(event) => {
                       event.preventDefault()
                       navigate('#download')
@@ -1194,7 +1194,7 @@ export function App() {
                 </li>
                 <li>
                   <a
-                    href="#pricing"
+                    href="/#pricing"
                     onClick={(event) => {
                       event.preventDefault()
                       navigate('#pricing')
@@ -1206,7 +1206,7 @@ export function App() {
                 </li>
                 <li>
                   <a
-                    href="#pilot"
+                    href="/#pilot"
                     onClick={(event) => {
                       event.preventDefault()
                       navigate('#pilot')
@@ -1308,7 +1308,7 @@ export function App() {
           </div>
 
           <div className="mt-10 border-t border-brass/25 pt-6 text-[13px] leading-relaxed text-chalkbone/75">
-            © 2027 Shamik Chodankar · Aya School. Source code available under AGPL-3.0-only at{' '}
+            © 2026 Shamik Chodankar · Aya School. Source code available under AGPL-3.0-only at{' '}
             <a
               href={GITHUB_REPO_URL}
               className="font-semibold text-chalkbone underline underline-offset-2 hover:text-brass"

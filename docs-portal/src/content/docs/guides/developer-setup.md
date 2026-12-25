@@ -99,12 +99,11 @@ Reference-port checks (when working on those stacks): `make check-rust`, `make c
 ```text
 spec/openapi/aya-v1.yaml      # Single source of truth (231 paths / 407 operations)
 stacks/db/mysql/              # MySQL 8.4 LTS (384 tables, migrations 001..012, synthetic seeds)
-stacks/backend/php/           # PHP 8.4-FPM + Slim 4 (418 routes across 19 controllers)
+stacks/backend/php/           # PHP 8.4-FPM + Slim 4 (419 routes across 19 controllers)
 stacks/flutter/               # Live Web + FOSS Android/iOS app (+ packages/aya_ui)
 site/                         # Public landing page (aya.shamik.app, React 19 + Vite 8 + Tailwind v4)
 docs-portal/                  # Public docs & Scalar API explorer (docs.aya.shamik.app)
 deploy/self-host/             # Free-forever Docker Compose stack for schools
-deploy/self-host/           # Hosted ARM64 co-hosting config (832 MiB RAM cap)
 docs/guides/                  # Public onboarding, role, DB & developer guides (+ PDFs)
 ```
 
