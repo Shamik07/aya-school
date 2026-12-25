@@ -57,7 +57,7 @@ jobs:
       version: ${{ steps.resolve.outputs.version }}
       api_base_url: ${{ steps.resolve.outputs.api_base_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Determine version and API origin
         id: resolve
@@ -94,10 +94,10 @@ jobs:
       run:
         working-directory: stacks/flutter
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -157,7 +157,7 @@ jobs:
           cp build/app/outputs/flutter-apk/app-release.apk "../../dist/aya-android-${RELEASE_VERSION}.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "../../dist/aya-android.apk"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: aya-android
           path: |
@@ -174,7 +174,7 @@ jobs:
       run:
         working-directory: stacks/flutter
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Flutter from FVM version
         uses: subosito/flutter-action@v2
@@ -199,7 +199,7 @@ jobs:
           tar -C build/web -czf "../../dist/aya-web-${RELEASE_VERSION}.tar.gz" .
           cp "../../dist/aya-web-${RELEASE_VERSION}.tar.gz" "../../dist/aya-web.tar.gz"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: aya-web
           path: |
@@ -216,7 +216,7 @@ jobs:
       run:
         working-directory: stacks/flutter
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Flutter from FVM version
         uses: subosito/flutter-action@v2
@@ -260,7 +260,7 @@ jobs:
           hdiutil create -volname "Aya" -srcfolder "$stage" -ov -format UDZO "$versioned"
           cp "$versioned" "../../dist/aya-macos.dmg"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: aya-macos
           path: |
@@ -277,14 +277,14 @@ jobs:
       run:
         working-directory: stacks/flutter
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Linux desktop build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             clang cmake ninja-build pkg-config \
-            libgtk-3-dev liblzma-dev libstdc++-12-dev
+            libgtk-3-dev liblzma-dev libsecret-1-dev libstdc++-12-dev
 
       - name: Set up Flutter from FVM version
         uses: subosito/flutter-action@v2
@@ -311,11 +311,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ../../dist
+          cp linux/runner/assets/aya.png build/linux/x64/release/bundle/aya.png
+          cp linux/runner/assets/aya.desktop build/linux/x64/release/bundle/aya.desktop
           versioned="../../dist/aya-linux-x64-${RELEASE_VERSION}.tar.gz"
           tar -C build/linux/x64/release/bundle -czf "$versioned" .
           cp "$versioned" "../../dist/aya-linux-x64.tar.gz"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: aya-linux-x64
           path: |
@@ -332,7 +334,7 @@ jobs:
       run:
         working-directory: stacks/flutter
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Flutter from FVM version
         uses: subosito/flutter-action@v2
@@ -362,7 +364,7 @@ jobs:
           Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath $versioned -Force
           Copy-Item -Path $versioned -Destination $stable -Force
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: aya-windows-x64
           path: |
@@ -378,7 +380,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
@@ -391,7 +393,7 @@ jobs:
           cat dist/SHA256SUMS.txt
 
       - name: Create draft GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           draft: true
           generate_release_notes: true
