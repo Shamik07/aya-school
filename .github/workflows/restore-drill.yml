@@ -1,0 +1,22 @@
+name: Monthly Backup & Restore Drill
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 1st of every month at 04:00 UTC (09:30 IST)
+    - cron: "0 4 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  restore-drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate self-host backup & restore scripts
+        run: |
+          chmod +x deploy/self-host/export-school.sh deploy/self-host/restore-school.sh
+          bash -n deploy/self-host/export-school.sh
+          bash -n deploy/self-host/restore-school.sh

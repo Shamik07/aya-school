@@ -62,6 +62,104 @@ final class TimetableService
     }
 
     /**
+     * Shared period resolution for a school, optional division, and calendar date.
+     * Uses daily overrides when any exist for that date; otherwise falls back to weekly template periods.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function resolvePeriodsForDate(int $schoolId, ?int $schoolDivId, string $date): array
+    {
+        if ($schoolDivId !== null) {
+            $daily = $this->fetchDailyPeriods($schoolId, $schoolDivId, $date);
+            if ($daily !== []) {
+                return $daily;
+            }
+            return $this->fetchTemplatePeriods($schoolId, $schoolDivId, $date);
+        }
+
+        $dailySql = 'SELECT
+                td.timetable_daily_id,
+                td.period_number,
+                DATE_FORMAT(td.start_time, "%H:%i:%s") AS start_time,
+                DATE_FORMAT(td.end_time, "%H:%i:%s") AS end_time,
+                td.subject_id,
+                s.subject_title,
+                s.subject_abb,
+                td.teacher_id,
+                TRIM(CONCAT_WS(" ", pt.teacher_first_name, NULLIF(pt.teacher_middle_name, ""), pt.teacher_last_name)) AS teacher_name,
+                td.class_room_location_id,
+                cl.class_room_title AS room_title,
+                COALESCE(td.is_break, 0) AS is_break
+             FROM timetable t
+             INNER JOIN timetable_daily td ON td.timetable_id = t.timetable_id
+             LEFT JOIN subjects s ON s.subject_id = td.subject_id
+             LEFT JOIN prime_teachers pt ON pt.teacher_id = td.teacher_id
+             LEFT JOIN classroom_location cl ON cl.class_room_location_id = td.class_room_location_id
+             WHERE t.school_id = :school_id
+               AND t.timetable_date = :tt_date
+               AND (td.is_deleted = 0 OR td.is_deleted IS NULL)
+             ORDER BY td.period_number ASC, td.start_time ASC, td.timetable_daily_id ASC';
+        $stmt = $this->pdo->prepare($dailySql);
+        $stmt->execute([':school_id' => $schoolId, ':tt_date' => $date]);
+        $dailyRows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        if ($dailyRows !== []) {
+            $periods = [];
+            foreach ($dailyRows as $row) {
+                $periods[] = $this->mapDailyRow($row);
+            }
+            return $periods;
+        }
+
+        $dt = DateTimeImmutable::createFromFormat('!Y-m-d', $date, new \DateTimeZone('Asia/Kolkata'));
+        $dayNumber = $dt instanceof DateTimeImmutable ? (int) $dt->format('N') : 1;
+        $tplStmt = $this->pdo->prepare(
+            'SELECT
+                tt.timetable_template_id,
+                tt.period_number,
+                DATE_FORMAT(tt.start_time, "%H:%i:%s") AS start_time,
+                DATE_FORMAT(tt.end_time, "%H:%i:%s") AS end_time,
+                tt.subject_id,
+                s.subject_title,
+                s.subject_abb,
+                tt.teacher_id,
+                TRIM(CONCAT_WS(" ", pt.teacher_first_name, NULLIF(pt.teacher_middle_name, ""), pt.teacher_last_name)) AS teacher_name,
+                tt.class_room_location_id,
+                cl.class_room_title AS room_title,
+                COALESCE(tt.is_break, 0) AS is_break
+             FROM timetable_template tt
+             LEFT JOIN subjects s ON s.subject_id = tt.subject_id
+             LEFT JOIN prime_teachers pt ON pt.teacher_id = tt.teacher_id
+             LEFT JOIN classroom_location cl ON cl.class_room_location_id = tt.class_room_location_id
+             WHERE tt.school_id = :school_id
+               AND tt.day_number = :day_number
+               AND (tt.is_deleted = 0 OR tt.is_deleted IS NULL)
+             ORDER BY tt.period_number ASC, tt.start_time ASC, tt.timetable_template_id ASC'
+        );
+        $tplStmt->execute([':school_id' => $schoolId, ':day_number' => $dayNumber]);
+        $periods = [];
+        foreach ($tplStmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $teacherName = trim((string) ($row['teacher_name'] ?? ''));
+            $periods[] = [
+                'timetable_daily_id' => null,
+                'timetable_template_id' => (int) $row['timetable_template_id'],
+                'period_number' => $row['period_number'] !== null ? (int) $row['period_number'] : null,
+                'start_time' => (string) $row['start_time'],
+                'end_time' => (string) $row['end_time'],
+                'subject_id' => $row['subject_id'] !== null ? (int) $row['subject_id'] : null,
+                'subject_title' => is_string($row['subject_title'] ?? null) ? $row['subject_title'] : null,
+                'subject_abb' => is_string($row['subject_abb'] ?? null) ? $row['subject_abb'] : null,
+                'teacher_id' => $row['teacher_id'] !== null ? (int) $row['teacher_id'] : null,
+                'teacher_name' => $teacherName !== '' ? $teacherName : null,
+                'class_room_location_id' => $row['class_room_location_id'] !== null ? (int) $row['class_room_location_id'] : null,
+                'room_title' => is_string($row['room_title'] ?? null) ? $row['room_title'] : null,
+                'is_break' => (int) $row['is_break'] === 1,
+                'source' => 'template',
+            ];
+        }
+        return $periods;
+    }
+
+    /**
      * @param array<string, mixed> $body
      * @return array<string, mixed>
      */
@@ -832,6 +930,7 @@ final class TimetableService
                 $subName = trim((string) ($nameStmt->fetchColumn() ?: "Teacher #{$substituteTeacherId}"));
                 $title = "Substitute Cover • Period {$periodNumber}";
                 $desc = "{$subName} has been assigned to cover Period {$periodNumber} on {$date}.";
+                $this->pdo->beginTransaction();
                 $insNotice = $this->pdo->prepare(
                     'INSERT INTO notify
                         (school_id, title, description, notify_type, is_expired, is_deleted, notify_created_by_user_prime_id, date_created, date_modified)
@@ -847,7 +946,12 @@ final class TimetableService
                 $noticeId = (int) $this->pdo->lastInsertId();
                 $this->pdo->prepare('INSERT INTO notify_teachers (notify_id) VALUES (:nid)')
                     ->execute([':nid' => $noticeId]);
-            } catch (\Throwable) {
+                $this->pdo->commit();
+            } catch (\Throwable $e) {
+                if ($this->pdo->inTransaction()) {
+                    $this->pdo->rollBack();
+                }
+                error_log('[timetable.substitute_notice] ' . $e->getMessage());
                 $noticeId = null;
             }
         }

@@ -806,8 +806,8 @@ final class Stage3FinancePayrollService
             ? trim($row['upi_txn_ref'])
             : sprintf('AYA-FEE-%d-%d-%s', $schoolId, $feeStudentId, strtoupper(bin2hex(random_bytes(3))));
 
-        $this->pdo->prepare('UPDATE fee_students SET upi_txn_ref = :tref, date_modified = NOW(6) WHERE fee_student_id = :id')
-            ->execute([':tref' => $existingRef, ':id' => $feeStudentId]);
+        $this->pdo->prepare('UPDATE fee_students SET upi_txn_ref = :tref, date_modified = NOW(6) WHERE fee_student_id = :id AND school_id = :sid')
+            ->execute([':tref' => $existingRef, ':id' => $feeStudentId, ':sid' => $schoolId]);
 
         $receiverUpi = (string) $settings['receiver_upi_id'];
         $merchantName = (string) $settings['merchant_name'];

@@ -494,6 +494,9 @@ final class NoticeService
 
     private function ensureReceiptsTable(): void
     {
+        if ($this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'sqlite') {
+            return;
+        }
         try {
             $this->pdo->exec(
                 'CREATE TABLE IF NOT EXISTS aya_notice_receipts (
@@ -505,8 +508,8 @@ final class NoticeService
                     is_acknowledged INTEGER NOT NULL DEFAULT 0
                 )'
             );
-        } catch (Throwable) {
-            // MySQL table is created via migration 011_aya_wave1_daily_rhythm_receipts.sql
+        } catch (Throwable $e) {
+            error_log('[notice.ensure_receipts] ' . $e->getMessage());
         }
     }
 
@@ -518,7 +521,8 @@ final class NoticeService
             );
             $stmt->execute([':nid' => $noticeId, ':sid' => $schoolId]);
             return (int) $stmt->fetchColumn();
-        } catch (Throwable) {
+        } catch (Throwable $e) {
+            error_log('[notice.count_seen_receipts] ' . $e->getMessage());
             return 0;
         }
     }
@@ -532,7 +536,8 @@ final class NoticeService
             $stmt->execute([':sid' => $schoolId]);
             $count = (int) $stmt->fetchColumn();
             return max($floor, $count > 0 ? $count : 1);
-        } catch (Throwable) {
+        } catch (Throwable $e) {
+            error_log('[notice.estimate_recipients] ' . $e->getMessage());
             return max($floor, 1);
         }
     }

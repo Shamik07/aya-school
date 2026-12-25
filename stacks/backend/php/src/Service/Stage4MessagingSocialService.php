@@ -763,59 +763,68 @@ final class Stage4MessagingSocialService
             $this->assertDocumentInSchool($coverDocId, $schoolId);
         }
 
-        $upd = $this->pdo->prepare(
-            'UPDATE club
-             SET title = :title,
-                 category = :cat,
-                 club_abb = :abb,
-                 description = :desc,
-                 meeting_schedule = :sched,
-                 cover_document_id = :cover_doc,
-                 has_image = :has_img,
-                 image_link = :img_link,
-                 date_modified = NOW(6)
-             WHERE club_id = :cid AND school_id = :sid'
-        );
-        $upd->bindValue(':title', $title, PDO::PARAM_STR);
-        $upd->bindValue(':cat', $category, PDO::PARAM_STR);
-        $upd->bindValue(':abb', $abb, PDO::PARAM_STR);
-        $upd->bindValue(':desc', $description, PDO::PARAM_STR);
-        $upd->bindValue(':sched', $meetingSchedule, $meetingSchedule === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
-        $upd->bindValue(':cover_doc', $coverDocId, $coverDocId === null ? PDO::PARAM_NULL : PDO::PARAM_INT);
-        $upd->bindValue(':has_img', $coverDocId !== null ? 1 : 0, PDO::PARAM_INT);
-        $upd->bindValue(':img_link', $coverDocId !== null ? "/api/v1/dms/documents/{$coverDocId}/preview" : null, $coverDocId === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
-        $upd->bindValue(':cid', $clubId, PDO::PARAM_INT);
-        $upd->bindValue(':sid', $schoolId, PDO::PARAM_INT);
-        $upd->execute();
+        $this->pdo->beginTransaction();
+        try {
+            $upd = $this->pdo->prepare(
+                'UPDATE club
+                 SET title = :title,
+                     category = :cat,
+                     club_abb = :abb,
+                     description = :desc,
+                     meeting_schedule = :sched,
+                     cover_document_id = :cover_doc,
+                     has_image = :has_img,
+                     image_link = :img_link,
+                     date_modified = NOW(6)
+                 WHERE club_id = :cid AND school_id = :sid'
+            );
+            $upd->bindValue(':title', $title, PDO::PARAM_STR);
+            $upd->bindValue(':cat', $category, PDO::PARAM_STR);
+            $upd->bindValue(':abb', $abb, PDO::PARAM_STR);
+            $upd->bindValue(':desc', $description, PDO::PARAM_STR);
+            $upd->bindValue(':sched', $meetingSchedule, $meetingSchedule === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
+            $upd->bindValue(':cover_doc', $coverDocId, $coverDocId === null ? PDO::PARAM_NULL : PDO::PARAM_INT);
+            $upd->bindValue(':has_img', $coverDocId !== null ? 1 : 0, PDO::PARAM_INT);
+            $upd->bindValue(':img_link', $coverDocId !== null ? "/api/v1/dms/documents/{$coverDocId}/preview" : null, $coverDocId === null ? PDO::PARAM_NULL : PDO::PARAM_STR);
+            $upd->bindValue(':cid', $clubId, PDO::PARAM_INT);
+            $upd->bindValue(':sid', $schoolId, PDO::PARAM_INT);
+            $upd->execute();
 
-        if (isset($body['gallery_document_ids']) && is_array($body['gallery_document_ids'])) {
-            $docIds = $this->extractPositiveIntList($body['gallery_document_ids']);
-            foreach ($docIds as $docId) {
-                $this->assertDocumentInSchool($docId, $schoolId);
+            if (isset($body['gallery_document_ids']) && is_array($body['gallery_document_ids'])) {
+                $docIds = $this->extractPositiveIntList($body['gallery_document_ids']);
+                foreach ($docIds as $docId) {
+                    $this->assertDocumentInSchool($docId, $schoolId);
+                }
+                $this->pdo->prepare('UPDATE club_images SET is_deleted = 1, date_modified = NOW(6) WHERE club_id = :cid')->execute([':cid' => $clubId]);
+                foreach ($docIds as $docId) {
+                    $this->pdo->prepare(
+                        'INSERT INTO club_images (club_id, image_title, image_link, document_id, is_deleted, created_by_club_admin_id, date_created, date_modified)
+                         VALUES (:cid, :title, :link, :doc_id, 0, NULL, NOW(6), NOW(6))'
+                    )->execute([
+                        ':cid' => $clubId,
+                        ':title' => $title . ' Gallery',
+                        ':link' => "/api/v1/dms/documents/{$docId}/preview",
+                        ':doc_id' => $docId,
+                    ]);
+                }
             }
-            $this->pdo->prepare('UPDATE club_images SET is_deleted = 1, date_modified = NOW(6) WHERE club_id = :cid')->execute([':cid' => $clubId]);
-            foreach ($docIds as $docId) {
-                $this->pdo->prepare(
-                    'INSERT INTO club_images (club_id, image_title, image_link, document_id, is_deleted, created_by_club_admin_id, date_created, date_modified)
-                     VALUES (:cid, :title, :link, :doc_id, 0, NULL, NOW(6), NOW(6))'
-                )->execute([
-                    ':cid' => $clubId,
-                    ':title' => $title . ' Gallery',
-                    ':link' => "/api/v1/dms/documents/{$docId}/preview",
-                    ':doc_id' => $docId,
-                ]);
-            }
-        }
 
-        if (isset($body['linked_event_ids']) && is_array($body['linked_event_ids'])) {
-            foreach ($this->extractPositiveIntList($body['linked_event_ids']) as $evId) {
-                $this->fetchEventOrFail($evId, $schoolId);
-                $this->pdo->prepare(
-                    'INSERT INTO club_events (club_id, event_id, date_created, date_modified)
-                     VALUES (:cid, :eid, NOW(6), NOW(6))
-                     ON DUPLICATE KEY UPDATE date_modified = NOW(6)'
-                )->execute([':cid' => $clubId, ':eid' => $evId]);
+            if (isset($body['linked_event_ids']) && is_array($body['linked_event_ids'])) {
+                foreach ($this->extractPositiveIntList($body['linked_event_ids']) as $evId) {
+                    $this->fetchEventOrFail($evId, $schoolId);
+                    $this->pdo->prepare(
+                        'INSERT INTO club_events (club_id, event_id, date_created, date_modified)
+                         VALUES (:cid, :eid, NOW(6), NOW(6))
+                         ON DUPLICATE KEY UPDATE date_modified = NOW(6)'
+                    )->execute([':cid' => $clubId, ':eid' => $evId]);
+                }
             }
+            $this->pdo->commit();
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $e;
         }
 
         return $this->getClub($session, $clubId);
@@ -1702,8 +1711,8 @@ final class Stage4MessagingSocialService
             throw new ForbiddenException('forbidden_role', 'Only the author or a moderator may delete a discussion');
         }
 
-        $this->pdo->prepare('UPDATE discuss SET is_deleted = 1, date_modified = NOW(6) WHERE discuss_id = :did')
-            ->execute([':did' => $discussId]);
+        $this->pdo->prepare('UPDATE discuss SET is_deleted = 1, date_modified = NOW(6) WHERE discuss_id = :did AND school_id = :sid')
+            ->execute([':did' => $discussId, ':sid' => $schoolId]);
 
         return ['deleted' => true, 'discuss_id' => $discussId];
     }

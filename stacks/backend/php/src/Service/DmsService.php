@@ -1338,9 +1338,7 @@ final class DmsService
         $presignToken = base64_encode("{$tokenPayload}:{$sig}");
         $inlinePreviewPath = "/api/v1/dms/documents/{$documentId}/preview?presign_token=" . rawurlencode($presignToken);
 
-        $directUrl = $this->storage instanceof S3CompatibleStorageAdapter
-            ? $this->storage->buildPresignedGetUrl((string) $ver['storage_key'], $ttl)
-            : $inlinePreviewPath;
+        $directUrl = $inlinePreviewPath;
 
         $this->insertAuditLog($schoolId, $documentId, $targetVersionId, $session, 'presign', [
             'expires_in_seconds' => $ttl,
@@ -3940,7 +3938,10 @@ final class DmsService
      */
     private function assertStorageQuotaAvailable(int $schoolId, int $incomingBytes): void
     {
-        if ($this->config->dmsSchoolQuotaBytes > 0) {
+        $effectiveSchoolQuota = $schoolId === 1
+            ? min($this->config->dmsSchoolQuotaBytes, $this->config->dmsDemoSchoolQuotaBytes)
+            : $this->config->dmsSchoolQuotaBytes;
+        if ($effectiveSchoolQuota > 0) {
             $stmt = $this->pdo->prepare(
                 'SELECT COALESCE(SUM(dv.byte_size), 0)
                  FROM dms_document_versions dv
@@ -3949,12 +3950,12 @@ final class DmsService
             );
             $stmt->execute([':school_id' => $schoolId]);
             $schoolUsed = (int) $stmt->fetchColumn();
-            if ($schoolUsed + $incomingBytes > $this->config->dmsSchoolQuotaBytes) {
+            if ($schoolUsed + $incomingBytes > $effectiveSchoolQuota) {
                 throw new ValidationException([
                     'file' => sprintf(
                         'School DMS storage quota exceeded (%d / %d bytes)',
                         $schoolUsed + $incomingBytes,
-                        $this->config->dmsSchoolQuotaBytes
+                        $effectiveSchoolQuota
                     ),
                 ]);
             }
@@ -3992,18 +3993,19 @@ final class DmsService
             'SELECT d.document_id, COALESCE(dv.byte_size, 0) AS byte_size, dv.storage_key
              FROM dms_documents d
              LEFT JOIN dms_document_versions dv ON dv.document_id = d.document_id
-             WHERE d.is_deleted = 1 AND d.updated_at < DATE_SUB(NOW(6), INTERVAL :days DAY)'
+             WHERE d.is_deleted = 1 AND COALESCE(d.deleted_at, d.updated_at) < DATE_SUB(NOW(6), INTERVAL :days DAY)'
         );
         $stmt->bindValue(':days', $days, PDO::PARAM_INT);
         $stmt->execute();
 
         $docBytes = [];
-        $keys = [];
+        $docKeys = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
             $docId = (int) $row['document_id'];
             $docBytes[$docId] = ($docBytes[$docId] ?? 0) + (int) $row['byte_size'];
+            $docKeys[$docId] ??= [];
             if (is_string($row['storage_key'] ?? null) && $row['storage_key'] !== '') {
-                $keys[$row['storage_key']] = true;
+                $docKeys[$docId][$row['storage_key']] = true;
             }
         }
 
@@ -4011,26 +4013,48 @@ final class DmsService
             return ['purged_documents' => 0, 'purged_bytes' => 0];
         }
 
-        foreach (array_keys($keys) as $key) {
-            try {
-                $this->storage->delete($key);
-            } catch (Throwable) {
-                // Best-effort blob removal; continue purging DB rows.
+        $purgeableIds = [];
+        $purgedBytes = 0;
+        foreach ($docKeys as $docId => $keyMap) {
+            $allDeleted = true;
+            foreach (array_keys($keyMap) as $key) {
+                try {
+                    $this->storage->delete($key);
+                } catch (Throwable $e) {
+                    $allDeleted = false;
+                    error_log(sprintf('[dms.purge] failed to delete blob for doc=%d key=%s: %s', $docId, $key, $e->getMessage()));
+                }
+            }
+            if ($allDeleted) {
+                $purgeableIds[] = $docId;
+                $purgedBytes += $docBytes[$docId];
             }
         }
 
-        $ids = array_keys($docBytes);
-        $placeholders = implode(', ', array_fill(0, count($ids), '?'));
-        $delVersions = $this->pdo->prepare("DELETE FROM dms_document_versions WHERE document_id IN ({$placeholders})");
-        $delVersions->execute($ids);
-        $delLinks = $this->pdo->prepare("DELETE FROM dms_entity_links WHERE document_id IN ({$placeholders})");
-        $delLinks->execute($ids);
-        $delDocs = $this->pdo->prepare("DELETE FROM dms_documents WHERE document_id IN ({$placeholders})");
-        $delDocs->execute($ids);
+        if ($purgeableIds === []) {
+            return ['purged_documents' => 0, 'purged_bytes' => 0];
+        }
+
+        $placeholders = implode(', ', array_fill(0, count($purgeableIds), '?'));
+        $this->pdo->beginTransaction();
+        try {
+            $delVersions = $this->pdo->prepare("DELETE FROM dms_document_versions WHERE document_id IN ({$placeholders})");
+            $delVersions->execute($purgeableIds);
+            $delLinks = $this->pdo->prepare("DELETE FROM dms_entity_links WHERE document_id IN ({$placeholders})");
+            $delLinks->execute($purgeableIds);
+            $delDocs = $this->pdo->prepare("DELETE FROM dms_documents WHERE document_id IN ({$placeholders})");
+            $delDocs->execute($purgeableIds);
+            $this->pdo->commit();
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
+            throw $e;
+        }
 
         return [
-            'purged_documents' => count($ids),
-            'purged_bytes' => array_sum($docBytes),
+            'purged_documents' => count($purgeableIds),
+            'purged_bytes' => $purgedBytes,
         ];
     }
 
