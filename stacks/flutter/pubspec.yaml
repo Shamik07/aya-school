@@ -73,6 +73,12 @@ flutter:
 
   assets:
     - assets/images/signin-editorial.jpg
+    - assets/images/onboarding/teacher-desktop.webp
+    - assets/images/onboarding/student-desktop.webp
+    - assets/images/onboarding/parent-desktop.webp
+    - assets/images/onboarding/kids-desktop.webp
+    - assets/images/onboarding/kids-mobile.webp
+    - assets/images/onboarding/principal-desktop.webp
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -1939,14 +1939,16 @@ class _SchoolUsersBody extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 112),
+              constraints: const BoxConstraints(maxHeight: 220),
               child: SingleChildScrollView(
                 child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                  spacing: 6,
+                  runSpacing: 6,
                   children: [
                     for (var i = 0; i < _roleFilters.length; i++)
                       FilterChip(
+                        visualDensity: VisualDensity.compact,
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         label: Text(_roleFilters[i].$2),
                         selected: model.roleFilter == _roleFilters[i].$1,
                         onSelected:

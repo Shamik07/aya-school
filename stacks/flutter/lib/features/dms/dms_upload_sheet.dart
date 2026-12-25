@@ -35,7 +35,8 @@ Future<bool?> showDmsUploadSheet({
   return AppAdaptiveSheet.show<bool>(
     context: context,
     title: initialBatchMode ? 'Batch Scan & Upload' : 'Upload Document',
-    subtitle: 'PDF, images, CSV, TXT, DOCX, or XLSX (up to 10 MB per file)',
+    subtitle:
+        'PDF, images, CSV, TXT, DOCX, or XLSX (up to ${model.maxUploadMiB} MiB per file)',
     maxDialogWidth: 620,
     builder:
         (sheetCtx) => _DmsUploadBody(
@@ -171,15 +172,15 @@ class _DmsUploadBodyState extends State<_DmsUploadBody> {
     });
   }
 
-  static const int _maxUploadBytes = 10 * 1024 * 1024;
-
   String? _validatePickedFiles(List<PickedFileData> files) {
+    final maxBytes = widget.model.maxUploadBytes;
+    final maxMiB = widget.model.maxUploadMiB;
     for (final file in files) {
       if (file.bytes.isEmpty) {
         return '${file.filename} is empty. Choose a valid file.';
       }
-      if (file.bytes.length > _maxUploadBytes) {
-        return '${file.filename} exceeds the 10 MB limit.';
+      if (file.bytes.length > maxBytes) {
+        return '${file.filename} exceeds the $maxMiB MiB limit.';
       }
     }
     return null;

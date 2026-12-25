@@ -12,6 +12,7 @@ import '../../core/dms/dms_models.dart';
 import '../../core/dms/file_download_adapter.dart';
 import '../../core/dms/file_picker_adapter.dart';
 import '../../core/masters/masters_api.dart';
+import '../settings/dms_storage_settings_sheet.dart';
 import 'dms_backoffice_tabs.dart';
 import 'dms_inline_preview.dart';
 import 'dms_upload_sheet.dart';
@@ -164,7 +165,7 @@ class _DmsViewState extends State<DmsView> {
             isWide
                 ? Row(
                   children: [
-                    Expanded(child: _buildTitleBlock(context)),
+                    Expanded(child: _buildTitleBlock(context, model)),
                     if (actionButtons.isNotEmpty) ...[
                       const SizedBox(width: 16),
                       Wrap(
@@ -179,7 +180,7 @@ class _DmsViewState extends State<DmsView> {
                 : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _buildTitleBlock(context),
+                    _buildTitleBlock(context, model),
                     if (actionButtons.isNotEmpty) ...[
                       const SizedBox(height: 12),
                       Wrap(
@@ -195,30 +196,90 @@ class _DmsViewState extends State<DmsView> {
     );
   }
 
-  Widget _buildTitleBlock(BuildContext context) {
+  Widget _buildTitleBlock(BuildContext context, DmsViewModel model) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final vocab = model.vocabulary;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            'Documents',
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w700,
+        Wrap(
+          spacing: 10,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                vocab.isNgoGeneral ? vocab.vaultTitle : 'Documents',
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
-          ),
+            if (model.storageConfig != null)
+              InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap:
+                    model.storageConfig!.canManage
+                        ? () => unawaited(_openStorageSettings(context, model))
+                        : null,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: scheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: scheme.outlineVariant),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        model.isByoStorage
+                            ? Icons.cloud_done_outlined
+                            : Icons.cloud_outlined,
+                        size: 14,
+                        color: scheme.primary,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        model.storageBadgeLabel,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: scheme.onSurface,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
         ),
         const SizedBox(height: 4),
         Text(
-          'School folders, student & staff records, office dispatch, certificates, and renewal alerts',
+          vocab.isNgoGeneral
+              ? 'Statutory 12A/80G/FCRA vaults, grant & beneficiary records, dispatch register, receipts, and renewal alerts'
+              : 'School folders, student & staff records, office dispatch, certificates, and renewal alerts',
           style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
+            color: scheme.onSurfaceVariant,
           ),
         ),
       ],
     );
+  }
+
+  Future<void> _openStorageSettings(
+    BuildContext context,
+    DmsViewModel model,
+  ) async {
+    await DmsStorageSettingsSheet.show(context, widget.dmsApi);
+    if (mounted) {
+      await model.load();
+    }
   }
 
   Widget _buildWorkspaceTabBar(
@@ -262,8 +323,14 @@ class _DmsViewState extends State<DmsView> {
             ? '${tab.label} (${model.verificationQueue!.pendingCount})'
             : tab.label,
       DmsWorkspaceTab.custody => tab.label,
-      DmsWorkspaceTab.dispatch => tab.label,
-      DmsWorkspaceTab.studio => tab.label,
+      DmsWorkspaceTab.dispatch =>
+        model.vocabulary.isNgoGeneral
+            ? model.vocabulary.dispatchTabLabel
+            : tab.label,
+      DmsWorkspaceTab.studio =>
+        model.vocabulary.isNgoGeneral
+            ? model.vocabulary.generatorTabLabel
+            : tab.label,
       DmsWorkspaceTab.radar =>
         model.expiringRadar != null && model.expiringRadar!.totalCount > 0
             ? '${tab.label} (${model.expiringRadar!.totalCount})'

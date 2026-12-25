@@ -10,6 +10,8 @@ class AppAdaptiveSheet extends StatelessWidget {
     this.onClose,
     this.closeTooltip = 'Close',
     this.padding = const EdgeInsets.fromLTRB(24, 8, 24, 24),
+    this.showScrollbar = false,
+    this.showBottomFade = false,
     super.key,
   });
 
@@ -23,6 +25,8 @@ class AppAdaptiveSheet extends StatelessWidget {
   final VoidCallback? onClose;
   final String closeTooltip;
   final EdgeInsetsGeometry padding;
+  final bool showScrollbar;
+  final bool showBottomFade;
 
   /// Presents [builder] inside a modal bottom sheet (`width < 720`) or dialog (`width >= 720`).
   static Future<T?> show<T>({
@@ -32,7 +36,10 @@ class AppAdaptiveSheet extends StatelessWidget {
     String? subtitle,
     List<Widget> actions = const <Widget>[],
     double maxDialogWidth = 560,
+    double? maxDialogHeight,
     bool isDismissible = true,
+    bool showScrollbar = false,
+    bool showBottomFade = false,
     String closeTooltip = 'Close',
   }) {
     final width = MediaQuery.sizeOf(context).width;
@@ -52,6 +59,8 @@ class AppAdaptiveSheet extends StatelessWidget {
               subtitle: subtitle,
               actions: actions,
               closeTooltip: closeTooltip,
+              showScrollbar: showScrollbar,
+              showBottomFade: showBottomFade,
               child: builder(sheetContext),
             ),
           );
@@ -64,10 +73,13 @@ class AppAdaptiveSheet extends StatelessWidget {
       barrierDismissible: isDismissible,
       builder:
           (dialogContext) => Dialog(
+            clipBehavior: Clip.antiAlias,
             child: ConstrainedBox(
               constraints: BoxConstraints(
                 maxWidth: maxDialogWidth,
-                maxHeight: MediaQuery.sizeOf(dialogContext).height * 0.85,
+                maxHeight:
+                    maxDialogHeight ??
+                    MediaQuery.sizeOf(dialogContext).height * 0.85,
               ),
               child: Padding(
                 padding: const EdgeInsets.only(top: 16),
@@ -76,6 +88,8 @@ class AppAdaptiveSheet extends StatelessWidget {
                   subtitle: subtitle,
                   actions: actions,
                   closeTooltip: closeTooltip,
+                  showScrollbar: showScrollbar,
+                  showBottomFade: showBottomFade,
                   child: builder(dialogContext),
                 ),
               ),
@@ -134,7 +148,7 @@ class AppAdaptiveSheet extends StatelessWidget {
           ),
         ),
         const Divider(),
-        Flexible(child: SingleChildScrollView(padding: padding, child: child)),
+        Flexible(child: _buildScrollableBody(theme)),
         if (actions.isNotEmpty) ...[
           const Divider(),
           Padding(
@@ -148,6 +162,71 @@ class AppAdaptiveSheet extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+
+  Widget _buildScrollableBody(ThemeData theme) {
+    final surface =
+        theme.dialogTheme.backgroundColor ?? theme.colorScheme.surface;
+    final scrollable =
+        showScrollbar
+            ? _SheetScrollbar(padding: padding, child: child)
+            : SingleChildScrollView(padding: padding, child: child);
+    if (!showBottomFade) return scrollable;
+    return Stack(
+      children: [
+        scrollable,
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 20,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [surface.withValues(alpha: 0), surface],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SheetScrollbar extends StatefulWidget {
+  const _SheetScrollbar({required this.padding, required this.child});
+
+  final EdgeInsetsGeometry padding;
+  final Widget child;
+
+  @override
+  State<_SheetScrollbar> createState() => _SheetScrollbarState();
+}
+
+class _SheetScrollbarState extends State<_SheetScrollbar> {
+  final ScrollController _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scrollbar(
+      controller: _controller,
+      thumbVisibility: true,
+      child: SingleChildScrollView(
+        controller: _controller,
+        padding: widget.padding,
+        child: widget.child,
+      ),
     );
   }
 }

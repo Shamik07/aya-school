@@ -1,13 +1,16 @@
 import 'dart:async';
 
 import 'package:aya_ui/aya_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:stacked/stacked.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/routes.dart';
 import '../../core/auth/auth_api.dart';
+import '../../core/auth/role_labels.dart';
 import '../../core/diagnostics/diagnostics.dart';
 import '../../core/dms/dms_api.dart';
 import '../../core/dms/dms_models.dart';
@@ -33,6 +36,7 @@ class GuestMicrositeView extends StatefulWidget {
     this.fileDownloader,
     this.initialGuestSchoolId,
     this.enableNetworkMapTiles,
+    this.apiBaseUrl,
     this.diagnostics = const NoopDiagnostics(),
     this.embedded = false,
     super.key,
@@ -46,6 +50,7 @@ class GuestMicrositeView extends StatefulWidget {
   final FileDownloadAdapter? fileDownloader;
   final int? initialGuestSchoolId;
   final bool? enableNetworkMapTiles;
+  final String? apiBaseUrl;
   final Diagnostics diagnostics;
   final bool embedded;
 
@@ -69,6 +74,21 @@ class _GuestMicrositeViewState extends State<GuestMicrositeView> {
   final TextEditingController _enqMessageCtrl = TextEditingController();
   final GlobalKey<FormState> _enquiryFormKey = GlobalKey<FormState>();
   String _selectedEnquiryGrade = 'Grade 5-8';
+
+  String _resolveMediaUrl(String rawUrl) {
+    final trimmed = rawUrl.trim();
+    if (trimmed.isEmpty) return '';
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+      return trimmed;
+    }
+    final configured = (widget.apiBaseUrl ?? '').trim();
+    final origin =
+        configured.isNotEmpty
+            ? configured.replaceAll(RegExp(r'/+$'), '')
+            : (kIsWeb ? Uri.base.origin : '');
+    if (origin.isEmpty) return trimmed;
+    return trimmed.startsWith('/') ? '$origin$trimmed' : '$origin/$trimmed';
+  }
 
   @override
   void dispose() {
@@ -218,22 +238,103 @@ class _GuestMicrositeViewState extends State<GuestMicrositeView> {
     );
   }
 
+  static const List<GuestMicrositeTab> _primaryTabs = <GuestMicrositeTab>[
+    GuestMicrositeTab.home,
+    GuestMicrositeTab.coursesFees,
+    GuestMicrositeTab.results,
+    GuestMicrositeTab.gallery,
+    GuestMicrositeTab.reviews,
+    GuestMicrositeTab.locationMap,
+    GuestMicrositeTab.contact,
+  ];
+
+  static final List<GuestMicrositeTab> _overflowTabs = <GuestMicrositeTab>[
+    for (final tab in GuestMicrositeTab.values)
+      if (!_primaryTabs.contains(tab) && tab != GuestMicrositeTab.enquireNow)
+        tab,
+  ];
+
   Widget _build14TabSelector(
     BuildContext context,
     GuestMicrositeViewModel model,
   ) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (final tab in GuestMicrositeTab.values)
-          ChoiceChip(
-            key: ValueKey<String>('microsite_tab_${tab.name}'),
-            label: Text(tab.label),
-            selected: model.activeTab == tab,
-            onSelected: (_) => model.setTab(tab),
+    final overflowSelected = _overflowTabs.contains(model.activeTab);
+    final tabChips = <Widget>[
+      for (final tab in _primaryTabs)
+        ChoiceChip(
+          key: ValueKey<String>('microsite_tab_${tab.name}'),
+          label: Text(tab.label),
+          selected: model.activeTab == tab,
+          onSelected: (_) => model.setTab(tab),
+        ),
+      PopupMenuButton<GuestMicrositeTab>(
+        tooltip: 'More school sections',
+        onSelected: model.setTab,
+        itemBuilder:
+            (ctx) => [
+              for (final tab in _overflowTabs)
+                PopupMenuItem<GuestMicrositeTab>(
+                  value: tab,
+                  child: Text(tab.label),
+                ),
+            ],
+        child: IgnorePointer(
+          child: ChoiceChip(
+            label: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(overflowSelected ? model.activeTab.label : 'More'),
+                const SizedBox(width: 2),
+                const Icon(Icons.arrow_drop_down, size: 16),
+              ],
+            ),
+            selected: overflowSelected,
+            onSelected: (_) {},
           ),
-      ],
+        ),
+      ),
+    ];
+    final enquireButton = FilledButton.icon(
+      key: const ValueKey<String>('microsite_tab_enquireNow'),
+      style: FilledButton.styleFrom(
+        visualDensity: VisualDensity.compact,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      ),
+      onPressed: () => model.setTab(GuestMicrositeTab.enquireNow),
+      icon: const Icon(Icons.send_outlined, size: 16),
+      label: const Text('Enquire Now'),
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth >= 900) {
+          return Row(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < tabChips.length; i++) ...[
+                        tabChips[i],
+                        if (i < tabChips.length - 1) const SizedBox(width: 8),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              enquireButton,
+            ],
+          );
+        }
+        return Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [...tabChips, enquireButton],
+        );
+      },
     );
   }
 
@@ -363,6 +464,7 @@ class _GuestMicrositeViewState extends State<GuestMicrositeView> {
           );
         }
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final f in ms.founders) ...[
               Card(
@@ -643,7 +745,10 @@ class _GuestMicrositeViewState extends State<GuestMicrositeView> {
                       '${plan.description} • ${plan.installments} installments',
                     ),
                     trailing: AppStatusBadge(
-                      label: 'INR ${plan.annualTotalInr.toStringAsFixed(0)}/yr',
+                      label: AyaLabels.formatIndianCurrency(
+                        plan.annualTotalInr,
+                        suffix: '/yr',
+                      ),
                       tone: AppStatusTone.primary,
                     ),
                   ),
@@ -662,6 +767,7 @@ class _GuestMicrositeViewState extends State<GuestMicrositeView> {
           );
         }
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final r in ms.results) ...[
               Card(
@@ -726,24 +832,41 @@ class _GuestMicrositeViewState extends State<GuestMicrositeView> {
               for (final g in ms.gallery) ...[
                 Card(
                   child: ListTile(
-                    leading: Icon(
-                      Icons.photo_camera_back_outlined,
-                      color: scheme.primary,
-                    ),
+                    leading:
+                        g.previewUrl != null && g.previewUrl!.trim().isNotEmpty
+                            ? ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: Image.network(
+                                _resolveMediaUrl(g.previewUrl!),
+                                width: 48,
+                                height: 48,
+                                fit: BoxFit.cover,
+                                errorBuilder:
+                                    (_, __, ___) => Icon(
+                                      Icons.photo_camera_back_outlined,
+                                      color: scheme.primary,
+                                    ),
+                              ),
+                            )
+                            : Icon(
+                              Icons.photo_camera_back_outlined,
+                              color: scheme.primary,
+                            ),
                     title: Text(g.title),
                     subtitle: Text(g.description),
-                    trailing:
-                        g.documentId != null
-                            ? AppStatusBadge(
-                              label: 'Photo #${g.documentId}',
-                              tone: AppStatusTone.neutral,
-                            )
-                            : null,
                   ),
                 ),
                 const SizedBox(height: 8),
               ],
-            if (model.isSignedIn && ms.schoolId != null) ...[
+            if (model.isSignedIn &&
+                widget
+                        .authApi
+                        .currentSession
+                        ?.activeContext
+                        .role
+                        .isAdminOrPrincipal ==
+                    true &&
+                ms.schoolId != null) ...[
               const SizedBox(height: 12),
               EntityDocumentVault(
                 authApi: widget.authApi,
@@ -752,7 +875,7 @@ class _GuestMicrositeViewState extends State<GuestMicrositeView> {
                 fileDownloader: _fileDownloader,
                 entityType: 'gallery',
                 entityId: ms.schoolId!,
-                entityLabel: 'Public Campus Brochure & Gallery Vault',
+                entityLabel: 'Campus Brochure & Gallery Vault',
                 defaultScope: DmsVisibilityScope.school,
                 diagnostics: widget.diagnostics,
               ),
@@ -1020,6 +1143,66 @@ class _GuestMicrositeViewState extends State<GuestMicrositeView> {
                         title: const Text('Office Hours'),
                         subtitle: Text(c.officeHours!),
                       ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        if (c.phone != null && c.phone!.trim().isNotEmpty)
+                          OutlinedButton.icon(
+                            onPressed: () {
+                              final cleanPhone = c.phone!.replaceAll(
+                                RegExp(r'[^+\d]'),
+                                '',
+                              );
+                              unawaited(
+                                launchUrl(
+                                  Uri(scheme: 'tel', path: cleanPhone),
+                                  mode: LaunchMode.externalApplication,
+                                ),
+                              );
+                            },
+                            icon: const Icon(Icons.call_outlined, size: 18),
+                            label: const Text('Call'),
+                          ),
+                        OutlinedButton.icon(
+                          onPressed: () {
+                            final msg =
+                                'Hello, I would like to enquire about admissions at ${ms.home.title}.';
+                            final uri = Uri.https('wa.me', '/', {'text': msg});
+                            unawaited(
+                              launchUrl(
+                                uri,
+                                mode: LaunchMode.externalApplication,
+                                webOnlyWindowName: '_blank',
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.chat_outlined, size: 18),
+                          label: const Text('WhatsApp'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () {
+                            final lat = ms.locationMap.lat ?? 19.1197;
+                            final lng = ms.locationMap.lng ?? 72.9051;
+                            final uri = Uri.https(
+                              'www.google.com',
+                              '/maps/search/',
+                              {'api': '1', 'query': '$lat,$lng'},
+                            );
+                            unawaited(
+                              launchUrl(
+                                uri,
+                                mode: LaunchMode.externalApplication,
+                                webOnlyWindowName: '_blank',
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.directions_outlined, size: 18),
+                          label: const Text('Directions'),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),

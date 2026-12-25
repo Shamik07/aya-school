@@ -131,7 +131,7 @@ class _LearningHubViewState extends State<LearningHubView> {
                   AyaUnderlineTab(key: 'library', label: 'Library'),
                   AyaUnderlineTab(key: 'quizzes', label: 'Quizzes'),
                   AyaUnderlineTab(key: 'videos', label: 'Videos & Pop-Quizzes'),
-                  AyaUnderlineTab(key: 'conversations', label: 'Conversations'),
+                  AyaUnderlineTab(key: 'conversations', label: 'Word Duel'),
                   AyaUnderlineTab(key: 'flashcards', label: 'Flashcards'),
                   AyaUnderlineTab(
                     key: 'plansAndBadges',

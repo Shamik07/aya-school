@@ -4,6 +4,7 @@ import 'package:stacked/stacked.dart';
 
 import '../../core/auth/auth_api.dart';
 import '../../core/auth/session.dart';
+import '../../core/config/org_vocabulary.dart';
 import '../../core/diagnostics/diagnostics.dart';
 import '../../core/dms/dms_api.dart';
 import '../../core/dms/dms_models.dart';
@@ -71,6 +72,7 @@ class DmsViewModel extends BaseViewModel {
 
   bool hasLoaded = false;
   bool isSubmitting = false;
+  DmsStorageConfig? storageConfig;
   String? errorMessage;
   String? actionMessage;
   int _loadCounter = 0;
@@ -130,8 +132,38 @@ class DmsViewModel extends BaseViewModel {
   DmsVisibilityScope get defaultUploadScope =>
       DmsRbacPolicy.defaultUploadScope(activeContext);
 
-  List<DmsOfficialTemplate> get permittedTemplates =>
-      DmsRbacPolicy.permittedTemplates(activeContext);
+  OrgVocabulary get vocabulary =>
+      OrgVocabulary(AyaOrgProfile.fromWire(storageConfig?.orgProfile));
+
+  int get maxUploadBytes => storageConfig?.maxUploadBytes ?? (10 * 1024 * 1024);
+
+  int get maxUploadMiB =>
+      (maxUploadBytes / (1024 * 1024)).round().clamp(1, 100);
+
+  bool get isByoStorage => storageConfig?.isByoStorage ?? false;
+
+  String get storageBadgeLabel {
+    final cfg = storageConfig;
+    if (cfg == null) return 'Aya Managed';
+    if (cfg.displayLabel != null && cfg.displayLabel!.trim().isNotEmpty) {
+      return cfg.displayLabel!.trim();
+    }
+    return switch (cfg.storageDriver) {
+      'google_drive' => 'Google Drive',
+      's3_custom' => 'Custom S3',
+      _ => 'Aya Managed',
+    };
+  }
+
+  List<DmsOfficialTemplate> get permittedTemplates {
+    final base = DmsRbacPolicy.permittedTemplates(activeContext);
+    if (vocabulary.isNgoGeneral) {
+      return base
+          .where((tpl) => tpl.isNgoTemplate || tpl.isSharedTemplate)
+          .toList();
+    }
+    return base.where((tpl) => !tpl.isNgoTemplate).toList();
+  }
 
   int get totalVersions =>
       documents.fold<int>(0, (sum, doc) => sum + doc.versionCount);
@@ -207,6 +239,11 @@ class DmsViewModel extends BaseViewModel {
         loadedReqs = await _dmsApi.listRequirements();
       } catch (_) {}
 
+      DmsStorageConfig? loadedStorageConfig = storageConfig;
+      try {
+        loadedStorageConfig = await _dmsApi.getStorageConfig();
+      } catch (_) {}
+
       DmsVerificationQueueResult? loadedQueue;
       List<DmsCustodyRecord> loadedCustody = custodyRecords;
       List<DmsDispatchEntry> loadedDispatches = dispatchEntries;
@@ -245,6 +282,7 @@ class DmsViewModel extends BaseViewModel {
       folderTree = DmsFolder.buildTree(loadedFolders);
       documents = loadedDocs;
       requirements = loadedReqs;
+      storageConfig = loadedStorageConfig;
       verificationQueue = loadedQueue;
       custodyRecords = loadedCustody;
       dispatchEntries = loadedDispatches;

@@ -1297,11 +1297,9 @@ class _DmsGeneratorStudioTabState extends State<DmsGeneratorStudioTab> {
                       Row(
                         children: [
                           Expanded(
-                            child: AppTextField(
-                              label:
-                                  'Target ${activeTpl.defaultEntityType.label} ID',
+                            child: _TargetEntityPickerField(
+                              entityType: activeTpl.defaultEntityType,
                               controller: _entityIdCtrl,
-                              keyboardType: TextInputType.number,
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -1601,4 +1599,115 @@ class _SheetControllersOwnerState extends State<_SheetControllersOwner> {
 
   @override
   Widget build(BuildContext context) => widget.child;
+}
+
+class _EntityOption {
+  const _EntityOption({
+    required this.id,
+    required this.name,
+    required this.subtitle,
+  });
+
+  final int id;
+  final String name;
+  final String subtitle;
+
+  String get display => '$name · $subtitle';
+}
+
+class _TargetEntityPickerField extends StatelessWidget {
+  const _TargetEntityPickerField({
+    required this.entityType,
+    required this.controller,
+  });
+
+  final DmsEntityType entityType;
+  final TextEditingController controller;
+
+  static const List<_EntityOption> _studentOptions = <_EntityOption>[
+    _EntityOption(id: 1001, name: 'Asha Patel', subtitle: 'Grade 5-A'),
+    _EntityOption(id: 1002, name: 'Rohan Patel', subtitle: 'Grade 5-A'),
+    _EntityOption(id: 1003, name: 'Aarav Patel', subtitle: 'KG-A'),
+    _EntityOption(id: 117, name: 'Sana Shaikh', subtitle: 'Alumni'),
+  ];
+
+  static const List<_EntityOption> _staffOptions = <_EntityOption>[
+    _EntityOption(id: 104, name: 'Priya Sharma', subtitle: 'Subject Teacher'),
+    _EntityOption(id: 105, name: 'Kabir Verma', subtitle: 'Class Teacher'),
+    _EntityOption(id: 106, name: 'Neha Kulkarni', subtitle: 'Registrar'),
+    _EntityOption(id: 107, name: 'Ritu Desai', subtitle: 'HR Office'),
+    _EntityOption(id: 108, name: 'Suresh Iyer', subtitle: 'Accounts'),
+    _EntityOption(id: 109, name: 'Rajesh Pawar', subtitle: 'Transport'),
+    _EntityOption(id: 101, name: 'Dr. Nair', subtitle: 'Principal'),
+    _EntityOption(id: 102, name: 'Dev Mehta', subtitle: 'School Admin'),
+  ];
+
+  static const List<_EntityOption> _cashFlowOptions = <_EntityOption>[
+    _EntityOption(id: 1, name: 'Term 1 Tuition Receipt', subtitle: 'Accounts'),
+    _EntityOption(id: 2, name: 'Transport Fee Receipt', subtitle: 'Accounts'),
+  ];
+
+  List<_EntityOption> get _options => switch (entityType) {
+    DmsEntityType.student => _studentOptions,
+    DmsEntityType.staff => _staffOptions,
+    DmsEntityType.cashFlow => _cashFlowOptions,
+    _ => const <_EntityOption>[],
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final options = _options;
+    if (options.isEmpty) {
+      return AppTextField(
+        label: 'Target ${entityType.label}',
+        controller: controller,
+        keyboardType: TextInputType.number,
+      );
+    }
+    final currentId = int.tryParse(controller.text.trim());
+    final initialMatch =
+        currentId == null
+            ? null
+            : options.where((o) => o.id == currentId).firstOrNull;
+    return Autocomplete<_EntityOption>(
+      key: ValueKey<String>('${entityType.name}_${controller.text}'),
+      initialValue: TextEditingValue(
+        text: initialMatch?.display ?? controller.text,
+      ),
+      displayStringForOption: (opt) => opt.display,
+      optionsBuilder: (textValue) {
+        final query = textValue.text.trim().toLowerCase();
+        if (query.isEmpty) return options;
+        return options.where(
+          (opt) =>
+              opt.name.toLowerCase().contains(query) ||
+              opt.subtitle.toLowerCase().contains(query) ||
+              '${opt.id}'.contains(query),
+        );
+      },
+      onSelected: (opt) {
+        controller.text = '${opt.id}';
+      },
+      fieldViewBuilder: (context, fieldCtrl, focusNode, onFieldSubmitted) {
+        return TextField(
+          controller: fieldCtrl,
+          focusNode: focusNode,
+          onSubmitted: (_) => onFieldSubmitted(),
+          onChanged: (val) {
+            final numeric = int.tryParse(val.trim());
+            if (numeric != null && numeric > 0) {
+              controller.text = '$numeric';
+            }
+          },
+          decoration: InputDecoration(
+            labelText: 'Select ${entityType.label}',
+            hintText: 'Search by name, grade, or role',
+            prefixIcon: const Icon(Icons.search, size: 18),
+            border: const OutlineInputBorder(),
+            isDense: true,
+          ),
+        );
+      },
+    );
+  }
 }

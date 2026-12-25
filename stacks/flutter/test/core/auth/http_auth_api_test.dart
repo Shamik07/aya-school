@@ -492,5 +492,139 @@ void main() {
         );
       },
     );
+
+    test(
+      'multi-school login with null active_context.role auto-switches cleanly without sessionExpired',
+      () async {
+        final calls = <String>[];
+        final client = AyaApiClient(
+          baseUrl: 'http://127.0.0.1:8080',
+          httpClient: MockClient((request) async {
+            calls.add('${request.method} ${request.url.path}');
+            if (request.url.path == '/api/v1/auth/login') {
+              return http.Response(
+                jsonEncode({
+                  'access_token': 'bearer-multi',
+                  'token_type': 'Bearer',
+                  'expires_at': '2026-12-21T00:00:00Z',
+                  'user': {
+                    'user_id': 106,
+                    'name': 'Dev Mehta',
+                    'email': 'admin.dev@aya.example.test',
+                    'phone': '+910000000006',
+                    'user_blocked': false,
+                  },
+                  'active_context': {
+                    'school_id': null,
+                    'prime_id': null,
+                    'role': null,
+                  },
+                  'memberships': [
+                    {
+                      'school_id': 1,
+                      'school_name': 'Aya Demo Academy',
+                      'prime_id': 106,
+                      'roles': ['school_admin', 'teacher'],
+                      'default_role': 'school_admin',
+                    },
+                    {
+                      'school_id': 2,
+                      'school_name': 'Aya Vidyavihar Campus',
+                      'prime_id': 107,
+                      'roles': ['school_admin'],
+                      'default_role': 'school_admin',
+                    },
+                  ],
+                }),
+                200,
+              );
+            }
+            if (request.url.path == '/api/v1/context/switch') {
+              final body = jsonDecode(request.body) as Map<String, dynamic>;
+              expect(body['school_id'], 1);
+              expect(body['role'], 'school_admin');
+              return http.Response(
+                jsonEncode({
+                  'active_context': {
+                    'school_id': 1,
+                    'prime_id': 106,
+                    'role': 'school_admin',
+                  },
+                }),
+                200,
+              );
+            }
+            return http.Response('{}', 404);
+          }),
+        );
+
+        final api = HttpAuthApi(client);
+        final session = await api.signIn(
+          identifier: 'admin.dev@aya.example.test',
+          password: MockAuthApi.demoPassword,
+        );
+
+        expect(calls, [
+          'POST /api/v1/auth/login',
+          'POST /api/v1/context/switch',
+        ]);
+        expect(session.activeContext.schoolId, 1);
+        expect(session.activeContext.role, AyaRole.schoolAdmin);
+        expect(api.currentSession?.activeContext.role, AyaRole.schoolAdmin);
+      },
+    );
+
+    test(
+      'login with unknown non-empty active_context.role stays fail-closed and skips auto-switch',
+      () async {
+        final calls = <String>[];
+        final client = AyaApiClient(
+          baseUrl: 'http://127.0.0.1:8080',
+          httpClient: MockClient((request) async {
+            calls.add('${request.method} ${request.url.path}');
+            if (request.url.path == '/api/v1/auth/login') {
+              return http.Response(
+                jsonEncode({
+                  'access_token': 'bearer-unknown',
+                  'token_type': 'Bearer',
+                  'expires_at': '2026-12-21T00:00:00Z',
+                  'user': {
+                    'user_id': 106,
+                    'name': 'Dev Mehta',
+                    'email': 'admin.dev@aya.example.test',
+                    'user_blocked': false,
+                  },
+                  'active_context': {
+                    'school_id': 1,
+                    'prime_id': 106,
+                    'role': 'unrecognized_future_role',
+                  },
+                  'memberships': [
+                    {
+                      'school_id': 1,
+                      'school_name': 'Aya Demo Academy',
+                      'prime_id': 106,
+                      'roles': ['school_admin'],
+                      'default_role': 'school_admin',
+                    },
+                  ],
+                }),
+                200,
+              );
+            }
+            return http.Response('{}', 404);
+          }),
+        );
+
+        final api = HttpAuthApi(client);
+        final session = await api.signIn(
+          identifier: 'admin.dev@aya.example.test',
+          password: MockAuthApi.demoPassword,
+        );
+
+        expect(calls, ['POST /api/v1/auth/login']);
+        expect(session.activeContext.role, AyaRole.unknown);
+      },
+    );
   });
 }

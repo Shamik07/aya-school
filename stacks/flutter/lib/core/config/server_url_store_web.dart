@@ -119,6 +119,12 @@ final class WebServerUrlStore implements ServerUrlStore {
       // Fall back to in-memory storage if localStorage throws.
     }
   }
+
+  @override
+  bool readHasSeenOnboarding() => true;
+
+  @override
+  void writeHasSeenOnboarding(bool seen) {}
 }
 
 ServerUrlStore createPlatformServerUrlStore() => WebServerUrlStore();

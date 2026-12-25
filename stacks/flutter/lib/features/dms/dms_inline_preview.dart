@@ -34,7 +34,7 @@ Future<void> showDmsInlinePreviewModal({
           dmsApi: dmsApi,
           fileDownloader: fileDownloader,
           versionId: versionId,
-          height: 460,
+          height: 540,
           diagnostics: diagnostics,
         ),
   );
@@ -47,7 +47,7 @@ class DmsInlinePreview extends StatefulWidget {
     required this.dmsApi,
     required this.fileDownloader,
     this.versionId,
-    this.height = 420,
+    this.height = 520,
     this.diagnostics = const NoopDiagnostics(),
     this.onPreviewStateChanged,
     super.key,

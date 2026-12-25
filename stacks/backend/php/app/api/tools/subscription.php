@@ -8404,7 +8404,7 @@ class subscription
         $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 
         // Additional headers
-        $headers .= 'From: Aayaa<support@shamik.app>' . "\r\n";
+        $headers .= 'From: Aya School<support@shamik.app>' . "\r\n";
         $headers .= 'Cc: support@shamik.app' . "\r\n";
         $headers .= 'Bcc: support@shamik.app' . "\r\n";
 
@@ -8447,7 +8447,7 @@ class subscription
         $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 
         // Additional headers
-        $headers .= 'From: Aayaa<support@shamik.app>' . "\r\n";
+        $headers .= 'From: Aya School<support@shamik.app>' . "\r\n";
         $headers .= 'Cc: support@shamik.app' . "\r\n";
         $headers .= 'Bcc: support@shamik.app' . "\r\n";
 

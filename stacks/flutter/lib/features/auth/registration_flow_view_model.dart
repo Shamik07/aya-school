@@ -36,19 +36,39 @@ class RegistrationFlowViewModel extends BaseViewModel {
   RegistrationCompleteResult? completeResult;
 
   List<GuestSchool> availableSchools = const [];
+  String schoolSearchQuery = '';
   int? selectedSchoolId;
   AyaRole selectedRole = AyaRole.guardian;
   String? selectedSubRole;
 
+  /// Strictly 18+ adult roles per India's DPDP Act Section 9 & `legalContent.ts`.
+  /// Student & Young Kids accounts are provisioned only by a School Admin or
+  /// verified 18+ Parent/Guardian.
   static const List<AyaRole> selfRegistrableRoles = <AyaRole>[
     AyaRole.guardian,
-    AyaRole.student,
-    AyaRole.juniorKids,
     AyaRole.teacher,
     AyaRole.staff,
     AyaRole.trustee,
     AyaRole.exStudent,
   ];
+
+  List<GuestSchool> get filteredSchools {
+    final q = schoolSearchQuery.trim().toLowerCase();
+    if (q.isEmpty) return availableSchools;
+    return availableSchools
+        .where((school) {
+          final title = school.title.toLowerCase();
+          final abb = school.abb.toLowerCase();
+          final desc = school.description.toLowerCase();
+          return title.contains(q) || abb.contains(q) || desc.contains(q);
+        })
+        .toList(growable: false);
+  }
+
+  void setSchoolSearchQuery(String query) {
+    schoolSearchQuery = query;
+    notifyListeners();
+  }
 
   String? get selectedSchoolTitle {
     final targetId = completeResult?.schoolId ?? selectedSchoolId;

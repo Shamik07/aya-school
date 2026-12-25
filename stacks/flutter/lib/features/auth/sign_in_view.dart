@@ -11,6 +11,7 @@ import '../../core/auth/auth_api.dart';
 import '../../core/auth/mock_auth_api.dart';
 import '../../core/config/app_config.dart';
 import '../../core/config/server_probe.dart';
+import '../../core/config/server_url_store.dart';
 import '../../core/diagnostics/diagnostics.dart';
 import 'server_connect_sheet.dart';
 import 'sign_in_compact_view.dart';
@@ -168,6 +169,7 @@ class _SignInContentState extends State<_SignInContent> {
     final success = await widget.model.signIn(
       preset.identifier,
       preset.password,
+      viaSamplePicker: true,
     );
     if (success && mounted) {
       unawaited(
@@ -192,44 +194,169 @@ class _SignInContentState extends State<_SignInContent> {
 
   Future<void> _openLiveDemoPickerSheet(List<DemoAccount> presets) async {
     if (widget.model.isBusy) return;
+    final isDesktop = MediaQuery.sizeOf(context).width >= 800;
     final chosen = await AppAdaptiveSheet.show<DemoAccount>(
       context: context,
       title: 'Try a sample account',
-      subtitle: 'Pick a school role to explore Aya right away',
-      maxDialogWidth: 560,
+      subtitle:
+          'Pick a school role to explore Aya right away — no password needed',
+      maxDialogWidth: isDesktop ? 840 : 560,
+      maxDialogHeight: isDesktop ? 640 : null,
+      showScrollbar: true,
+      showBottomFade: true,
       builder: (sheetCtx) {
         final theme = Theme.of(sheetCtx);
         final scheme = theme.colorScheme;
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final preset in presets) ...[
-              AyaScannableRow(
-                leading: Container(
-                  width: AyaBreakpoints.mobileLeadingWellSize,
-                  height: AyaBreakpoints.mobileLeadingWellSize,
-                  decoration: BoxDecoration(
-                    color: scheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                    preset.roleIcon,
-                    size: 20,
-                    color: scheme.onPrimaryContainer,
+        final surfaces = AppTheme.surfaceOf(sheetCtx);
+
+        List<DemoAccount> byIds(List<String> ids) => [
+          for (final id in ids)
+            ...presets.where(
+              (p) => p.identifier.toLowerCase() == id.toLowerCase(),
+            ),
+        ];
+
+        Widget buildSection(String heading, List<DemoAccount> items) {
+          if (items.isEmpty) return const SizedBox.shrink();
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 2, 4, 6),
+                child: Text(
+                  heading.toUpperCase(),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.7,
                   ),
                 ),
-                title: preset.label,
-                subtitle: preset.roleSummary,
-                trailing: AppStatusBadge(
-                  label: preset.displayRoleLabel,
-                  tone: AppStatusTone.primary,
-                ),
-                onTap: () => Navigator.of(sheetCtx).pop(preset),
               ),
-              const Divider(height: 1),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: surfaces.card,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: surfaces.cardBorder),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var i = 0; i < items.length; i++) ...[
+                        _SampleAccountRow(
+                          preset: items[i],
+                          isStartHere:
+                              items[i].identifier ==
+                              MockAuthApi.teacherIdentifier,
+                          onTap: () => Navigator.of(sheetCtx).pop(items[i]),
+                        ),
+                        if (i < items.length - 1) const Divider(height: 1),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
             ],
-          ],
+          );
+        }
+
+        final classroom = byIds([
+          MockAuthApi.teacherIdentifier,
+          MockAuthApi.subjectTeacherIdentifier,
+          MockAuthApi.juniorIdentifier,
+          MockAuthApi.studentIdentifier,
+        ]);
+        final families = byIds([MockAuthApi.guardianIdentifier]);
+        final alumniGuest = byIds([
+          MockAuthApi.alumniIdentifier,
+          MockAuthApi.guestIdentifier,
+        ]);
+        final officeStaff = byIds([
+          MockAuthApi.staffRegistrarIdentifier,
+          MockAuthApi.staffHrIdentifier,
+          MockAuthApi.staffAccountsIdentifier,
+          MockAuthApi.staffTransportIdentifier,
+        ]);
+        final leadership = byIds([
+          MockAuthApi.principalIdentifier,
+          MockAuthApi.adminIdentifier,
+          MockAuthApi.trusteeIdentifier,
+        ]);
+        final knownIds = {
+          for (final g in [
+            classroom,
+            families,
+            alumniGuest,
+            officeStaff,
+            leadership,
+          ])
+            for (final p in g) p.identifier.toLowerCase(),
+        };
+        final extras =
+            presets
+                .where((p) => !knownIds.contains(p.identifier.toLowerCase()))
+                .toList();
+
+        return LayoutBuilder(
+          builder: (_, constraints) {
+            if (isDesktop && constraints.maxWidth >= 640) {
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        buildSection('Classroom', classroom),
+                        const SizedBox(height: 14),
+                        buildSection('Families', families),
+                        const SizedBox(height: 14),
+                        buildSection('Alumni & Guest', alumniGuest),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        buildSection('Office Staff', officeStaff),
+                        const SizedBox(height: 14),
+                        buildSection('Leadership', leadership),
+                        if (extras.isNotEmpty) ...[
+                          const SizedBox(height: 14),
+                          buildSection('More Roles', extras),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            }
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                buildSection('Classroom', classroom),
+                const SizedBox(height: 12),
+                buildSection('Families', families),
+                const SizedBox(height: 12),
+                buildSection('Office Staff', officeStaff),
+                const SizedBox(height: 12),
+                buildSection('Leadership', leadership),
+                const SizedBox(height: 12),
+                buildSection('Alumni & Guest', alumniGuest),
+                if (extras.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  buildSection('More Roles', extras),
+                ],
+              ],
+            );
+          },
         );
       },
     );
@@ -312,7 +439,7 @@ class _SignInContentState extends State<_SignInContent> {
     }
   }
 
-  Future<void> _openServerUrlSheet() async {
+  Future<void> _openServerUrlSheet({ConnectLinkPayload? initialPayload}) async {
     final onChange = widget.onChangeServerUrl;
     if (onChange == null || widget.model.isBusy) return;
     final selection = await ServerConnectSheet.show(
@@ -322,6 +449,7 @@ class _SignInContentState extends State<_SignInContent> {
       allowInsecureLan: widget.allowInsecureLan,
       isSignedIn: false,
       serverProbe: widget.serverProbe,
+      initialPayload: initialPayload,
       onScanQr: widget.onScanQr,
     );
     if (selection == null || !mounted) return;
@@ -330,6 +458,25 @@ class _SignInContentState extends State<_SignInContent> {
       allowInsecureLan: selection.allowInsecureLan,
       pairingToken: selection.pairingToken,
     );
+  }
+
+  Future<void> _scanSchoolQr() async {
+    final scanner = widget.onScanQr;
+    if (scanner == null ||
+        widget.onChangeServerUrl == null ||
+        widget.model.isBusy) {
+      return;
+    }
+    final raw = await scanner(context);
+    if (!mounted || raw == null || raw.trim().isEmpty) return;
+    final payload = ConnectLinkPayload.tryParse(raw);
+    if (payload == null) {
+      widget.model.errorMessage =
+          'That QR code is not a valid Aya school or pairing link.';
+      widget.model.notifyListeners();
+      return;
+    }
+    await _openServerUrlSheet(initialPayload: payload);
   }
 
   @override
@@ -654,6 +801,30 @@ class _SignInContentState extends State<_SignInContent> {
                 );
               },
             ),
+            if (widget.onScanQr != null &&
+                widget.onChangeServerUrl != null) ...[
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(double.infinity, 42),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  side: BorderSide(color: surfaces.cardBorder),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  foregroundColor: scheme.onSurface,
+                ),
+                onPressed:
+                    model.isBusy ? null : () => unawaited(_scanSchoolQr()),
+                icon: const Icon(Icons.qr_code_scanner_outlined, size: 17),
+                label: const Text(
+                  'Scan School QR or Pairing Code',
+                  maxLines: 1,
+                  softWrap: false,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
             const SizedBox(height: 18),
             Column(
               mainAxisSize: MainAxisSize.min,
@@ -661,9 +832,9 @@ class _SignInContentState extends State<_SignInContent> {
                 Wrap(
                   alignment: WrapAlignment.center,
                   crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 8,
+                  spacing: 12,
                   children: [
-                    if (presets != null && presets.isNotEmpty) ...[
+                    if (presets != null && presets.isNotEmpty)
                       TextButton(
                         style: TextButton.styleFrom(
                           minimumSize: const Size(0, 32),
@@ -677,8 +848,6 @@ class _SignInContentState extends State<_SignInContent> {
                                 ),
                         child: const Text('Try a sample account'),
                       ),
-                      Text('·', style: TextStyle(color: surfaces.mutedInk)),
-                    ],
                     TextButton(
                       style: TextButton.styleFrom(
                         minimumSize: const Size(0, 32),
@@ -809,6 +978,123 @@ class _ConnectedServerPill extends StatelessWidget {
                     color: scheme.onSurfaceVariant,
                   ),
                 ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SampleAccountRow extends StatelessWidget {
+  const _SampleAccountRow({
+    required this.preset,
+    required this.isStartHere,
+    required this.onTap,
+  });
+
+  final DemoAccount preset;
+  final bool isStartHere;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final tokens = preset.roleThemeId.ringGroup.tokensFor(theme.brightness);
+
+    return Material(
+      color:
+          isStartHere
+              ? scheme.primaryContainer.withValues(alpha: 0.22)
+              : Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: tokens.fill,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: tokens.ring.withValues(alpha: 0.55),
+                    ),
+                  ),
+                  child: Icon(preset.roleIcon, size: 18, color: tokens.ink),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              preset.label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: scheme.onSurface,
+                              ),
+                            ),
+                          ),
+                          if (isStartHere) ...[
+                            const SizedBox(width: 6),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: scheme.primary,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                'Start here',
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: scheme.onPrimary,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 10,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        preset.roleSummary,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                          fontSize: 11.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 6),
+                AppStatusBadge(
+                  label: preset.displayRoleLabel,
+                  tone: AppStatusTone.primary,
+                ),
+                const SizedBox(width: 4),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  size: 18,
+                  color: scheme.onSurfaceVariant,
+                ),
               ],
             ),
           ),

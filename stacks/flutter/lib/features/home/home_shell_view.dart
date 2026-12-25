@@ -5,8 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:stacked/stacked.dart';
 
+import '../../app/demo_account.dart';
 import '../../app/routes.dart';
 import '../../core/auth/auth_api.dart';
+import '../../core/auth/http_auth_api.dart';
+import '../../core/auth/mock_auth_api.dart';
 import '../../core/auth/session.dart';
 import '../../core/config/server_probe.dart';
 import '../../core/diagnostics/diagnostics.dart';
@@ -53,6 +56,7 @@ class HomeShellView extends StatelessWidget {
     this.onChangeServerUrl,
     this.onScanQr,
     this.onOpenConnectQr,
+    this.isDemoShowcase = false,
     this.diagnostics = const NoopDiagnostics(),
     super.key,
   });
@@ -79,6 +83,7 @@ class HomeShellView extends StatelessWidget {
   onChangeServerUrl;
   final Future<String?> Function(BuildContext context)? onScanQr;
   final Future<void> Function(BuildContext context)? onOpenConnectQr;
+  final bool isDemoShowcase;
   final Diagnostics diagnostics;
 
   @override
@@ -141,11 +146,21 @@ class HomeShellView extends StatelessWidget {
 
         // S1.1 / S1.2: Automatically render Visual OS for Junior Kids.
         if (active != null && active.isJuniorKids) {
+          final isDemoUser =
+              isDemoShowcase ||
+              (session?.user.email.toLowerCase().endsWith(
+                    '@aya.example.test',
+                  ) ??
+                  false);
           return JuniorKidsHomeView(
             authApi: authApi,
             opsApi: opsApi,
             diagnostics: diagnostics,
             onContextChanged: model.markContextUpdated,
+            onOpenDemoPicker:
+                isDemoUser
+                    ? () => unawaited(_openInAppSamplePicker(context, model))
+                    : null,
           );
         }
 
@@ -428,9 +443,40 @@ class HomeShellView extends StatelessWidget {
                       ),
             );
 
+            final showStoryPill =
+                isDemoShowcase && (session?.isSamplePersona ?? false);
             return CallbackShortcuts(
               bindings: _buildShortcuts(context, model, navItems),
-              child: Focus(autofocus: true, child: scaffold),
+              child: Focus(
+                autofocus: true,
+                child:
+                    showStoryPill
+                        ? Stack(
+                          children: [
+                            scaffold,
+                            Positioned(
+                              right: 20,
+                              bottom: isCompact ? 80 : 20,
+                              child: _DemoStoryPill(
+                                authApi: authApi,
+                                currentEmail: session?.user.email ?? '',
+                                onSwitched: () {
+                                  model.markContextUpdated();
+                                  unawaited(
+                                    Navigator.of(
+                                      context,
+                                    ).pushNamedAndRemoveUntil(
+                                      AppRoutes.home,
+                                      (_) => false,
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        )
+                        : scaffold,
+              ),
             );
           },
         );
@@ -761,6 +807,7 @@ class HomeShellView extends StatelessWidget {
         diagnostics: diagnostics,
         embedded: true,
         onSelectShellTab: model.selectTab,
+        onOpenConnectQr: onOpenConnectQr,
       ),
       ShellTab.attendance => AttendanceView(
         authApi: authApi,
@@ -1086,15 +1133,105 @@ class HomeShellView extends StatelessWidget {
     BuildContext context,
     HomeShellViewModel model,
   ) async {
+    final allowSamplePicker =
+        isDemoShowcase && (model.session?.isSamplePersona ?? false);
     final changed = await ContextSwitcherDialog.show(
       context,
       authApi: authApi,
       opsApi: opsApi,
       diagnostics: diagnostics,
       onSwitched: model.markContextUpdated,
+      onOpenSamplePicker:
+          allowSamplePicker
+              ? () => unawaited(_openInAppSamplePicker(context, model))
+              : null,
     );
     if (changed == true) {
       model.markContextUpdated();
+    }
+  }
+
+  Future<void> _openInAppSamplePicker(
+    BuildContext context,
+    HomeShellViewModel model,
+  ) async {
+    final selected = await AppAdaptiveSheet.show<DemoAccount>(
+      context: context,
+      title: 'Switch sample account',
+      subtitle: 'Jump to another role immediately without signing out.',
+      maxDialogWidth: 720,
+      showScrollbar: true,
+      builder: (sheetCtx) {
+        final theme = Theme.of(sheetCtx);
+        final scheme = theme.colorScheme;
+        final currentEmail = (model.session?.user.email ?? '').toLowerCase();
+        return Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final preset in DemoAccount.presets)
+              SizedBox(
+                width: 320,
+                child: Card(
+                  margin: EdgeInsets.zero,
+                  child: ListTile(
+                    dense: true,
+                    selected: preset.identifier.toLowerCase() == currentEmail,
+                    leading: Icon(
+                      preset.roleThemeId.roleIcon,
+                      size: 20,
+                      color: scheme.primary,
+                    ),
+                    title: Text(
+                      preset.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: Text(
+                      preset.roleSummary,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    onTap: () => Navigator.of(sheetCtx).pop(preset),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+    if (selected == null || !context.mounted) return;
+    try {
+      if (selected.roleThemeId == AyaRoleThemeId.guest) {
+        await authApi.enterGuestExplorer();
+      } else {
+        await authApi.signIn(
+          identifier: selected.identifier,
+          password: selected.password,
+        );
+        final api = authApi;
+        if (api is HttpAuthApi) {
+          api.setSamplePersona(true);
+        } else if (api is MockAuthApi) {
+          api.setSamplePersona(true);
+        }
+      }
+      model.markContextUpdated();
+      if (context.mounted) {
+        unawaited(
+          Navigator.of(
+            context,
+          ).pushNamedAndRemoveUntil(AppRoutes.home, (_) => false),
+        );
+      }
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Could not switch sample account. Please try again.'),
+          ),
+        );
+      }
     }
   }
 
@@ -1835,6 +1972,162 @@ class _SelectSchoolPrompt extends StatelessWidget {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DemoStoryPill extends StatefulWidget {
+  const _DemoStoryPill({
+    required this.authApi,
+    required this.currentEmail,
+    required this.onSwitched,
+  });
+
+  final AuthApi authApi;
+  final String currentEmail;
+  final VoidCallback onSwitched;
+
+  @override
+  State<_DemoStoryPill> createState() => _DemoStoryPillState();
+}
+
+class _DemoStoryPillState extends State<_DemoStoryPill> {
+  static bool _dismissedForSession = false;
+  bool _switching = false;
+
+  static const _stops = <({String label, String email, String hint})>[
+    (
+      label: 'Kabir',
+      email: 'teacher.kabir@aya.example.test',
+      hint: 'Morning roll call & notices',
+    ),
+    (
+      label: 'Meera',
+      email: 'guardian.meera@aya.example.test',
+      hint: 'Parent view: Asha & Rohan',
+    ),
+    (
+      label: 'Suresh',
+      email: 'staff.accounts@aya.example.test',
+      hint: 'Accounts: pending dues & receipts',
+    ),
+    (
+      label: 'Rajesh',
+      email: 'trustee.kulkarni@aya.example.test',
+      hint: 'Trustee read-only audit',
+    ),
+    (
+      label: 'Dr. Nair',
+      email: 'principal.nair@aya.example.test',
+      hint: 'Principal: campus overview',
+    ),
+  ];
+
+  Future<void> _jumpTo(String email) async {
+    if (_switching ||
+        email.toLowerCase() == widget.currentEmail.toLowerCase()) {
+      return;
+    }
+    final preset =
+        DemoAccount.presets
+            .where((p) => p.identifier.toLowerCase() == email.toLowerCase())
+            .firstOrNull;
+    if (preset == null) return;
+    setState(() => _switching = true);
+    try {
+      await widget.authApi.signIn(
+        identifier: preset.identifier,
+        password: preset.password,
+      );
+      final api = widget.authApi;
+      if (api is HttpAuthApi) {
+        api.setSamplePersona(true);
+      } else if (api is MockAuthApi) {
+        api.setSamplePersona(true);
+      }
+      if (mounted) widget.onSwitched();
+    } catch (_) {
+      // Keep the current session unchanged on network errors.
+    } finally {
+      if (mounted) setState(() => _switching = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_dismissedForSession) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final surfaces = AppTheme.surfaceOf(context);
+    return Material(
+      color: surfaces.card.withValues(alpha: 0.96),
+      elevation: 3,
+      shape: StadiumBorder(side: BorderSide(color: surfaces.cardBorder)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'One School Day',
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: surfaces.mutedInk,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(width: 8),
+            for (final stop in _stops) ...[
+              Tooltip(
+                message: stop.hint,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(999),
+                  onTap:
+                      _switching ? null : () => unawaited(_jumpTo(stop.email)),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color:
+                          stop.email.toLowerCase() ==
+                                  widget.currentEmail.toLowerCase()
+                              ? scheme.primaryContainer
+                              : Colors.transparent,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      stop.label,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color:
+                            stop.email.toLowerCase() ==
+                                    widget.currentEmail.toLowerCase()
+                                ? scheme.onPrimaryContainer
+                                : scheme.onSurfaceVariant,
+                        fontWeight:
+                            stop.email.toLowerCase() ==
+                                    widget.currentEmail.toLowerCase()
+                                ? FontWeight.w700
+                                : FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+            const SizedBox(width: 4),
+            IconButton(
+              tooltip: 'Dismiss tour pill',
+              visualDensity: VisualDensity.compact,
+              constraints: const BoxConstraints.tightFor(width: 24, height: 24),
+              padding: EdgeInsets.zero,
+              iconSize: 14,
+              onPressed: () => setState(() => _dismissedForSession = true),
+              icon: Icon(Icons.close, color: surfaces.mutedInk),
+            ),
+          ],
         ),
       ),
     );

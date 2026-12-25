@@ -70,6 +70,14 @@ final class MockAuthApi implements AuthApi, OtpResendAuthApi, PairingAuthApi {
   Future<Session?> restoreSession() =>
       SynchronousFuture<Session?>(_sessionNotifier.value);
 
+  /// Marks the active in-memory session as entered via the Sample Picker.
+  /// Ephemeral client-side flag; always cleared on manual login or sign-out.
+  void setSamplePersona(bool value) {
+    final current = _sessionNotifier.value;
+    if (current == null || current.isSamplePersona == value) return;
+    _sessionNotifier.value = current.copyWith(isSamplePersona: value);
+  }
+
   @override
   Future<Session> signIn({
     required String identifier,
@@ -154,7 +162,7 @@ final class MockAuthApi implements AuthApi, OtpResendAuthApi, PairingAuthApi {
         schoolId: schoolId,
         schoolName:
             schoolId == 2
-                ? 'Riverbend Test School'
+                ? 'Aya Vidyavihar Campus'
                 : schoolId == 1
                 ? 'Aya Demo Academy'
                 : 'Aya School Explorer',
@@ -463,7 +471,7 @@ final class MockAuthApi implements AuthApi, OtpResendAuthApi, PairingAuthApi {
     if (schoolId == null || schoolId <= 0) return;
     final schoolName =
         schoolId == 2
-            ? 'Riverbend Test School'
+            ? 'Aya Vidyavihar Campus'
             : schoolId == 1
             ? 'Aya Demo Academy'
             : 'School #$schoolId';
@@ -525,7 +533,7 @@ final class MockAuthApi implements AuthApi, OtpResendAuthApi, PairingAuthApi {
           schoolId: schoolId,
           schoolName:
               schoolId == 2
-                  ? 'Riverbend Test School'
+                  ? 'Aya Vidyavihar Campus'
                   : schoolId == 1
                   ? 'Aya Demo Academy'
                   : 'Aya School Explorer',
@@ -558,7 +566,7 @@ final class MockAuthApi implements AuthApi, OtpResendAuthApi, PairingAuthApi {
       membership = SchoolMembership(
         schoolId: targetSchoolId,
         schoolName:
-            targetSchoolId == 2 ? 'Riverbend Test School' : 'Aya Demo Academy',
+            targetSchoolId == 2 ? 'Aya Vidyavihar Campus' : 'Aya Demo Academy',
         primeId: active.activeContext.primeId ?? 199,
         roles: const [AyaRole.mainAdmin, AyaRole.schoolAdmin],
         defaultRole: AyaRole.mainAdmin,
@@ -1280,7 +1288,14 @@ final class MockAuthApi implements AuthApi, OtpResendAuthApi, PairingAuthApi {
         email: adminIdentifier,
         phone: '+910000000006',
       ),
-      activeContext: ActiveContext(role: AyaRole.schoolAdmin),
+      activeContext: ActiveContext(
+        schoolId: 1,
+        schoolName: 'Aya Demo Academy',
+        primeId: 106,
+        role: AyaRole.schoolAdmin,
+        subRole: 'school_admin',
+        departmentScope: 'all',
+      ),
       memberships: [
         SchoolMembership(
           schoolId: 1,
@@ -1296,7 +1311,7 @@ final class MockAuthApi implements AuthApi, OtpResendAuthApi, PairingAuthApi {
         ),
         SchoolMembership(
           schoolId: 2,
-          schoolName: 'Riverbend Test School',
+          schoolName: 'Aya Vidyavihar Campus',
           primeId: 107,
           roles: [AyaRole.schoolAdmin],
           defaultRole: AyaRole.schoolAdmin,
@@ -1335,7 +1350,7 @@ final class MockAuthApi implements AuthApi, OtpResendAuthApi, PairingAuthApi {
     alumniIdentifier: const Session(
       user: UserSummary(
         userId: 132,
-        name: 'Sana Qureshi',
+        name: 'Sana Shaikh',
         email: alumniIdentifier,
         phone: '+910000000032',
       ),
@@ -1398,7 +1413,7 @@ final class MockAuthApi implements AuthApi, OtpResendAuthApi, PairingAuthApi {
         ),
         SchoolMembership(
           schoolId: 2,
-          schoolName: 'Riverbend Test School',
+          schoolName: 'Aya Vidyavihar Campus',
           primeId: 200,
           roles: [AyaRole.mainAdmin, AyaRole.schoolAdmin],
           defaultRole: AyaRole.mainAdmin,

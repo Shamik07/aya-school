@@ -128,6 +128,9 @@ final class DashboardOverview {
     required this.kpis,
     required this.recentNotices,
     required this.recentAssignments,
+    this.executivePulse,
+    this.quickStudy,
+    this.todayPeriods = const <Map<String, dynamic>>[],
   });
 
   final int schoolId;
@@ -139,11 +142,17 @@ final class DashboardOverview {
   final DashboardKpis kpis;
   final List<DashboardNoticeSummary> recentNotices;
   final List<DashboardAssignmentSummary> recentAssignments;
+  final Map<String, dynamic>? executivePulse;
+  final Map<String, dynamic>? quickStudy;
+  final List<Map<String, dynamic>> todayPeriods;
 
   factory DashboardOverview.fromJson(Map<String, dynamic> json) {
     final notices = json['recent_notices'] as List<dynamic>? ?? const [];
     final assignments =
         json['recent_assignments'] as List<dynamic>? ?? const [];
+    final rawPulse = json['executive_pulse'];
+    final rawQuickStudy = json['quick_study'];
+    final rawPeriods = json['today_periods'] as List<dynamic>? ?? const [];
     return DashboardOverview(
       schoolId: _readInt(json['school_id']),
       schoolName: (json['school_name'] as String?) ?? 'School',
@@ -163,6 +172,12 @@ final class DashboardOverview {
         for (final item in assignments)
           if (item is Map<String, dynamic>)
             DashboardAssignmentSummary.fromJson(item),
+      ],
+      executivePulse: rawPulse is Map<String, dynamic> ? rawPulse : null,
+      quickStudy: rawQuickStudy is Map<String, dynamic> ? rawQuickStudy : null,
+      todayPeriods: [
+        for (final item in rawPeriods)
+          if (item is Map<String, dynamic>) item,
       ],
     );
   }

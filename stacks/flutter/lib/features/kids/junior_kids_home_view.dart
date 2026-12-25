@@ -29,6 +29,7 @@ class JuniorKidsHomeView extends StatefulWidget {
     required this.opsApi,
     this.diagnostics = const NoopDiagnostics(),
     this.onContextChanged,
+    this.onOpenDemoPicker,
     this.isBlocked = false,
     this.chatActive,
     this.parentPin,
@@ -39,6 +40,7 @@ class JuniorKidsHomeView extends StatefulWidget {
   final OpsApi opsApi;
   final Diagnostics diagnostics;
   final VoidCallback? onContextChanged;
+  final VoidCallback? onOpenDemoPicker;
   final bool isBlocked;
   final int? chatActive;
   final String? parentPin;
@@ -496,6 +498,18 @@ class _JuniorKidsHomeViewState extends State<JuniorKidsHomeView> {
                 unawaited(_performSwitch(context));
               },
             ),
+            if (widget.onOpenDemoPicker != null)
+              ListTile(
+                leading: const Icon(Icons.explore_outlined),
+                title: const Text('Switch Sample Account (Demo)'),
+                subtitle: const Text(
+                  'Jump to Principal, Teacher, or Parent demo',
+                ),
+                onTap: () {
+                  Navigator.of(sheetCtx).pop();
+                  widget.onOpenDemoPicker!();
+                },
+              ),
             ListTile(
               leading: const Icon(Icons.pin_outlined),
               title: Text(
@@ -573,6 +587,31 @@ class _JuniorKidsHomeViewState extends State<JuniorKidsHomeView> {
     }
   }
 
+  static bool _isKidSafeLibraryItem(LibraryItem item) {
+    final haystack =
+        '${item.title} ${item.description} ${item.subjectTitle}'.toLowerCase();
+    const upperGradeTerms = <String>[
+      'fraction',
+      'equivalent',
+      'decimal',
+      'algebra',
+      'quadratic',
+      'trigonometry',
+      'percentage',
+      'ratio',
+      'grade 4',
+      'grade 5',
+      'grade 6',
+      'grade 7',
+      'grade 8',
+      'grade 9',
+      'grade 10',
+      'grade 11',
+      'grade 12',
+    ];
+    return !upperGradeTerms.any(haystack.contains);
+  }
+
   Future<void> _openMediaSheet(
     BuildContext context,
     String label,
@@ -581,10 +620,8 @@ class _JuniorKidsHomeViewState extends State<JuniorKidsHomeView> {
     List<LibraryItem> items = const [];
     String? errorMessage;
     try {
-      items = await widget.opsApi.listLibrary(type: mediaType);
-      if (items.isEmpty) {
-        items = await widget.opsApi.listLibrary();
-      }
+      final fetched = await widget.opsApi.listLibrary(type: mediaType);
+      items = fetched.where(_isKidSafeLibraryItem).toList(growable: false);
       widget.diagnostics.record(DiagnosticEvent.opsReadSucceeded);
     } catch (error, stack) {
       widget.diagnostics.recordError(
@@ -794,7 +831,9 @@ class _JuniorKidsHomeViewState extends State<JuniorKidsHomeView> {
       context: context,
       title: 'Call $guardianLabel?',
       subtitle:
-          hasVerifiedPhone ? 'Verified family contact' : 'Contact not linked',
+          hasVerifiedPhone
+              ? 'Verified family contact'
+              : 'Demo contact • +91 ••••• 43210 (masked)',
       builder: (sheetCtx) {
         final sheetTheme = Theme.of(sheetCtx);
         return Column(
@@ -813,7 +852,7 @@ class _JuniorKidsHomeViewState extends State<JuniorKidsHomeView> {
                 child: Padding(
                   padding: const EdgeInsets.all(12),
                   child: Text(
-                    'Ask a grown-up to add $guardianLabel\'s verified phone number in Guardian settings.',
+                    'Demo mode masks family phone numbers (+91 ••••• 43210). In a live school, your grown-up\'s verified number appears here for one-tap calling.',
                     style: sheetTheme.textTheme.bodySmall?.copyWith(
                       color: sheetTheme.colorScheme.onSurfaceVariant,
                     ),

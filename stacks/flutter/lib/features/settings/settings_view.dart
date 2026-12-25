@@ -24,6 +24,7 @@ import '../../core/masters/mock_masters_api.dart';
 import '../../core/ops/ops_api.dart';
 import '../auth/server_connect_sheet.dart';
 import '../dms/dms_inline_preview.dart';
+import 'dms_storage_settings_sheet.dart';
 import 'school_masters_sheet.dart';
 import 'settings_view_model.dart';
 
@@ -352,6 +353,29 @@ class _SettingsViewState extends State<SettingsView> {
                             ),
                           ),
                         ),
+                        const SizedBox(height: 12),
+                        Card(
+                          child: ListTile(
+                            leading: Icon(
+                              Icons.cloud_sync_outlined,
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                            title: const Text('Document Storage & NGO Profile'),
+                            subtitle: const Text(
+                              'Connect Google Workspace Shared Drive (100 TB), custom S3, upload limits, and NGO mode.',
+                            ),
+                            trailing: FilledButton.tonal(
+                              onPressed:
+                                  () => unawaited(
+                                    DmsStorageSettingsSheet.show(
+                                      context,
+                                      _dmsApi,
+                                    ),
+                                  ),
+                              child: const Text('Configure'),
+                            ),
+                          ),
+                        ),
                         const SizedBox(height: 20),
                       ],
                       const AppSectionHeader(title: 'Appearance & Theme'),
@@ -470,12 +494,7 @@ class _SettingsViewState extends State<SettingsView> {
                           ),
                         )
                       else if (model.settings.isEmpty)
-                        const AppEmptyState(
-                          title: 'No preferences available',
-                          message:
-                              'Notification and workspace preferences for your role will appear here.',
-                          icon: Icons.tune_outlined,
-                        )
+                        const SizedBox.shrink()
                       else
                         for (final item in model.settings) ...[
                           Card(
@@ -855,6 +874,7 @@ class _WorkspaceShortcutsCard extends StatelessWidget {
                 child: const Text('Sign out'),
               ),
             ),
+            const SizedBox(height: 8),
           ],
         ],
       ),

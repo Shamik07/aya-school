@@ -380,3 +380,7 @@ fi
 
 echo "[setup] verify container status with:"
 echo "  docker compose -p aya-selfhost ps"
+if [ "$EFFECTIVE_SEED_DEMO" != "true" ]; then
+  echo "[setup] create your first school and School Admin account with:"
+  echo "  ./bootstrap-school.sh"
+fi

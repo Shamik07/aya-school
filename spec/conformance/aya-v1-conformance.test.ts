@@ -1360,6 +1360,7 @@ describe('Aya v1 Black-Box HTTP Conformance', () => {
       body: {
         school_div_id: 1,
         date: '2026-12-30',
+        period_number: 5,
         start_time: '14:00:00',
         end_time: '14:45:00',
         subject_id: 1,
@@ -1913,11 +1914,19 @@ describe('Stage 2 Interactive Learning, LiveKit Classrooms, 3-Tier Exams, PDF Pa
       body: { title: 'Vocabulary doubt', description: 'Meaning of stanza 3?' },
     })
     expect(doubt.status).toBe(201)
+    const subjectTeacher = await login('teacher.subject@aya.example.test')
+    const deniedDoubt = await api(`/api/v1/feedback/3/doubts/${doubt.body.doubt.feedback_doubt_chat_id}`, {
+      method: 'PATCH',
+      token: teacher.access_token,
+      body: { is_resolved: true, teacher_reply: 'Unauthorized teacher attempt' },
+    })
+    expect(deniedDoubt.status).toBe(403)
+
     const resolvedDoubt = await api<{ is_resolved: boolean }>(
       `/api/v1/feedback/3/doubts/${doubt.body.doubt.feedback_doubt_chat_id}`,
       {
         method: 'PATCH',
-        token: teacher.access_token,
+        token: subjectTeacher.access_token,
         body: { is_resolved: true, teacher_reply: 'Explained with class examples!' },
       },
     )
@@ -2338,11 +2347,23 @@ describe('Stage 2 Interactive Learning, LiveKit Classrooms, 3-Tier Exams, PDF Pa
     expect(saasUpi.status).toBe(200)
     expect(saasUpi.body.upi_uri.startsWith('upi://pay?pa=ayaplatform@icici&pn=')).toBe(true)
 
-    const saasPaid = await api<{ receipt_document_id: number; bill: { is_paid: boolean } }>(
+    const saasPending = await api<{ status?: string; receipt_document_id: number | null; bill: { is_paid: boolean } }>(
       `/api/v1/subscription/bills/${saasBillId}/pay`,
       {
         method: 'POST',
         token: schoolAdminToken,
+        body: { payment_method: 'upi_utr', utr_number: '938271645508' },
+      },
+    )
+    expect(saasPending.status).toBe(200)
+    expect(saasPending.body.status).toBe('pending_verification')
+    expect(saasPending.body.bill.is_paid).toBe(false)
+
+    const saasPaid = await api<{ receipt_document_id: number; bill: { is_paid: boolean } }>(
+      `/api/v1/subscription/bills/${saasBillId}/pay`,
+      {
+        method: 'POST',
+        token: mainAdmin.access_token,
         body: { payment_method: 'upi_utr', utr_number: '938271645508' },
       },
     )
@@ -2476,12 +2497,12 @@ describe('Stage 2 Interactive Learning, LiveKit Classrooms, 3-Tier Exams, PDF Pa
         highest_qualification: 'M.Sc. Mathematics, B.Ed.',
         experience_years: 3,
         preferred_role_type: 'tutor',
-        resume_document_id: 31,
+        resume_document_id: 32,
         subject_ids: [1, 2],
       },
     })
     expect(upsertedProfile.status).toBe(200)
-    expect(upsertedProfile.body.profile.resume_document_id).toBe(31)
+    expect(upsertedProfile.body.profile.resume_document_id).toBe(32)
 
     const applied = await api<{ reply: { vacancy_reply_id: number; status: string } }>(
       `/api/v1/vacancies/${vacId}/apply`,
@@ -2490,7 +2511,7 @@ describe('Stage 2 Interactive Learning, LiveKit Classrooms, 3-Tier Exams, PDF Pa
         token: applicantRiya.access_token,
         body: {
           cover_note: 'Available Mon/Wed/Fri afternoons for Olympiad coaching.',
-          resume_document_id: 31,
+          resume_document_id: 32,
         },
       },
     )
@@ -2635,6 +2656,7 @@ describe('Stage 2 Interactive Learning, LiveKit Classrooms, 3-Tier Exams, PDF Pa
       body: {
         context_type: 'direct_group',
         title: 'Conformance Grade 5 Robotics Circle',
+        participant_prime_ids: [studentAsha.active_context.prime_id],
         initial_message: 'Bring jumper wires tomorrow!',
       },
     })

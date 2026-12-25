@@ -28,7 +28,7 @@ INSERT INTO `aya_quizzes` (
 ) VALUES
   (1, 1, 1, 1, 1, 'Fractions & Decimals Speed Challenge', 'Timed 3-question check on equivalent fractions and decimal conversions.', 90, 30, 1, 0, 104, '2026-01-05 09:00:00.000000', NOW(6)),
   (2, 1, 3, 3, 1, 'Storytelling & Inference Sprint', 'Reading comprehension and vocabulary in context.', 60, 20, 1, 0, 111, '2026-01-05 09:30:00.000000', NOW(6)),
-  (3, 2, 2, 2, 2, 'Forces & Friction Check', 'Riverbend Grade 6 physics quiz.', 60, 10, 1, 0, 201, '2026-01-05 10:00:00.000000', NOW(6))
+  (3, 2, 2, 2, 2, 'Forces & Friction Check', 'Vidyavihar Grade 6 physics quiz.', 60, 10, 1, 0, 201, '2026-01-05 10:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
   `description` = VALUES(`description`),
@@ -107,7 +107,7 @@ INSERT INTO `aya_video_lectures` (
 ) VALUES
   (1, 1, 1, 1, 1, 3001, 'Visualizing Equivalent Fractions & Number Lines', 'Interactive lesson pausing at 45s and 150s for quick comprehension checks.', 'youtube', 'M7lc1UVf-VE', NULL, 'https://www.youtube-nocookie.com/embed/M7lc1UVf-VE', 360, 1, 0, 104, '2026-01-06 09:00:00.000000', NOW(6)),
   (2, 1, 3, 3, 1, 3011, 'Finding Story Clues & Making Inferences', 'Guided reading walkthrough with mid-video inference pop-quiz.', 'youtube', 'aqz-KE-bpKQ', NULL, 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ', 300, 1, 0, 111, '2026-01-06 10:00:00.000000', NOW(6)),
-  (3, 2, 2, 2, 2, 3002, 'Riverbend Lab: Measuring Friction', 'School 2 physics lecture.', 'youtube', 'M7lc1UVf-VE', NULL, 'https://www.youtube-nocookie.com/embed/M7lc1UVf-VE', 240, 1, 0, 201, '2026-01-06 11:00:00.000000', NOW(6))
+  (3, 2, 2, 2, 2, 3002, 'Vidyavihar Lab: Measuring Friction', 'School 2 physics lecture.', 'youtube', 'M7lc1UVf-VE', NULL, 'https://www.youtube-nocookie.com/embed/M7lc1UVf-VE', 240, 1, 0, 201, '2026-01-06 11:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
   `youtube_video_id` = VALUES(`youtube_video_id`),
@@ -241,7 +241,7 @@ INSERT INTO `session` (
   `meeting_provider`, `external_meeting_url`, `livekit_room_name`, `is_live`,
   `is_deleted`, `date_created`, `date_modified`
 ) VALUES
-  (3, 0, CURDATE(), 1, 'Storytelling & Reading Fluency Workshop', 'Live reading circle with interactive Q&A.', 1, 1, 3, 3, 3011, 1, NULL, 0, 1, 0, 'aya-s1-div1-ses3', 'livekit', 'https://meet.google.com/aya-demo-eng', 'aya-s1-div1-ses3', 0, 0, '2026-01-06 10:00:00.000000', NOW(6))
+  (3, 0, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 1, 'Storytelling & Reading Fluency Workshop', 'Live reading circle with interactive Q&A.', 1, 1, 3, 3, 3011, 1, NULL, 0, 1, 0, 'aya-s1-div1-ses3', 'livekit', 'https://meet.google.com/aya-demo-eng', 'aya-s1-div1-ses3', 0, 0, '2026-01-06 10:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `session_date` = VALUES(`session_date`),
   `title` = VALUES(`title`),
@@ -407,11 +407,13 @@ INSERT INTO `dms_document_versions` (
   `storage_key`, `original_filename`, `mime_type`, `byte_size`, `sha256_checksum`,
   `uploaded_by_user_id`, `uploaded_by_prime_id`, `created_at`
 ) VALUES
-  (20, 20, 1, 1, 'local', 'schools/1/docs/20/v1_asha_math_ut1.png', 'asha-math-ut1-page1.png', 'image/png', 256, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 101, 101, '2026-11-15 11:10:00.000000'),
-  (21, 21, 1, 1, 'local', 'schools/1/docs/21/v1_rohan_math_ut1.png', 'rohan-math-ut1-page1.png', 'image/png', 256, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 102, 102, '2026-11-15 11:12:00.000000')
+  (20, 20, 1, 1, 'local', 'schools/1/docs/20/v1_asha_math_ut1.png', 'asha-math-ut1-page1.png', 'image/png', 3836, '0ecd546464bea8a5ad42613c79aa2cc49295abd043fb931ebc2b8018c6137f60', 101, 101, '2026-11-15 11:10:00.000000'),
+  (21, 21, 1, 1, 'local', 'schools/1/docs/21/v1_rohan_math_ut1.png', 'rohan-math-ut1-page1.png', 'image/png', 3760, 'd1bbccf096f06d87c9aed2aa32b30b6786e057724a7331f0d96e921b8262e1ce', 102, 102, '2026-11-15 11:12:00.000000')
 ON DUPLICATE KEY UPDATE
   `original_filename` = VALUES(`original_filename`),
-  `mime_type` = VALUES(`mime_type`);
+  `mime_type` = VALUES(`mime_type`),
+  `byte_size` = VALUES(`byte_size`),
+  `sha256_checksum` = VALUES(`sha256_checksum`);
 
 UPDATE `dms_documents` SET `current_version_id` = 20 WHERE `document_id` = 20;
 UPDATE `dms_documents` SET `current_version_id` = 21 WHERE `document_id` = 21;
@@ -466,7 +468,7 @@ INSERT INTO `feedback` (
   `school_class_id`, `school_id`, `is_live`, `next_session_id`, `start_date`, `expiry_date`,
   `expiry_warning_sent`, `is_expired`, `is_deleted`, `feedback_date`, `date_created`, `date_modified`
 ) VALUES
-  (3, 1, 3011, 3, 3, 1, 1, 1, 1, NULL, NOW(6), DATE_ADD(NOW(6), INTERVAL 7 DAY), 0, 0, 0, CURDATE(), '2026-01-06 10:45:00.000000', NOW(6))
+  (3, 1, 3011, 3, 3, 1, 1, 1, 1, NULL, NOW(6), DATE_ADD(NOW(6), INTERVAL 7 DAY), 0, 0, 0, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '2026-01-06 10:45:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `expiry_date` = VALUES(`expiry_date`),
   `feedback_date` = VALUES(`feedback_date`),

@@ -371,6 +371,7 @@ final class Session {
     this.userBlocked = false,
     this.userBlockedMessage,
     this.schoolContact,
+    this.isSamplePersona = false,
   });
 
   final UserSummary user;
@@ -381,6 +382,7 @@ final class Session {
   final bool userBlocked;
   final String? userBlockedMessage;
   final String? schoolContact;
+  final bool isSamplePersona;
 
   bool get isUserBlocked => userBlocked || user.userBlocked;
 
@@ -430,6 +432,7 @@ final class Session {
     bool? userBlocked,
     String? userBlockedMessage,
     String? schoolContact,
+    bool? isSamplePersona,
   }) {
     return Session(
       user: user ?? this.user,
@@ -440,6 +443,7 @@ final class Session {
       userBlocked: userBlocked ?? this.userBlocked,
       userBlockedMessage: userBlockedMessage ?? this.userBlockedMessage,
       schoolContact: schoolContact ?? this.schoolContact,
+      isSamplePersona: isSamplePersona ?? this.isSamplePersona,
     );
   }
 

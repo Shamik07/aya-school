@@ -18,6 +18,7 @@ final class IoServerUrlStore implements ServerUrlStore {
   File? _configFile;
   String? _serverUrl;
   bool _allowInsecureLan = false;
+  bool _hasSeenOnboarding = false;
   bool _initialized = false;
 
   @override
@@ -44,6 +45,10 @@ final class IoServerUrlStore implements ServerUrlStore {
             final rawLan = decoded['allowInsecureLan'];
             if (rawLan is bool) {
               _allowInsecureLan = rawLan;
+            }
+            final rawOnboarding = decoded['hasSeenOnboarding'];
+            if (rawOnboarding is bool) {
+              _hasSeenOnboarding = rawOnboarding;
             }
           }
         }
@@ -73,6 +78,15 @@ final class IoServerUrlStore implements ServerUrlStore {
     _persistSync();
   }
 
+  @override
+  bool readHasSeenOnboarding() => _hasSeenOnboarding;
+
+  @override
+  void writeHasSeenOnboarding(bool seen) {
+    _hasSeenOnboarding = seen;
+    _persistSync();
+  }
+
   void _persistSync() {
     final file = _configFile;
     if (file == null) return;
@@ -82,6 +96,7 @@ final class IoServerUrlStore implements ServerUrlStore {
       final encoded = jsonEncode(<String, dynamic>{
         'serverUrl': _serverUrl,
         'allowInsecureLan': _allowInsecureLan,
+        'hasSeenOnboarding': _hasSeenOnboarding,
       });
       tmpFile.writeAsStringSync(encoded, flush: true);
       tmpFile.renameSync(file.path);

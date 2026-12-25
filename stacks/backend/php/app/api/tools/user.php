@@ -704,7 +704,7 @@ class user
             $dateCreated = getServerTimeComplete();
             $userLastSeen = getServerTimeComplete();
             $userBlocked = 0;
-            $userBlockedMessage = "Please contact Thinktek customer care at care@thinktek.in if you see this message";
+            $userBlockedMessage = "Please contact Aya School support at support@shamik.app if you see this message";
             $publicApiToken = "";
             $privateApiToken = "";
             $userOnline = 1;
@@ -752,7 +752,7 @@ class user
             $dateCreated = getServerTimeComplete();
             $userLastSeen = getServerTimeComplete();
             $userBlocked = 0;
-            $userBlockedMessage = "Please contact Thinktek customer care at care@thinktek.in if you see this message";
+            $userBlockedMessage = "Please contact Aya School support at support@shamik.app if you see this message";
             $publicApiToken = "";
             $privateApiToken = "";
             $userOnline = 1;
@@ -2684,7 +2684,7 @@ class user
                 <td>Aayaa</td>
             </tr>
             <tr style="background-color: #e0e0e0;">
-                <th>Email:</th><td>care@aayaa.in</td>
+                <th>Email:</th><td>support@shamik.app</td>
             </tr>
             <tr>
                 <th>Website:</th><td><a href="http://www.aayaa.in">www.aayaa.in</a></td>
@@ -2698,9 +2698,9 @@ class user
         $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 
         // Additional headers
-        $headers .= 'From: Aayaa<sender@aayaa.in>' . "\r\n";
-        $headers .= 'Cc: care@aayaa.in' . "\r\n";
-        $headers .= 'Bcc: care@aayaa.in' . "\r\n";
+        $headers .= 'From: Aya School<support@shamik.app>' . "\r\n";
+        $headers .= 'Cc: support@shamik.app' . "\r\n";
+        $headers .= 'Bcc: support@shamik.app' . "\r\n";
 
         // Send email
         if (mail($to, $subject, $htmlContent, $headers)):
@@ -2726,7 +2726,7 @@ class user
                     <td>Aayaa</td>
                 </tr>
                 <tr style="background-color: #e0e0e0;">
-                    <th>Email:</th><td>care@aayaa.in</td>
+                    <th>Email:</th><td>support@shamik.app</td>
                 </tr>
                 <tr>
                     <th>Website:</th><td><a href="http://www.aayaa.in">www.aayaa.in</a></td>
@@ -2740,9 +2740,9 @@ class user
         $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 
         // Additional headers
-        $headers .= 'From: Aayaa<sender@aayaa.in>' . "\r\n";
-        $headers .= 'Cc: care@aayaa.in' . "\r\n";
-        $headers .= 'Bcc: care@aayaa.in' . "\r\n";
+        $headers .= 'From: Aya School<support@shamik.app>' . "\r\n";
+        $headers .= 'Cc: support@shamik.app' . "\r\n";
+        $headers .= 'Bcc: support@shamik.app' . "\r\n";
 
         // Send email
         if (mail($to, $subject, $htmlContent, $headers)):
@@ -2773,7 +2773,7 @@ class user
                 </tr>
                 <tr style="background-color: #e0e0e0;">
                     <th>If you have any questions or face any difficulty with logging in please contact us at this 
-                    Email:</th><td>care@aayaa.in</td>
+                    Email:</th><td>support@shamik.app</td>
                 </tr>
                 <tr>
                     <th>Website:</th><td><a href="http://www.aayaa.in">www.aayaa.in</a></td>
@@ -2787,9 +2787,9 @@ class user
         $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 
         // Additional headers
-        $headers .= 'From: Aayaa<sender@aayaa.in>' . "\r\n";
-        $headers .= 'Cc: care@aayaa.in' . "\r\n";
-        $headers .= 'Bcc: care@aayaa.in' . "\r\n";
+        $headers .= 'From: Aya School<support@shamik.app>' . "\r\n";
+        $headers .= 'Cc: support@shamik.app' . "\r\n";
+        $headers .= 'Bcc: support@shamik.app' . "\r\n";
 
         // Send email
         if (mail($studentEmailAddress, $subject, $htmlContent, $headers)) {
@@ -2822,7 +2822,7 @@ class user
                 </tr>
                 <tr style="background-color: #e0e0e0;">
                     <th>If you have any questions or face any difficulty with logging in please contact us at this 
-                    Email:</th><td>care@aayaa.in</td>
+                    Email:</th><td>support@shamik.app</td>
                 </tr>
                 <tr>
                     <th>Website:</th><td><a href="http://www.aayaa.in">www.aayaa.in</a></td>
@@ -2836,9 +2836,9 @@ class user
         $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 
         // Additional headers
-        $headers .= 'From: Aayaa<sender@aayaa.in>' . "\r\n";
-        $headers .= 'Cc: care@aayaa.in' . "\r\n";
-        $headers .= 'Bcc: care@aayaa.in' . "\r\n";
+        $headers .= 'From: Aya School<support@shamik.app>' . "\r\n";
+        $headers .= 'Cc: support@shamik.app' . "\r\n";
+        $headers .= 'Bcc: support@shamik.app' . "\r\n";
 
         // Send email
         if (mail($guardianEmailAddress, $subject, $htmlContent, $headers)) {
@@ -2871,7 +2871,7 @@ class user
                 </tr>
                 <tr style="background-color: #e0e0e0;">
                     <th>If you have any questions or face any difficulty with logging in please contact us at this 
-                    Email:</th><td>care@aayaa.in</td>
+                    Email:</th><td>support@shamik.app</td>
                 </tr>
                 <tr>
                     <th>Website:</th><td><a href="http://www.aayaa.in">www.aayaa.in</a></td>
@@ -2885,9 +2885,9 @@ class user
         $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 
         // Additional headers
-        $headers .= 'From: Aayaa<sender@aayaa.in>' . "\r\n";
-        $headers .= 'Cc: care@aayaa.in' . "\r\n";
-        $headers .= 'Bcc: care@aayaa.in' . "\r\n";
+        $headers .= 'From: Aya School<support@shamik.app>' . "\r\n";
+        $headers .= 'Cc: support@shamik.app' . "\r\n";
+        $headers .= 'Bcc: support@shamik.app' . "\r\n";
 
         // Send email
         if (mail($teacherEmailAddress, $subject, $htmlContent, $headers)) {
@@ -2920,7 +2920,7 @@ class user
                 </tr>
                 <tr style="background-color: #e0e0e0;">
                     <th>If you have any questions or face any difficulty with logging in please contact us at this 
-                    Email:</th><td>care@aayaa.in</td>
+                    Email:</th><td>support@shamik.app</td>
                 </tr>
                 <tr>
                     <th>Website:</th><td><a href="http://www.aayaa.in">www.aayaa.in</a></td>
@@ -2934,9 +2934,9 @@ class user
         $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 
         // Additional headers
-        $headers .= 'From: Aayaa<sender@aayaa.in>' . "\r\n";
-        $headers .= 'Cc: care@aayaa.in' . "\r\n";
-        $headers .= 'Bcc: care@aayaa.in' . "\r\n";
+        $headers .= 'From: Aya School<support@shamik.app>' . "\r\n";
+        $headers .= 'Cc: support@shamik.app' . "\r\n";
+        $headers .= 'Bcc: support@shamik.app' . "\r\n";
 
         // Send email
         if (mail($exStudentEmailAddress, $subject, $htmlContent, $headers)) {
@@ -2969,7 +2969,7 @@ class user
                 </tr>
                 <tr style="background-color: #e0e0e0;">
                     <th>If you have any questions or face any difficulty with logging in please contact us at this 
-                    Email:</th><td>care@aayaa.in</td>
+                    Email:</th><td>support@shamik.app</td>
                 </tr>
                 <tr>
                     <th>Website:</th><td><a href="http://www.aayaa.in">www.aayaa.in</a></td>
@@ -2983,9 +2983,9 @@ class user
         $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 
         // Additional headers
-        $headers .= 'From: Aayaa<sender@aayaa.in>' . "\r\n";
-        $headers .= 'Cc: care@aayaa.in' . "\r\n";
-        $headers .= 'Bcc: care@aayaa.in' . "\r\n";
+        $headers .= 'From: Aya School<support@shamik.app>' . "\r\n";
+        $headers .= 'Cc: support@shamik.app' . "\r\n";
+        $headers .= 'Bcc: support@shamik.app' . "\r\n";
 
         // Send email
         if (mail($principalEmailAddress, $subject, $htmlContent, $headers)) {
@@ -3018,7 +3018,7 @@ class user
                 </tr>
                 <tr style="background-color: #e0e0e0;">
                     <th>If you have any questions or face any difficulty with logging in please contact us at this 
-                    Email:</th><td>care@aayaa.in</td>
+                    Email:</th><td>support@shamik.app</td>
                 </tr>
                 <tr>
                     <th>Website:</th><td><a href="http://www.aayaa.in">www.aayaa.in</a></td>
@@ -3032,9 +3032,9 @@ class user
         $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 
         // Additional headers
-        $headers .= 'From: Aayaa<sender@aayaa.in>' . "\r\n";
-        $headers .= 'Cc: care@aayaa.in' . "\r\n";
-        $headers .= 'Bcc: care@aayaa.in' . "\r\n";
+        $headers .= 'From: Aya School<support@shamik.app>' . "\r\n";
+        $headers .= 'Cc: support@shamik.app' . "\r\n";
+        $headers .= 'Bcc: support@shamik.app' . "\r\n";
 
         // Send email
         if (mail($trusteeEmailAddress, $subject, $htmlContent, $headers)) {
@@ -3067,7 +3067,7 @@ class user
                 </tr>
                 <tr style="background-color: #e0e0e0;">
                     <th>If you have any questions or face any difficulty with logging in please contact us at this 
-                    Email:</th><td>care@aayaa.in</td>
+                    Email:</th><td>support@shamik.app</td>
                 </tr>
                 <tr>
                     <th>Website:</th><td><a href="http://www.aayaa.in">www.aayaa.in</a></td>
@@ -3081,9 +3081,9 @@ class user
         $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 
         // Additional headers
-        $headers .= 'From: Aayaa<sender@aayaa.in>' . "\r\n";
-        $headers .= 'Cc: care@aayaa.in' . "\r\n";
-        $headers .= 'Bcc: care@aayaa.in' . "\r\n";
+        $headers .= 'From: Aya School<support@shamik.app>' . "\r\n";
+        $headers .= 'Cc: support@shamik.app' . "\r\n";
+        $headers .= 'Bcc: support@shamik.app' . "\r\n";
 
         // Send email
         if (mail($staffEmailAddress, $subject, $htmlContent, $headers)) {
@@ -3116,7 +3116,7 @@ class user
                 </tr>
                 <tr style="background-color: #e0e0e0;">
                     <th>If you have any questions or face any difficulty with logging in please contact us at this 
-                    Email:</th><td>care@aayaa.in</td>
+                    Email:</th><td>support@shamik.app</td>
                 </tr>
                 <tr>
                     <th>Website:</th><td><a href="http://www.aayaa.in">www.aayaa.in</a></td>
@@ -3130,9 +3130,9 @@ class user
         $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 
         // Additional headers
-        $headers .= 'From: Aayaa<sender@aayaa.in>' . "\r\n";
-        $headers .= 'Cc: care@aayaa.in' . "\r\n";
-        $headers .= 'Bcc: care@aayaa.in' . "\r\n";
+        $headers .= 'From: Aya School<support@shamik.app>' . "\r\n";
+        $headers .= 'Cc: support@shamik.app' . "\r\n";
+        $headers .= 'Bcc: support@shamik.app' . "\r\n";
 
         // Send email
         if (mail($schoolAdminEmailAddress, $subject, $htmlContent, $headers)) {

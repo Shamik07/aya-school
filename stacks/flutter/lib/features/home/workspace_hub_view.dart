@@ -135,7 +135,7 @@ class WorkspaceHubView extends StatefulWidget {
     ),
     WorkspaceModuleSpec(
       title: 'Campus Ops',
-      subtitle: 'Holidays, leave requests, health records & helpdesk',
+      subtitle: 'Holidays, leave requests, health records & Aya Helpdesk',
       icon: Icons.support_agent_outlined,
       route: AppRoutes.campusOps,
       group: 'Daily',
@@ -190,6 +190,33 @@ class WorkspaceHubView extends StatefulWidget {
     group: 'Daily',
   );
 
+  static const WorkspaceModuleSpec _fleetAndRoutesModule = WorkspaceModuleSpec(
+    title: 'Fleet & Routes',
+    subtitle: 'Bus routes, stops, vehicle safety & live transit map',
+    icon: Icons.directions_bus_outlined,
+    route: AppRoutes.transitMap,
+    group: 'Daily',
+  );
+
+  static const WorkspaceModuleSpec _complianceVaultModule = WorkspaceModuleSpec(
+    title: 'Compliance & Vault',
+    subtitle: 'RTO fitness certificates, permits & expiry alerts',
+    icon: Icons.verified_user_outlined,
+    route: AppRoutes.home,
+    group: 'Daily',
+    shellTabIndex: 4,
+  );
+
+  static const WorkspaceModuleSpec _admissionsApprovalsModule =
+      WorkspaceModuleSpec(
+        title: 'Admissions & Approvals',
+        subtitle: 'Enrolments, role approvals, directory & class setup',
+        icon: Icons.how_to_reg_outlined,
+        route: AppRoutes.schoolOps,
+        group: 'Admin & Setup',
+        internalOnly: true,
+      );
+
   /// Returns role-appropriate campus modules. When [role] is `null`, returns all
   /// modules so standalone unit tests render the complete catalog.
   static List<WorkspaceModuleSpec> modulesForRole(
@@ -217,13 +244,75 @@ class WorkspaceHubView extends StatefulWidget {
             (m) =>
                 !m.financeOnly &&
                 m.route != AppRoutes.schoolOps &&
-                m.route != AppRoutes.workflows,
+                m.route != AppRoutes.workflows &&
+                m.route != AppRoutes.vacancies &&
+                m.route != AppRoutes.guestMicrosite,
           )
           .toList(growable: false);
     }
-    if (role == AyaRole.staff &&
-        staffDepartment != AyaStaffDepartment.accountsFinance) {
-      return base.where((m) => !m.financeOnly).toList(growable: false);
+    if (role == AyaRole.staff) {
+      return switch (staffDepartment) {
+        AyaStaffDepartment.accountsFinance => base
+            .where(
+              (m) =>
+                  m.route != AppRoutes.learning &&
+                  m.route != AppRoutes.exams &&
+                  m.route != AppRoutes.evaluations &&
+                  m.route != AppRoutes.feedback &&
+                  m.route != AppRoutes.vacancies &&
+                  m.route != AppRoutes.alumni,
+            )
+            .toList(growable: false),
+        AyaStaffDepartment.transportCompliance => base
+            .where(
+              (m) =>
+                  !m.financeOnly &&
+                  m.route != AppRoutes.learning &&
+                  m.route != AppRoutes.exams &&
+                  m.route != AppRoutes.evaluations &&
+                  m.route != AppRoutes.feedback &&
+                  m.route != AppRoutes.vacancies &&
+                  m.route != AppRoutes.alumni,
+            )
+            .map((m) {
+              if (m.route == AppRoutes.transitMap) return _fleetAndRoutesModule;
+              if (m.shellTabIndex == 4) return _complianceVaultModule;
+              return m;
+            })
+            .toList(growable: false),
+        AyaStaffDepartment.hrConfidential => base
+            .where(
+              (m) =>
+                  !m.financeOnly &&
+                  m.route != AppRoutes.learning &&
+                  m.route != AppRoutes.exams &&
+                  m.route != AppRoutes.evaluations &&
+                  m.route != AppRoutes.feedback &&
+                  m.route != AppRoutes.transitMap,
+            )
+            .toList(growable: false),
+        AyaStaffDepartment.registrar => base
+            .where((m) => !m.financeOnly)
+            .map(
+              (m) =>
+                  m.route == AppRoutes.schoolOps
+                      ? _admissionsApprovalsModule
+                      : m,
+            )
+            .toList(growable: false),
+        _ => base.where((m) => !m.financeOnly).toList(growable: false),
+      };
+    }
+    if (role == AyaRole.trustee) {
+      return base
+          .where(
+            (m) =>
+                m.route != AppRoutes.workflows &&
+                m.route != AppRoutes.feedback &&
+                m.route != AppRoutes.campusSocial &&
+                m.route != AppRoutes.transitMap,
+          )
+          .toList(growable: false);
     }
     if (role == AyaRole.guardian) {
       return base
@@ -233,12 +322,29 @@ class WorkspaceHubView extends StatefulWidget {
     }
     if (role == AyaRole.student || role == AyaRole.juniorKids) {
       return base
-          .where((m) => !m.internalOnly && !m.familyHidden && !m.financeOnly)
+          .where(
+            (m) =>
+                !m.internalOnly &&
+                !m.familyHidden &&
+                !m.financeOnly &&
+                m.route != AppRoutes.guestMicrosite,
+          )
           .toList(growable: false);
     }
     if (role == AyaRole.exStudent) {
       return base
-          .where((m) => !m.internalOnly && !m.financeOnly)
+          .where(
+            (m) =>
+                !m.internalOnly &&
+                !m.financeOnly &&
+                m.route != AppRoutes.learning &&
+                m.route != AppRoutes.exams &&
+                m.route != AppRoutes.evaluations &&
+                m.route != AppRoutes.feedback &&
+                m.route != AppRoutes.leaveRequests &&
+                m.route != AppRoutes.transitMap &&
+                m.route != AppRoutes.campusOps,
+          )
           .toList(growable: false);
     }
     return base;
@@ -262,9 +368,15 @@ class _WorkspaceHubViewState extends State<WorkspaceHubView> {
   Widget build(BuildContext context) {
     final activeCtx = widget.authApi?.currentSession?.activeContext;
     final effectiveRole = widget.activeRole ?? activeCtx?.role;
+    final includeVault =
+        effectiveRole != null &&
+        effectiveRole != AyaRole.guest &&
+        effectiveRole != AyaRole.juniorKids &&
+        effectiveRole != AyaRole.unknown;
     final allModules = WorkspaceHubView.modulesForRole(
       effectiveRole,
       staffDepartment: activeCtx?.staffDepartment,
+      includeDocumentVault: includeVault,
     );
     final q = _query.trim().toLowerCase();
     final filtered =

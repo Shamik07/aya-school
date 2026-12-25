@@ -2838,6 +2838,130 @@ final class MockDmsApi implements DmsApi {
     return 'text/plain';
   }
 
+  String _mockOrgProfile = 'school';
+  String _mockStorageDriver = 'default';
+  int _mockMaxUploadBytes = 10485760;
+  String? _mockDisplayLabel;
+  Map<String, dynamic> _mockProviderConfig = const <String, dynamic>{};
+  String _mockConnectionStatus = 'default';
+
+  @override
+  Future<DmsStorageConfig> getStorageConfig() async {
+    await _wait();
+    final session = _requireSession();
+    final isAdmin =
+        session.activeContext.role == AyaRole.schoolAdmin ||
+        session.activeContext.role == AyaRole.principal;
+    return DmsStorageConfig(
+      schoolId: session.activeContext.schoolId ?? 1,
+      orgProfile: _mockOrgProfile,
+      storageDriver: _mockStorageDriver,
+      effectiveDriver:
+          _mockStorageDriver == 'default' ? 's3' : _mockStorageDriver,
+      isByoStorage:
+          _mockStorageDriver == 'google_drive' ||
+          _mockStorageDriver == 's3_custom',
+      displayLabel: _mockDisplayLabel,
+      maxUploadBytes: _mockMaxUploadBytes,
+      minUploadBytes: 1048576,
+      serverMaxUploadCeilingBytes: 104857600,
+      schoolQuotaBytes: _mockStorageDriver == 'default' ? 262144000 : null,
+      usedBytes: 4200000,
+      versionCount: _documents.length,
+      missingRemoteCount: 0,
+      connectionStatus: _mockConnectionStatus,
+      providerConfig: isAdmin ? _mockProviderConfig : const <String, dynamic>{},
+      canManage: isAdmin,
+    );
+  }
+
+  @override
+  Future<DmsStorageConfig> updateStorageConfig(
+    Map<String, dynamic> payload,
+  ) async {
+    await _wait();
+    if (payload['org_profile'] is String) {
+      _mockOrgProfile = payload['org_profile'] as String;
+    }
+    if (payload['storage_driver'] is String) {
+      _mockStorageDriver = payload['storage_driver'] as String;
+    }
+    if (payload['max_upload_bytes'] is int) {
+      _mockMaxUploadBytes = payload['max_upload_bytes'] as int;
+    }
+    if (payload['display_label'] is String) {
+      _mockDisplayLabel = payload['display_label'] as String;
+    }
+    if (_mockStorageDriver == 'google_drive') {
+      _mockProviderConfig = <String, dynamic>{
+        'drive_id': payload['drive_id'] ?? '',
+        'root_folder_id':
+            payload['root_folder_id'] ?? payload['drive_id'] ?? '',
+        'client_email': payload['client_email'] ?? '',
+        'has_private_key': true,
+      };
+      _mockConnectionStatus = 'verified';
+    } else if (_mockStorageDriver == 's3_custom') {
+      _mockProviderConfig = <String, dynamic>{
+        'endpoint': payload['endpoint'] ?? '',
+        'bucket': payload['bucket'] ?? '',
+        'region': payload['region'] ?? 'auto',
+        'has_secret_key': true,
+      };
+      _mockConnectionStatus = 'verified';
+    } else {
+      _mockProviderConfig = const <String, dynamic>{};
+      _mockConnectionStatus = 'default';
+    }
+    return getStorageConfig();
+  }
+
+  @override
+  Future<DmsStorageTestResult> testStorageConnection([
+    Map<String, dynamic>? payload,
+  ]) async {
+    await _wait();
+    final driver =
+        (payload?['storage_driver'] as String?) ?? _mockStorageDriver;
+    _mockConnectionStatus = 'verified';
+    return DmsStorageTestResult(
+      ok: true,
+      storageDriver: driver,
+      message:
+          driver == 'google_drive'
+              ? 'Connected to Google Shared Drive (read/write/delete verified).'
+              : driver == 's3_custom'
+              ? 'Connected to custom S3 bucket (read/write/delete verified).'
+              : 'Aya managed storage is active and ready.',
+      testedAt: DateTime.now().toUtc().toIso8601String(),
+    );
+  }
+
+  @override
+  Future<DmsStorageIntegrityResult> verifyStorageIntegrity({
+    int limit = 50,
+  }) async {
+    await _wait();
+    return DmsStorageIntegrityResult(
+      checkedCount: _documents.length,
+      healthyCount: _documents.length,
+      missingCount: 0,
+      missingDocuments: const <Map<String, dynamic>>[],
+      checkedAt: DateTime.now().toUtc().toIso8601String(),
+    );
+  }
+
+  @override
+  Future<DmsNgoStarterResult> seedNgoStarterPack() async {
+    await _wait();
+    _mockOrgProfile = 'ngo_general';
+    return const DmsNgoStarterResult(
+      orgProfile: 'ngo_general',
+      foldersCreated: 5,
+      requirementsCreated: 6,
+    );
+  }
+
   Future<void> _wait() async {
     if (latency > Duration.zero) {
       await Future<void>.delayed(latency);

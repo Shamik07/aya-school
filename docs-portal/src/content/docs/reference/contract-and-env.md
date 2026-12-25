@@ -57,6 +57,9 @@ Used by `stacks/backend/php/`, `stacks/db/mysql/`, and `deploy/self-host/`:
 | `AYA_SEED_DEMO` | `true` \| `false` | `false` | Must remain `false` in production; `true` only in disposable dev/test |
 | `AYA_SERVER_NAME` | Non-empty string | `Aya School Server` | Public server display name returned by `/api/v1/health` |
 | `AYA_PUBLIC_BASE_URL` | Origin URL (`https://...`) | `""` (or `https://$AYA_DOMAIN` if `AYA_DOMAIN` is non-empty and not `:80`) | Authoritative base URL returned in `server_url` / verification links (never falls back to `aya.shamik.app`) |
+| `AYA_DMS_MAX_UPLOAD_CEILING_BYTES` | Positive integer (bytes) | `104857600` (100 MiB) | Server-wide ceiling for tenant-configured DMS upload limits (BYO storage) |
+| `AYA_DMS_DEMO_SCHOOL_QUOTA_BYTES` | Positive integer (bytes) | `20971520` (20 MiB) | Hard DMS quota cap applied to synthetic demo `school_id = 1` |
+| `AYA_STORAGE_ENCRYPTION_KEY` | Random secret (`>= 32` bytes) | Falls back to `AYA_AUTH_SECRET` | Dedicated key encrypting per-tenant BYO Google Drive / S3 credentials in `dms_tenant_storage_configs` |
 | `AYA_PAIRING_ENABLED` | `true` \| `false` | `true` | Enables QR/link device pairing (`POST /api/v1/auth/pair/*`) |
 | `AYA_PAIRING_TTL_SECONDS` | Integer (`60..900`) | `300` | Single-use pairing token lifetime in seconds (clamped to `[60, 900]`) |
 
@@ -127,7 +130,7 @@ Every non-2xx `/api/v1/*` response MUST return `Content-Type: application/json; 
 
 ## 7. Wave 1 Core Slice & Discovery Endpoints (`/api/v1/*`)
 
-Exact schemas across all **231 paths / 407 operations** are inspectable in the [Scalar OpenAPI 3.1 Explorer](/api-reference/):
+Exact schemas across all **235 paths / 412 operations** are inspectable in the [Scalar OpenAPI 3.1 Explorer](/api-reference/):
 
 1. `GET /api/v1/health` (Public) -> `200 { status: "ok", service: "aya-php", db: "ok", version: "1.0.0" }` or `503`
 2. `POST /api/v1/auth/login` (Public) -> `{ identifier, password }` -> `200 { access_token, token_type: "Bearer", expires_at, user, active_context, memberships }`

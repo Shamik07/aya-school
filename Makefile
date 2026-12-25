@@ -3,7 +3,7 @@ export CARGO_INCREMENTAL ?= 0
 export CARGO_PROFILE_DEV_DEBUG ?= 0
 export CARGO_PROFILE_TEST_DEBUG ?= 0
 
-.PHONY: help check check-wave1 check-guardrails check-contracts check-contracts-frozen check-proto check-conformance check-integration proto dev check-site check-docs-portal build-pdfs check-web-react check-flutter build-flutter-web-hosted check-php check-android check-rust check-fastapi check-aya-cli install-hooks
+.PHONY: help check check-wave1 check-guardrails check-contracts check-contracts-frozen check-proto check-conformance check-integration proto dev check-site check-docs-portal build-pdfs check-web-react check-flutter build-flutter-web-hosted release-macos check-php check-android check-rust check-fastapi check-aya-cli install-hooks
 
 help:
 	@printf "Aya Unified Polyglot Monorepo Commands:\n"
@@ -18,6 +18,7 @@ help:
 	@printf "  make check-web-react        Lint, typecheck, test, and build stacks/web/react/\n"
 	@printf "  make check-flutter          Format, analyze, and test stacks/flutter/ + aya_ui\n"
 	@printf "  make build-flutter-web-hosted Build hosted Flutter Web bundle (/app/, AYA_DEMO_SHOWCASE=true)\n"
+	@printf "  make release-macos          Build macOS DMG locally at zero CI cost (dist/aya-macos*.dmg)\n"
 	@printf "  make check-php              Syntax & PHPStan checks for stacks/backend/php/\n"
 	@printf "  make check-android          Unit tests, debug APK build & lint for stacks/mobile/android-native/\n"
 	@printf "  make check-rust             Format, clippy, and tests for stacks/backend/rust/\n"
@@ -80,14 +81,18 @@ check-flutter:
 build-flutter-web-hosted:
 	cd stacks/flutter && fvm flutter build web --release --base-href /app/ --dart-define=AYA_API_BASE_URL=https://aya.shamik.app --dart-define=AYA_DEMO_SHOWCASE=true
 
+release-macos:
+	bash scripts/release-macos.sh
+
 check-php:
 	@if command -v php >/dev/null 2>&1 && [ -x stacks/backend/php/vendor/bin/phpstan ]; then \
 		dirs="stacks/backend/php/app stacks/backend/php/public"; \
 		[ -d stacks/backend/php/src ] && dirs="$$dirs stacks/backend/php/src"; \
-		find $$dirs -name "*.php" -print0 | xargs -0 -n1 php -l >/dev/null && \
+		jobs="$$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)"; \
+		find $$dirs -name "*.php" -print0 | xargs -0 -P "$$jobs" -n1 php -l >/dev/null && \
 		(cd stacks/backend/php && vendor/bin/phpstan analyse --no-progress --memory-limit=512M); \
 	else \
-		docker run --rm -v "$$PWD/stacks/backend/php:/app:ro" php:8.4-cli-alpine sh -c 'dirs="/app/app /app/public"; [ -d /app/src ] && dirs="$$dirs /app/src"; find $$dirs -name "*.php" -print0 | xargs -0 -n1 php -l >/dev/null' && \
+		docker run --rm -v "$$PWD/stacks/backend/php:/app:ro" php:8.4-cli-alpine sh -c 'dirs="/app/app /app/public"; [ -d /app/src ] && dirs="$$dirs /app/src"; find $$dirs -name "*.php" -print0 | xargs -0 -P "$$(nproc)" -n1 php -l >/dev/null' && \
 		docker build --target dev -t aya-php-dev-check stacks/backend/php >/dev/null && \
 		docker run --rm aya-php-dev-check vendor/bin/phpstan analyse --no-progress --memory-limit=512M; \
 	fi

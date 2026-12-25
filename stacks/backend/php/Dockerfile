@@ -37,8 +37,8 @@ RUN { \
     echo "log_errors = On"; \
     echo "error_log = /proc/self/fd/2"; \
     echo "error_reporting = E_ALL & ~E_DEPRECATED"; \
-    echo "upload_max_filesize = 32M"; \
-    echo "post_max_size = 32M"; \
+    echo "upload_max_filesize = 100M"; \
+    echo "post_max_size = 104M"; \
     echo "memory_limit = 64M"; \
     echo "expose_php = Off"; \
     echo "opcache.enable = 1"; \

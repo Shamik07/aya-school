@@ -565,7 +565,7 @@ final class MockFinancePayrollApi implements FinancePayrollApi {
         subscriptionBillId: 602,
         billedSubscriptionPlanId: 2,
         planTitle: 'Aya Growth Starter Semi-Annual',
-        billTitle: 'Riverbend Test School - H1 2027 Subscription',
+        billTitle: 'Aya Vidyavihar Campus - H1 2027 Subscription',
         prePaidNumberOfStudents: 150,
         totalBillPreTax: 16500,
         taxedAmount: 2970,
@@ -595,7 +595,7 @@ final class MockFinancePayrollApi implements FinancePayrollApi {
         clientNoteId: 2,
         guestSchoolId: 2,
         schoolId: 2,
-        schoolTitle: 'Riverbend Test School',
+        schoolTitle: 'Aya Vidyavihar Campus',
         title: 'DMS 2.0 onboarding walkthrough completed',
         description: 'Registrar & Accounts team trained on UTR verification.',
         isReminder: false,
@@ -2550,7 +2550,7 @@ final class MockFinancePayrollApi implements FinancePayrollApi {
             subscriptionClientId: sid,
             schoolId: sid,
             schoolTitle:
-                sid == 2 ? 'Riverbend Test School' : 'Aya Demo Academy',
+                sid == 2 ? 'Aya Vidyavihar Campus' : 'Aya Demo Academy',
             isActive: true,
             currentSubscriptionPlanId: plId,
             planTitle: plan.planTitle,
@@ -2657,7 +2657,7 @@ final class MockFinancePayrollApi implements FinancePayrollApi {
     );
     final tax = double.parse((pre * (plan.taxRate / 100.0)).toStringAsFixed(2));
     final schoolName =
-        schoolId == 2 ? 'Riverbend Test School' : 'Aya Demo Academy';
+        schoolId == 2 ? 'Aya Vidyavihar Campus' : 'Aya Demo Academy';
     final bill = SaasSubscriptionBill(
       subscriptionBillId: _nextSaasBillId++,
       billedSubscriptionPlanId: plan.subscriptionPlanId,
@@ -2779,7 +2779,7 @@ final class MockFinancePayrollApi implements FinancePayrollApi {
       guestSchoolId: guestSchoolId ?? resolvedSid,
       schoolId: resolvedSid,
       schoolTitle:
-          resolvedSid == 2 ? 'Riverbend Test School' : 'Aya Demo Academy',
+          resolvedSid == 2 ? 'Aya Vidyavihar Campus' : 'Aya Demo Academy',
       title: title.trim(),
       description: description.trim(),
       isReminder:

@@ -751,7 +751,7 @@ void main() {
                       'client_note_id': 7,
                       'guest_school_id': 2,
                       'school_id': 2,
-                      'school_title': 'Riverbend Test School',
+                      'school_title': 'Aya Vidyavihar Campus',
                       'title': capturedClientNotePost!['title'],
                       'is_reminder': capturedClientNotePost!['is_reminder'],
                       'follow_up_status': 'open',

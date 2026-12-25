@@ -254,8 +254,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.ensureVisible(find.text('Conversations'));
-      await tester.tap(find.text('Conversations'));
+      await tester.ensureVisible(find.text('Word Duel'));
+      await tester.tap(find.text('Word Duel'));
       await tester.pumpAndSettle();
 
       expect(find.text('Target Word: Equivalent'), findsOneWidget);

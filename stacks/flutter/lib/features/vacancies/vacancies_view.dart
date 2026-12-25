@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:stacked/stacked.dart';
 
 import '../../core/auth/auth_api.dart';
+import '../../core/auth/role_labels.dart';
 import '../../core/diagnostics/diagnostics.dart';
 import '../../core/dms/dms_api.dart';
 import '../../core/dms/dms_models.dart';
@@ -2021,7 +2022,8 @@ class _VacanciesViewState extends State<VacanciesView> {
     final applied = await AppAdaptiveSheet.show<VacancyReplyRecord?>(
       context: context,
       title: 'Apply • ${vacancy.title}',
-      subtitle: 'Submit your cover note and linked DMS 2.0 resume',
+      subtitle:
+          'Submit your cover note and linked ${AyaLabels.dmsLabel('DMS 2.0')} resume',
       maxDialogWidth: 560,
       builder: (sheetCtx) {
         return _VacancyControllersScope(

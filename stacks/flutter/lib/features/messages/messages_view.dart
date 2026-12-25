@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:stacked/stacked.dart';
 
 import '../../core/auth/auth_api.dart';
+import '../../core/auth/role_labels.dart';
 import '../../core/diagnostics/diagnostics.dart';
 import '../../core/dms/dms_api.dart';
 import '../../core/dms/file_download_adapter.dart';
@@ -781,12 +782,22 @@ class _MessagesViewState extends State<MessagesView> {
     return switch (normalized) {
       'main_admin' || 'main' || 'super_admin' || 'superadmin' => 'Aya Support',
       'ex_student' || 'exstudent' || 'alumni' => 'Alumni',
-      'staff_type_a' || 'stafftypea' || 'admissions_office' => 'Registrar',
-      'staff_type_b' || 'stafftypeb' || 'hr_confidential' => 'HR',
-      'staff_type_c' || 'stafftypec' || 'accounts_finance' => 'Accounts',
-      'staff_type_d' || 'stafftyped' || 'operations_compliance' => 'Transport',
-      'teacher_type_a' || 'teachertypea' => 'Class Teacher',
-      'teacher_type_b' || 'teachertypeb' => 'Subject Teacher',
+      'staff_type_a' ||
+      'stafftypea' ||
+      'admissions_office' => AyaLabels.roleLabel('staff_type_a'),
+      'staff_type_b' ||
+      'stafftypeb' ||
+      'hr_confidential' => AyaLabels.roleLabel('staff_type_b'),
+      'staff_type_c' ||
+      'stafftypec' ||
+      'accounts_finance' => AyaLabels.roleLabel('staff_type_c'),
+      'staff_type_d' ||
+      'stafftyped' ||
+      'operations_compliance' => AyaLabels.roleLabel('staff_type_d'),
+      'teacher_type_a' ||
+      'teachertypea' => AyaLabels.roleLabel('teacher_type_a'),
+      'teacher_type_b' ||
+      'teachertypeb' => AyaLabels.roleLabel('teacher_type_b'),
       _ =>
         AyaRoleThemeId.tryFromRoleKey(normalized)?.chipLabel ??
             rawRole

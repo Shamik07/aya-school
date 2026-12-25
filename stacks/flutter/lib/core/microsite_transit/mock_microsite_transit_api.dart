@@ -272,7 +272,7 @@ final class MockMicrositeTransitApi implements MicrositeTransitApi {
       guestSchoolId: 2,
       schoolId: 2,
       home: MicrositeHomeTab(
-        title: 'Riverbend Test School',
+        title: 'Aya Vidyavihar Campus',
         abb: 'RTS',
         description:
             'ICSE & Ecological Learning Campus in Bengaluru focused on riverfront conservation and arts.',

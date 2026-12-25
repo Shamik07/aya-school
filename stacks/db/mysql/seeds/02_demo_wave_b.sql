@@ -52,7 +52,7 @@ INSERT INTO `prime_staff` (
   `created_by_user_sub_account_type`, `date_created`, `date_modified`
 ) VALUES
   (1, 106, 'school_admin', 1, 1, 1, 0, '', 'DVM', 'Dev', '', 'Mehta', 'admin.dev@aya.example.test', '+910000000006', '100 Vidya Vihar Marg, Powai, Mumbai 400076', 0, 1, 0, 1, 'Campus Operations Lead', 'M.Ed', 'School operations coordinator.', '2024-06-01', 1, 106, 5001, 'school_admin', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
-  (2, 201, 'teacher', 3, 2, 1, 0, '', 'ANR', 'Ananya', '', 'Rao', 'teacher.s2@aya.example.test', '+910000000007', '200 Riverbend Knowledge Park, Baner, Pune 411045', 0, 1, 0, 1, 'Academic Coordinator', 'M.Sc', 'Riverbend Grade 6 coordinator.', '2024-06-01', 1, 107, 5002, 'school_admin', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000')
+  (2, 201, 'teacher', 3, 2, 1, 0, '', 'ANR', 'Ananya', '', 'Rao', 'teacher.s2@aya.example.test', '+910000000007', '200 Vidyavihar Knowledge Park, Baner, Pune 411045', 0, 1, 0, 1, 'Academic Coordinator', 'M.Sc', 'Vidyavihar Grade 6 coordinator.', '2024-06-01', 1, 107, 5002, 'school_admin', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000')
 ON DUPLICATE KEY UPDATE
   `staff_first_name` = VALUES(`staff_first_name`),
   `staff_last_name` = VALUES(`staff_last_name`),
@@ -148,8 +148,8 @@ INSERT INTO `employee_attendance_daily` (
   `attendance_notification_sent`, `is_deleted`, `date_created`, `date_modified`,
   `attendance_taken_by_user_account_id`, `attendance_taken_by_user_sub_account_type`, `attendance_taken_by_user_prime_id`
 ) VALUES
-  (1, 1, 'Staff Daily Roll', 2, 2, 0, 1, CURDATE(), 0, 0, '2026-01-01 00:00:00.000000', NOW(6), 5001, 'school_admin', 106),
-  (2, 2, 'Riverbend Staff Roll', 1, 1, 0, 1, CURDATE(), 0, 0, '2026-01-01 00:00:00.000000', NOW(6), 5002, 'school_admin', 107)
+  (1, 1, 'Staff Daily Roll', 2, 2, 0, 1, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 0, '2026-01-01 00:00:00.000000', NOW(6), 5001, 'school_admin', 106),
+  (2, 2, 'Vidyavihar Staff Roll', 1, 1, 0, 1, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 0, '2026-01-01 00:00:00.000000', NOW(6), 5002, 'school_admin', 107)
 ON DUPLICATE KEY UPDATE
   `attendance_date` = VALUES(`attendance_date`),
   `attendance_total` = VALUES(`attendance_total`),
@@ -206,7 +206,7 @@ INSERT INTO `fees` (
 ) VALUES
   (1, 1, 'school', 'Term 1 Tuition Fee', 'Academic Term 1 tuition and lab fee.', 1, 250.00, 6000.00, 0.0, 'Education Exempt', 0.00, 6000.00, 1, 0, 0, 0, 1, DATE_ADD(NOW(6), INTERVAL 30 DAY), '2026-01-01 00:00:00.000000', 0, 0, '2026-01-01 00:00:00.000000', NOW(6), 106, 5001, 'school_admin'),
   (2, 1, 'division', 'Grade 5-A Activity Kit', 'Mathematics manipulatives and workbook pack.', 0, 0.00, 850.00, 0.0, 'Education Exempt', 0.00, 850.00, 1, 0, 0, 0, 1, DATE_ADD(NOW(6), INTERVAL 45 DAY), '2026-01-01 00:00:00.000000', 0, 0, '2026-01-01 00:00:00.000000', NOW(6), 106, 5001, 'school_admin'),
-  (3, 2, 'class', 'Riverbend Grade 6 Lab Fee', 'Science lab consumables for Term 1.', 0, 0.00, 1200.00, 0.0, 'Education Exempt', 0.00, 1200.00, 1, 0, 0, 0, 1, DATE_ADD(NOW(6), INTERVAL 30 DAY), '2026-01-01 00:00:00.000000', 0, 0, '2026-01-01 00:00:00.000000', NOW(6), 107, 5002, 'school_admin')
+  (3, 2, 'class', 'Vidyavihar Grade 6 Lab Fee', 'Science lab consumables for Term 1.', 0, 0.00, 1200.00, 0.0, 'Education Exempt', 0.00, 1200.00, 1, 0, 0, 0, 1, DATE_ADD(NOW(6), INTERVAL 30 DAY), '2026-01-01 00:00:00.000000', 0, 0, '2026-01-01 00:00:00.000000', NOW(6), 107, 5002, 'school_admin')
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
   `total_post_tax` = VALUES(`total_post_tax`),
@@ -266,7 +266,9 @@ INSERT INTO `cash_flow_monthly` (
   `cash_flow_monthly_id`, `school_id`, `for_the_month_of`, `date_created`, `date_modified`
 ) VALUES
   (1, 1, '2026-12-01', '2026-12-01 00:00:00.000000', NOW(6)),
-  (2, 2, '2026-12-01', '2026-12-01 00:00:00.000000', NOW(6))
+  (2, 2, '2026-12-01', '2026-12-01 00:00:00.000000', NOW(6)),
+  (101, 1, '2026-10-01', '2026-10-01 00:00:00.000000', NOW(6)),
+  (102, 1, '2026-11-01', '2026-11-01 00:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `date_modified` = VALUES(`date_modified`);
 
@@ -277,7 +279,15 @@ INSERT INTO `cash_flow` (
 ) VALUES
   (1, 1, 1, 1, 'Term 1 Tuition - Asha Patel', 'student_fee', 6000.00, 0, 106, 5001, 'school_admin', '2026-12-05 10:00:00.000000', NOW(6)),
   (2, 1, 1, 0, 'December Faculty Payroll - Kabir Sharma', 'salary', 42500.00, 0, 106, 5001, 'school_admin', '2026-12-01 09:00:00.000000', NOW(6)),
-  (3, 2, 2, 0, 'December Faculty Payroll - Ananya Rao', 'salary', 43500.00, 0, 107, 5002, 'school_admin', '2026-12-01 09:00:00.000000', NOW(6))
+  (3, 2, 2, 0, 'December Faculty Payroll - Ananya Rao', 'salary', 43500.00, 0, 107, 5002, 'school_admin', '2026-12-01 09:00:00.000000', NOW(6)),
+  (101, 1, 1, 1, 'Term 2 Tuition Batch Receipts (Grade 5-A)', 'student_fee', 96000.00, 0, 106, 5001, 'school_admin', '2026-12-06 11:30:00.000000', NOW(6)),
+  (102, 1, 1, 1, 'Term 2 Kindergarten Fee Batch Receipts', 'student_fee', 44000.00, 0, 106, 5001, 'school_admin', '2026-12-07 14:15:00.000000', NOW(6)),
+  (201, 101, 1, 1, 'October Tuition Batch Receipts', 'student_fee', 132000.00, 0, 106, 5001, 'school_admin', '2026-10-08 11:00:00.000000', NOW(6)),
+  (202, 101, 1, 0, 'October Faculty Payroll', 'salary', 42500.00, 0, 106, 5001, 'school_admin', '2026-10-01 09:00:00.000000', NOW(6)),
+  (203, 101, 1, 0, 'October Campus Operations & Maintenance', 'utilities', 22000.00, 0, 106, 5001, 'school_admin', '2026-10-14 15:00:00.000000', NOW(6)),
+  (204, 102, 1, 1, 'November Tuition Batch Receipts', 'student_fee', 138500.00, 0, 106, 5001, 'school_admin', '2026-11-06 11:30:00.000000', NOW(6)),
+  (205, 102, 1, 0, 'November Faculty Payroll', 'salary', 42500.00, 0, 106, 5001, 'school_admin', '2026-11-01 09:00:00.000000', NOW(6)),
+  (206, 102, 1, 0, 'November Lab Supplies & Electricity', 'utilities', 18700.00, 0, 106, 5001, 'school_admin', '2026-11-12 14:30:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `amount` = VALUES(`amount`),
   `is_deleted` = 0,
@@ -302,7 +312,7 @@ INSERT INTO `exam_main` (
   `created_by_user_sub_account_type`, `date_created`, `date_modified`
 ) VALUES
   (1, 1, 1, 100, 40, 'Term 1 Mid-Term Assessment', 'Grade 5 Term 1 examination cycle.', 1, '2026-11-15 09:00:00.000000', '2026-11-20 12:00:00.000000', 'T1M', 0, '', 1, 1, 1, 1, 1, 0, 105, 4001, 'principal', '2026-11-01 00:00:00.000000', NOW(6)),
-  (2, 2, 2, 100, 40, 'Riverbend Term 1 Assessment', 'Grade 6 Term 1 examination cycle.', 1, '2026-11-15 09:00:00.000000', '2026-11-20 12:00:00.000000', 'RT1', 0, '', 1, 1, 1, 1, 1, 0, 107, 5002, 'school_admin', '2026-11-01 00:00:00.000000', NOW(6))
+  (2, 2, 2, 100, 40, 'Vidyavihar Term 1 Assessment', 'Grade 6 Term 1 examination cycle.', 1, '2026-11-15 09:00:00.000000', '2026-11-20 12:00:00.000000', 'RT1', 0, '', 1, 1, 1, 1, 1, 0, 107, 5002, 'school_admin', '2026-11-01 00:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
   `is_deleted` = 0,
@@ -376,7 +386,7 @@ INSERT INTO `guest_results` (
   `guest_result_id`, `guest_school_id`, `title`, `date_conducted`, `date_created`, `date_modified`
 ) VALUES
   (1, 1, 'Annual Grade 5 Showcase 2026', '2026-11-20 09:00:00.000000', '2026-11-25 10:00:00.000000', NOW(6)),
-  (2, 2, 'Riverbend Science Olympiad 2026', '2026-11-21 09:00:00.000000', '2026-11-25 10:00:00.000000', NOW(6))
+  (2, 2, 'Vidyavihar Science Olympiad 2026', '2026-11-21 09:00:00.000000', '2026-11-25 10:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
   `date_modified` = VALUES(`date_modified`);
@@ -400,8 +410,8 @@ INSERT INTO `session` (
   `last_message`, `is_closed`, `session_created`, `activate_session_chat`, `session_chat_room`,
   `is_deleted`, `date_created`, `date_modified`
 ) VALUES
-  (1, 0, CURDATE(), 1, 'Fractions Visual Models', 'Comparing fractions on number lines and area grids.', 1, 1, 1, 1, 3001, 1, NULL, 0, 1, 0, '', 0, '2026-01-01 00:00:00.000000', NOW(6)),
-  (2, 0, CURDATE(), 1, 'Net Force Diagrams', 'Drawing free-body arrows for everyday motion.', 2, 2, 2, 2, 3002, 2, NULL, 0, 1, 0, '', 0, '2026-01-01 00:00:00.000000', NOW(6))
+  (1, 0, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 1, 'Fractions Visual Models', 'Comparing fractions on number lines and area grids.', 1, 1, 1, 1, 3001, 1, NULL, 0, 1, 0, '', 0, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2, 0, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 1, 'Net Force Diagrams', 'Drawing free-body arrows for everyday motion.', 2, 2, 2, 2, 3002, 2, NULL, 0, 1, 0, '', 0, '2026-01-01 00:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `session_date` = VALUES(`session_date`),
   `title` = VALUES(`title`),
@@ -414,8 +424,8 @@ INSERT INTO `attendance_period` (
   `attendance_taken`, `attendance_notification_sent`, `is_deleted`, `attendance_taken_by_user_account_id`,
   `attendance_taken_by_user_sub_account_type`, `attendance_taken_by_user_prime_id`, `date_modified`, `date_created`
 ) VALUES
-  (1, 3001, 1, 1, 'Period 1 Math', TIMESTAMP(CURDATE(), '08:30:00'), TIMESTAMP(CURDATE(), '09:15:00'), 2, 2, 0, 1, 0, 0, 3001, 'teacher', 104, NOW(6), '2026-01-01 00:00:00.000000'),
-  (2, 3002, 2, 2, 'Period 1 Science', TIMESTAMP(CURDATE(), '09:00:00'), TIMESTAMP(CURDATE(), '09:45:00'), 0, 0, 0, 1, 0, 0, 3002, 'teacher', 201, NOW(6), '2026-01-01 00:00:00.000000')
+  (1, 3001, 1, 1, 'Period 1 Math', TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '08:30:00'), TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '09:15:00'), 2, 2, 0, 1, 0, 0, 3001, 'teacher', 104, NOW(6), '2026-01-01 00:00:00.000000'),
+  (2, 3002, 2, 2, 'Period 1 Science', TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '09:00:00'), TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '09:45:00'), 0, 0, 0, 1, 0, 0, 3002, 'teacher', 201, NOW(6), '2026-01-01 00:00:00.000000')
 ON DUPLICATE KEY UPDATE
   `attendance_time_start` = VALUES(`attendance_time_start`),
   `attendance_time_end` = VALUES(`attendance_time_end`),
@@ -427,8 +437,8 @@ INSERT INTO `attendance_period_student_list` (
   `subject_id`, `school_div_id`, `period_number`, `date`, `student_is_expected`, `student_is_late`,
   `student_is_present`, `check_in_submitted`, `is_deleted`, `date_created`, `date_modified`
 ) VALUES
-  (1, 1, 1, 1, 1001, 1, 1, 1, CURDATE(), 1, 0, 1, 0, 0, '2026-01-01 00:00:00.000000', NOW(6)),
-  (2, 1, 1, 1, 1002, 1, 1, 1, CURDATE(), 1, 0, 1, 0, 0, '2026-01-01 00:00:00.000000', NOW(6))
+  (1, 1, 1, 1, 1001, 1, 1, 1, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 1, 0, 1, 0, 0, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2, 1, 1, 1, 1002, 1, 1, 1, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 1, 0, 1, 0, 0, '2026-01-01 00:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `date` = VALUES(`date`),
   `student_is_present` = 1,
@@ -440,8 +450,8 @@ INSERT INTO `feedback` (
   `school_class_id`, `school_id`, `is_live`, `next_session_id`, `start_date`, `expiry_date`,
   `expiry_warning_sent`, `is_expired`, `is_deleted`, `feedback_date`, `date_created`, `date_modified`
 ) VALUES
-  (1, 1, 3001, 1, 1, 1, 1, 1, 1, NULL, NOW(6), DATE_ADD(NOW(6), INTERVAL 7 DAY), 0, 0, 0, CURDATE(), '2026-01-01 00:00:00.000000', NOW(6)),
-  (2, 2, 3002, 2, 2, 2, 2, 2, 1, NULL, NOW(6), DATE_ADD(NOW(6), INTERVAL 7 DAY), 0, 0, 0, CURDATE(), '2026-01-01 00:00:00.000000', NOW(6))
+  (1, 1, 3001, 1, 1, 1, 1, 1, 1, NULL, NOW(6), DATE_ADD(NOW(6), INTERVAL 7 DAY), 0, 0, 0, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '2026-01-01 00:00:00.000000', NOW(6)),
+  (2, 2, 3002, 2, 2, 2, 2, 2, 1, NULL, NOW(6), DATE_ADD(NOW(6), INTERVAL 7 DAY), 0, 0, 0, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '2026-01-01 00:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `expiry_date` = VALUES(`expiry_date`),
   `feedback_date` = VALUES(`feedback_date`),
@@ -516,7 +526,9 @@ INSERT INTO `assignments` (
   `created_by_user_sub_account_type`, `date_created`, `date_modified`
 ) VALUES
   (1, 'Division', 1, 1, 3001, 1, 1, 'Fractions Practice Set 1', 'Solve exercises 1 to 10 from Chapter 1.', NULL, 0, 0, 1, NULL, '2026-01-01 00:00:00.000000', DATE_ADD(NOW(6), INTERVAL 14 DAY), 0, 1, 0, 1, 40, 100, 0, 0, 1, 0, 104, 3001, 'teacher', '2026-01-01 00:00:00.000000', NOW(6)),
-  (2, 'Division', 2, 2, 3002, 2, 2, 'Forces Worksheet 1', 'Label balanced forces in 5 everyday examples.', NULL, 0, 0, 2, NULL, '2026-01-01 00:00:00.000000', DATE_ADD(NOW(6), INTERVAL 14 DAY), 0, 1, 0, 1, 40, 100, 0, 0, 1, 0, 201, 3002, 'teacher', '2026-01-01 00:00:00.000000', NOW(6))
+  (2, 'Division', 2, 2, 3002, 2, 2, 'Forces Worksheet 1', 'Label balanced forces in 5 everyday examples.', NULL, 0, 0, 2, NULL, '2026-01-01 00:00:00.000000', DATE_ADD(NOW(6), INTERVAL 14 DAY), 0, 1, 0, 1, 40, 100, 0, 0, 1, 0, 201, 3002, 'teacher', '2026-01-01 00:00:00.000000', NOW(6)),
+  (3, 'Division', 1, 1, 3001, 1, 1, 'Decimal Word Problems Set 2', 'Complete 6 real-life shopping and distance decimal conversions.', NULL, 0, 0, 1, NULL, DATE_SUB(NOW(6), INTERVAL 1 DAY), DATE_ADD(NOW(6), INTERVAL 5 DAY), 0, 1, 0, 1, 40, 100, 0, 0, 1, 0, 104, 3001, 'teacher', DATE_SUB(NOW(6), INTERVAL 1 DAY), NOW(6)),
+  (4, 'Division', 1, 1, 3011, 3, 1, 'Reading Inference Reflection', 'Write a short paragraph citing two story clues from Chapter 1.', NULL, 0, 0, 3, NULL, DATE_SUB(NOW(6), INTERVAL 2 DAY), DATE_ADD(NOW(6), INTERVAL 4 DAY), 0, 1, 0, 1, 40, 100, 0, 0, 1, 0, 111, 3011, 'teacher', DATE_SUB(NOW(6), INTERVAL 2 DAY), NOW(6))
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
   `expiry_date` = VALUES(`expiry_date`),
@@ -541,7 +553,7 @@ INSERT INTO `library_books` (
   `created_by_user_prime_id`, `created_by_user_account_id`, `created_by_user_sub_account_type`, `date_created`, `date_modified`
 ) VALUES
   (1, 1, 'Visual Fractions Handbook', 'Illustrated workbook for Grade 5 fraction fluency.', 'Dr. S. Kulkarni', 'https://aya.example.test/library/fractions-handbook.pdf', NULL, NULL, 0, 12, 1, 1, '64', 104, 3001, 'teacher', '2026-01-01 00:00:00.000000', NOW(6)),
-  (2, 2, 'Riverbend Physics Primer', 'Introductory guide to forces and energy.', 'Prof. R. Iyer', 'https://aya.example.test/library/physics-primer.pdf', NULL, NULL, 0, 7, 0, 2, '80', 201, 3002, 'teacher', '2026-01-01 00:00:00.000000', NOW(6))
+  (2, 2, 'Vidyavihar Physics Primer', 'Introductory guide to forces and energy.', 'Prof. R. Iyer', 'https://aya.example.test/library/physics-primer.pdf', NULL, NULL, 0, 7, 0, 2, '80', 201, 3002, 'teacher', '2026-01-01 00:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
   `is_deleted` = 0,
@@ -612,7 +624,7 @@ INSERT INTO `conversation_games` (
   `date_created`, `date_modified`
 ) VALUES
   (1, 1, 'Grade 5 Math Vocabulary Duel', 0, 0, 104, 3001, 'teacher', '2026-01-01 00:00:00.000000', NOW(6)),
-  (2, 2, 'Riverbend Science Terms', 0, 0, 201, 3002, 'teacher', '2026-01-01 00:00:00.000000', NOW(6))
+  (2, 2, 'Vidyavihar Science Terms', 0, 0, 201, 3002, 'teacher', '2026-01-01 00:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
   `is_deleted` = 0,
@@ -720,10 +732,13 @@ INSERT INTO `holidays` (
   `number_of_days`, `is_deleted`, `created_by_user_prime_id`, `created_by_user_account_id`,
   `created_by_user_sub_account_type`, `date_created`, `date_modified`
 ) VALUES
-  (1, 1, 'Winter Break', 'Term 1 winter campus recess for students and faculty.', '2026-12-24', '2027-01-02', 0, NULL, 1, 0, 'school', 10, 0, 105, 4001, 'principal', '2026-01-01 00:00:00.000000', NOW(6)),
-  (2, 2, 'Riverbend Founders Day', 'Annual campus holiday for School 2.', '2026-12-28', '2026-12-28', 0, NULL, 1, 0, 'school', 1, 0, 107, 5002, 'school_admin', '2026-01-01 00:00:00.000000', NOW(6))
+  (1, 1, 'Winter Break', 'Term 1 winter campus recess for students and faculty.', '2027-01-15', '2027-01-24', 0, NULL, 1, 0, 'school', 10, 0, 105, 4001, 'principal', '2026-01-01 00:00:00.000000', NOW(6)),
+  (2, 2, 'Vidyavihar Founders Day', 'Annual campus holiday for School 2.', '2026-12-28', '2026-12-28', 0, NULL, 1, 0, 'school', 1, 0, 107, 5002, 'school_admin', '2026-01-01 00:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `holiday_title` = VALUES(`holiday_title`),
+  `holiday_from_date` = VALUES(`holiday_from_date`),
+  `holiday_to_date` = VALUES(`holiday_to_date`),
+  `number_of_days` = VALUES(`number_of_days`),
   `is_deleted` = 0,
   `date_modified` = VALUES(`date_modified`);
 
@@ -802,7 +817,7 @@ INSERT INTO `enquiries` (
   `closed_by_enquiry_user_id`, `date_created`, `date_modified`, `date_closed`
 ) VALUES
   (1, 1, 1, 1, 'guardian', 'School Bus Route Inquiry', 'Checking pickup schedule near North Park gate.', 0, NULL, 0, 'enq-room-1', 0, 'Route B stops at 07:50 AM.', 1, NULL, NULL, '2026-12-10 09:00:00.000000', NOW(6), NULL),
-  (2, 2, 1, 1, 'teacher', 'Riverbend Lab Safety Kit', 'Confirming goggles inventory for Term 2.', 0, NULL, 0, 'enq-room-2', 0, 'Stock confirmed.', 1, NULL, NULL, '2026-12-10 09:00:00.000000', NOW(6), NULL)
+  (2, 2, 1, 1, 'teacher', 'Vidyavihar Lab Safety Kit', 'Confirming goggles inventory for Term 2.', 0, NULL, 0, 'enq-room-2', 0, 'Stock confirmed.', 1, NULL, NULL, '2026-12-10 09:00:00.000000', NOW(6), NULL)
 ON DUPLICATE KEY UPDATE
   `enquiry_title` = VALUES(`enquiry_title`),
   `is_deleted` = 0,
@@ -864,7 +879,7 @@ INSERT INTO `client_support` (
   `client_support_date_created`, `client_support_date_modified`, `client_support_date_closed`
 ) VALUES
   (1, 'Bulk Timetable Import Question', 'Need guidance importing Term 2 CSV template.', 'support-room-1', 0, NULL, 2, 'school_admin', 0, 0, 1, 'Shared CSV template link.', 1, NULL, NULL, '2026-12-12 09:00:00.000000', NOW(6), NULL),
-  (2, 'Riverbend Portal Access Setup', 'Confirming teacher onboarding checklist.', 'support-room-2', 0, NULL, 1, 'school_admin', 0, 0, 1, 'Onboarding checklist ready.', 1, NULL, NULL, '2026-12-12 09:00:00.000000', NOW(6), NULL)
+  (2, 'Vidyavihar Portal Access Setup', 'Confirming teacher onboarding checklist.', 'support-room-2', 0, NULL, 1, 'school_admin', 0, 0, 1, 'Onboarding checklist ready.', 1, NULL, NULL, '2026-12-12 09:00:00.000000', NOW(6), NULL)
 ON DUPLICATE KEY UPDATE
   `client_support_title` = VALUES(`client_support_title`),
   `is_deleted` = 0,
@@ -972,7 +987,7 @@ INSERT INTO `subscription_bills` (
   `is_deleted`, `date_of_commencement`, `date_of_expiry`, `date_of_grace_expiry`, `date_created`, `date_modified`
 ) VALUES
   (1, 'Aya Demo Academy - Annual 2026', 1, 1, 200, 3000.00, 0.00, 3000.00, 540.00, 3540.00, 310, 14, 1, 1, 0, 0, 1, 0, '2026-01-01 00:00:00.000000', '2027-01-01 00:00:00.000000', '2027-01-15 00:00:00.000000', '2026-01-01 00:00:00.000000', NOW(6)),
-  (2, 'Riverbend Test School - Annual 2026', 1, 2, 150, 2250.00, 0.00, 2250.00, 405.00, 2655.00, 310, 14, 1, 1, 0, 0, 1, 0, '2026-01-01 00:00:00.000000', '2027-01-01 00:00:00.000000', '2027-01-15 00:00:00.000000', '2026-01-01 00:00:00.000000', NOW(6))
+  (2, 'Aya Vidyavihar Campus - Annual 2026', 1, 2, 150, 2250.00, 0.00, 2250.00, 405.00, 2655.00, 310, 14, 1, 1, 0, 0, 1, 0, '2026-01-01 00:00:00.000000', '2027-01-01 00:00:00.000000', '2027-01-15 00:00:00.000000', '2026-01-01 00:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `is_paid` = VALUES(`is_paid`),
   `is_deleted` = 0,

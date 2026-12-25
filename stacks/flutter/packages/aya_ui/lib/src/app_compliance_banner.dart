@@ -110,9 +110,9 @@ class AppExpiryBadge extends StatelessWidget {
         scheme.error,
       ),
       AppExpiryUrgency.warning => (
-        scheme.tertiaryContainer,
-        scheme.onTertiaryContainer,
-        Colors.transparent,
+        const Color(0xFFFEF3C7),
+        const Color(0xFF92400E),
+        const Color(0xFFF59E0B).withValues(alpha: 0.45),
       ),
       AppExpiryUrgency.upcoming => (
         scheme.secondaryContainer,
@@ -203,9 +203,9 @@ class AppComplianceBanner extends StatelessWidget {
         BorderSide(color: scheme.error),
       ),
       AppExpiryUrgency.warning => (
-        scheme.tertiaryContainer,
-        scheme.onTertiaryContainer,
-        BorderSide(color: scheme.outlineVariant),
+        const Color(0xFFFEF3C7),
+        const Color(0xFF92400E),
+        const BorderSide(color: Color(0xFFF59E0B)),
       ),
       AppExpiryUrgency.upcoming => (
         scheme.secondaryContainer,

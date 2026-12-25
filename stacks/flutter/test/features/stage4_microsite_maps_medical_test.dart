@@ -43,26 +43,51 @@ void main() {
           expect(find.textContaining('Aya Demo Academy'), findsWidgets);
           expect(find.text('Atal Robotics & Maker Studio'), findsOneWidget);
 
-          // Browse tabs across the 14-Tab Microsite
-          for (final (tabKey, expectedText) in [
-            ('microsite_tab_founders', 'Dr. Raghavendra Kulkarni'),
-            ('microsite_tab_principal', 'Dr. Asha Nair'),
-            ('microsite_tab_teachers', 'Kabir Sharma'),
-            ('microsite_tab_staff', 'Nikhil Joshi'),
-            ('microsite_tab_alumni', 'Sana Qureshi'),
+          // Browse tabs across the 14-Tab Microsite (7 primary + More overflow menu)
+          for (final (tabKey, menuLabel, expectedText) in [
+            ('microsite_tab_founders', 'Founders', 'Dr. Raghavendra Kulkarni'),
+            ('microsite_tab_principal', 'Principal', 'Dr. Asha Nair'),
+            ('microsite_tab_teachers', 'Teachers', 'Kabir Sharma'),
+            ('microsite_tab_staff', 'Staff', 'Nikhil Joshi'),
+            ('microsite_tab_alumni', 'Alumni', 'Sana Qureshi'),
             (
               'microsite_tab_coursesFees',
+              'Courses & Fees',
               'Primary Wing Annual Plan (Grades 1-5)',
             ),
-            ('microsite_tab_results', 'CBSE Class X Board Examination 2026'),
-            ('microsite_tab_gallery', 'Annual Science & Robotics Exhibition'),
-            ('microsite_tab_reviews', 'Meera P.'),
-            ('microsite_tab_vacancies', 'Mathematics Teacher (Middle School)'),
-            ('microsite_tab_contact', 'Admissions & Campus Tour Desk'),
+            (
+              'microsite_tab_results',
+              'Results',
+              'CBSE Class X Board Examination 2026',
+            ),
+            (
+              'microsite_tab_gallery',
+              'Gallery',
+              'Annual Science & Robotics Exhibition',
+            ),
+            ('microsite_tab_reviews', 'Reviews', 'Meera P.'),
+            (
+              'microsite_tab_vacancies',
+              'Vacancies',
+              'Mathematics Teacher (Middle School)',
+            ),
+            (
+              'microsite_tab_contact',
+              'Contact',
+              'Admissions & Campus Tour Desk',
+            ),
           ]) {
             final chip = find.byKey(ValueKey<String>(tabKey));
-            await tester.ensureVisible(chip);
-            await tester.tap(chip);
+            if (chip.evaluate().isNotEmpty) {
+              await tester.ensureVisible(chip);
+              await tester.tap(chip);
+            } else {
+              final moreMenu = find.byTooltip('More school sections');
+              await tester.ensureVisible(moreMenu);
+              await tester.tap(moreMenu);
+              await tester.pumpAndSettle();
+              await tester.tap(find.text(menuLabel).last);
+            }
             await tester.pumpAndSettle();
             expect(find.textContaining(expectedText), findsWidgets);
           }

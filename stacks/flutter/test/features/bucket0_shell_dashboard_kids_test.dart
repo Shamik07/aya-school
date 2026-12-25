@@ -624,7 +624,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Switch Account or Role'));
       await tester.pumpAndSettle();
-      expect(find.text('Switch School, Role & Child'), findsOneWidget);
+      expect(find.text('Switch Role'), findsOneWidget);
       await tester.tap(find.byTooltip('Close'));
       await tester.pumpAndSettle();
 
@@ -660,7 +660,10 @@ void main() {
       await tester.tap(find.text('Dad'));
       await tester.pumpAndSettle();
       expect(find.text('Call Dad'), findsNothing);
-      expect(find.textContaining('Ask a grown-up'), findsOneWidget);
+      expect(
+        find.textContaining('Demo mode masks family phone numbers'),
+        findsOneWidget,
+      );
       await tester.tap(find.byTooltip('Close'));
       await tester.pumpAndSettle();
 
@@ -799,7 +802,7 @@ void main() {
       failingOps.failSchools = false;
       await tester.tap(find.text('Retry'));
       await tester.pumpAndSettle();
-      expect(find.text('Riverbend Test School'), findsWidgets);
+      expect(find.text('Aya Vidyavihar Campus'), findsWidgets);
       expect(find.textContaining('Average score: 85%'), findsOneWidget);
       expect(find.textContaining('-%'), findsNothing);
 

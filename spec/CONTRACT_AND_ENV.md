@@ -53,6 +53,9 @@ Used by `stacks/backend/php/`, `stacks/db/mysql/`, and `deploy/self-host/`:
 | `AYA_SEED_DEMO` | `true` \| `false` | `false` | Must remain `false` in production; `true` only in disposable dev/test |
 | `AYA_SERVER_NAME` | Non-empty string | `Aya School Server` | Public server display name returned by `/api/v1/health` |
 | `AYA_PUBLIC_BASE_URL` | Origin URL (`https://...`) | `""` (or `https://$AYA_DOMAIN` if `AYA_DOMAIN` is non-empty and not `:80`) | Authoritative base URL returned in `server_url` / verification links (never falls back to `aya.shamik.app`) |
+| `AYA_DMS_MAX_UPLOAD_CEILING_BYTES` | Positive integer (bytes) | `104857600` (100 MiB) | Server-wide ceiling for tenant-configured DMS upload limits (BYO storage) |
+| `AYA_DMS_DEMO_SCHOOL_QUOTA_BYTES` | Positive integer (bytes) | `20971520` (20 MiB) | Hard DMS quota cap applied to synthetic demo `school_id = 1` |
+| `AYA_STORAGE_ENCRYPTION_KEY` | Random secret (`>= 32` bytes) | Falls back to `AYA_AUTH_SECRET` | Dedicated key encrypting per-tenant BYO Google Drive / S3 credentials in `dms_tenant_storage_configs` |
 | `AYA_PAIRING_ENABLED` | `true` \| `false` | `true` | Enables QR/link device pairing (`POST /api/v1/auth/pair/*`) |
 | `AYA_PAIRING_TTL_SECONDS` | Integer (`60..900`) | `300` | Single-use pairing token lifetime in seconds (clamped to `[60, 900]`) |
 
@@ -152,7 +155,7 @@ Exact schemas are defined in `spec/openapi/aya-v1.yaml`:
 All synthetic accounts use `@aya.example.test` emails, synthetic `+9100000000xx` phones, and dev/test password `AyaDemo!2026`. Replaying `01_demo_school.sql` MUST be idempotent (zero duplicate rows).
 
 - **School 1 (`school_id = 1`, `guest_school_id = 1`):** *Aya Demo Academy* — Class `Grade 5` (`school_class_id = 1`), Division `5-A` (`school_div_id = 1`), Subject `Mathematics` (`subject_id = 1`), Class Teacher (`class_teacher_id = 1` -> `teacher_id = 3001`), Timetable (`timetable_id = 1`, `timetable_daily_id = 1`), Active Notice (`notify_id = 1`).
-- **School 2 (`school_id = 2`, `guest_school_id = 2`):** *Riverbend Test School* — Class `Grade 6` (`school_class_id = 2`), Division `6-B` (`school_div_id = 2`), Subject `Science` (`subject_id = 2`), Timetable (`timetable_id = 2`, `timetable_daily_id = 2`), Active Notice (`notify_id = 2`).
+- **School 2 (`school_id = 2`, `guest_school_id = 2`):** *Aya Vidyavihar Campus* — Class `Grade 6` (`school_class_id = 2`), Division `6-B` (`school_div_id = 2`), Subject `Science` (`subject_id = 2`), Timetable (`timetable_id = 2`, `timetable_daily_id = 2`), Active Notice (`notify_id = 2`).
 
 | Account Key | `user_id` | Email (`identifier`) | School(s) | Role(s) & IDs | Purpose |
 |---|---|---|---|---|---|

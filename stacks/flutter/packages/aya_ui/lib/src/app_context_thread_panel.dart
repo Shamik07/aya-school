@@ -56,7 +56,7 @@ enum AppThreadContextType {
   ),
   supportFounder(
     wireValue: 'support_founder',
-    label: 'Support & Founder Desk',
+    label: 'Support & Aya Helpdesk',
     icon: Icons.verified_user_outlined,
   );
 

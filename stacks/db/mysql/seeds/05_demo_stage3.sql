@@ -63,7 +63,10 @@ INSERT INTO `dms_documents` (
   (30, 1, 13, 1, 1, 'Official Fee Receipt - Term 1 Tuition Fee (Asha Patel)', 'Verified UPI fee receipt #AYA-S1-FEEREC-2026-0001.', 'fee_receipt', 'accounts_finance', NULL, 'student', 1001, 'verified', 114, '2026-01-05 10:05:00.000000', NULL, NULL, 30, NULL, 1, 114, 114, 'staff', 0, NULL, '2026-01-05 10:05:00.000000', NOW(6)),
   (31, 1, 12, NULL, NULL, 'Official Payslip - 2026-12 - Kabir Sharma', 'December 2026 faculty salary payslip (EMP-S1-001).', 'payslip', 'hr_confidential', NULL, 'staff', 104, 'verified', 114, '2026-12-01 09:10:00.000000', NULL, NULL, 30, NULL, 1, 114, 114, 'staff', 0, NULL, '2026-12-01 09:10:00.000000', NOW(6)),
   (32, 1, 12, NULL, NULL, 'Candidate Resume - Aditi Kulkarni (M.Sc. Mathematics, B.Ed.)', 'Curriculum vitae submitted for Mathematics Faculty opening.', 'resume', 'hr_confidential', NULL, 'application', 1, 'verified', 113, '2026-12-10 11:00:00.000000', NULL, NULL, 30, NULL, 1, 130, 113, 'staff', 0, NULL, '2026-12-10 10:30:00.000000', NOW(6)),
-  (33, 1, 13, NULL, NULL, 'Campus Electricity & Solar Grid Invoice - Dec 2026', 'Monthly utility bill voucher attached to December cashflow.', 'voucher', 'accounts_finance', 4, 'cash_flow', 4, 'verified', 114, '2026-12-08 15:00:00.000000', NULL, NULL, 30, NULL, 1, 114, 114, 'staff', 0, NULL, '2026-12-08 15:00:00.000000', NOW(6))
+  (33, 1, 13, NULL, NULL, 'Campus Electricity & Solar Grid Invoice - Dec 2026', 'Monthly utility bill voucher attached to December cashflow.', 'voucher', 'accounts_finance', 4, 'cash_flow', 4, 'verified', 114, '2026-12-08 15:00:00.000000', NULL, NULL, 30, NULL, 1, 114, 114, 'staff', 0, NULL, '2026-12-08 15:00:00.000000', NOW(6)),
+  (50, 1, NULL, NULL, NULL, 'Grade 10 Official Marksheet (Batch 2024) - Sana Shaikh', 'Certified final examination marksheet (95.2% Distinction).', 'certificate', 'private', NULL, 'student', 8001, 'verified', 105, '2024-05-31 10:00:00.000000', NULL, NULL, 30, NULL, 1, 117, 117, 'ex_student', 0, NULL, '2024-05-31 10:00:00.000000', NOW(6)),
+  (51, 1, NULL, NULL, NULL, 'School Leaving Certificate (Batch 2024) - Sana Shaikh', 'Official duplicate copy of Transfer & Leaving Certificate (AYA/LC/2024/0014).', 'transfer_certificate', 'private', NULL, 'student', 8001, 'verified', 105, '2024-05-31 10:05:00.000000', NULL, NULL, 30, NULL, 1, 117, 117, 'ex_student', 0, NULL, '2024-05-31 10:05:00.000000', NOW(6)),
+  (52, 1, NULL, NULL, NULL, 'Bonafide & Alumni Verification Certificate - Sana Shaikh', 'Verified alumni affiliation letter for higher education and scholarships.', 'certificate', 'private', NULL, 'student', 8001, 'verified', 105, '2024-06-05 11:00:00.000000', NULL, NULL, 30, NULL, 1, 117, 117, 'ex_student', 0, NULL, '2024-06-05 11:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
   `category` = VALUES(`category`),
@@ -79,18 +82,26 @@ INSERT INTO `dms_document_versions` (
   `storage_key`, `original_filename`, `mime_type`, `byte_size`, `sha256_checksum`,
   `uploaded_by_user_id`, `uploaded_by_prime_id`, `created_at`
 ) VALUES
-  (30, 30, 1, 1, 'local', 'schools/1/docs/30/v1_fee_receipt_1001.pdf', 'fee-receipt-asha-term1.pdf', 'application/pdf', 640, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 114, 114, '2026-01-05 10:05:00.000000'),
-  (31, 31, 1, 1, 'local', 'schools/1/docs/31/v1_payslip_2026_12_kabir.pdf', 'payslip-2026-12-kabir-sharma.pdf', 'application/pdf', 640, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 114, 114, '2026-12-01 09:10:00.000000'),
-  (32, 32, 1, 1, 'local', 'schools/1/docs/32/v1_resume_aditi_kulkarni.pdf', 'aditi-kulkarni-math-resume.pdf', 'application/pdf', 720, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 130, 113, '2026-12-10 10:30:00.000000'),
-  (33, 33, 1, 1, 'local', 'schools/1/docs/33/v1_utility_bill_dec2026.pdf', 'campus-electricity-dec2026.pdf', 'application/pdf', 580, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 114, 114, '2026-12-08 15:00:00.000000')
+  (30, 30, 1, 1, 'local', 'schools/1/docs/30/v1_fee_receipt_1001.pdf', 'fee-receipt-asha-term1.pdf', 'application/pdf', 1976, 'e4e6fef716bb23f8536bb3ae138896a441de7b09a20450407c8eed3c9daecc56', 114, 114, '2026-01-05 10:05:00.000000'),
+  (31, 31, 1, 1, 'local', 'schools/1/docs/31/v1_payslip_2026_12_kabir.pdf', 'payslip-2026-12-kabir-sharma.pdf', 'application/pdf', 1990, '26909f09c2a60f24db9f9273b7beb8dc38beadef6e88a6ae3bd6c1cda65d08be', 114, 114, '2026-12-01 09:10:00.000000'),
+  (32, 32, 1, 1, 'local', 'schools/1/docs/32/v1_resume_aditi_kulkarni.pdf', 'aditi-kulkarni-math-resume.pdf', 'application/pdf', 1972, '3e273cfc5911120524a5094dc579c1556ac526790551d073432711e460bbdb28', 130, 113, '2026-12-10 10:30:00.000000'),
+  (33, 33, 1, 1, 'local', 'schools/1/docs/33/v1_utility_bill_dec2026.pdf', 'campus-electricity-dec2026.pdf', 'application/pdf', 1906, 'ff4a48ba4c156a30ccf84271e3bfdf0d3a0682f54927964c75ddf01242ba1a10', 114, 114, '2026-12-08 15:00:00.000000'),
+  (50, 50, 1, 1, 'local', 'schools/1/docs/50/v1_sana_marksheet_2024.pdf', 'sana-shaikh-marksheet-2024.pdf', 'application/pdf', 2057, 'c38b49ca1d3a4fc4d83e54e591f86b508aded021c4df231f98e5b98b20fe5150', 117, 117, '2024-05-31 10:00:00.000000'),
+  (51, 51, 1, 1, 'local', 'schools/1/docs/51/v1_sana_leaving_cert_2024.pdf', 'sana-shaikh-leaving-cert-2024.pdf', 'application/pdf', 2068, '49166ae535b6b5bf2d94341ee323f0b9169c7d4eb0f6337847a6cf276891de7a', 117, 117, '2024-05-31 10:05:00.000000'),
+  (52, 52, 1, 1, 'local', 'schools/1/docs/52/v1_sana_bonafide_2024.pdf', 'sana-shaikh-bonafide-2024.pdf', 'application/pdf', 1988, '384c256979fa4b280f7eb7a6e840931f4de44e19ecd46c559badf7b079934794', 117, 117, '2024-06-05 11:00:00.000000')
 ON DUPLICATE KEY UPDATE
   `original_filename` = VALUES(`original_filename`),
-  `mime_type` = VALUES(`mime_type`);
+  `mime_type` = VALUES(`mime_type`),
+  `byte_size` = VALUES(`byte_size`),
+  `sha256_checksum` = VALUES(`sha256_checksum`);
 
 UPDATE `dms_documents` SET `current_version_id` = 30 WHERE `document_id` = 30;
 UPDATE `dms_documents` SET `current_version_id` = 31 WHERE `document_id` = 31;
 UPDATE `dms_documents` SET `current_version_id` = 32 WHERE `document_id` = 32;
 UPDATE `dms_documents` SET `current_version_id` = 33 WHERE `document_id` = 33;
+UPDATE `dms_documents` SET `current_version_id` = 50 WHERE `document_id` = 50;
+UPDATE `dms_documents` SET `current_version_id` = 51 WHERE `document_id` = 51;
+UPDATE `dms_documents` SET `current_version_id` = 52 WHERE `document_id` = 52;
 
 INSERT INTO `dms_entity_links` (
   `link_id`, `school_id`, `document_id`, `entity_type`, `entity_id`, `created_by_prime_id`, `created_at`
@@ -112,7 +123,7 @@ INSERT INTO `aya_school_finance_settings` (
 ) VALUES
   (1, 'ayademoacademy@sbi', 'Aya Demo Academy Trust', '27AAATA2026B1Z9', 0.00, 'Education Exempt', 7, 250.00,
    JSON_OBJECT('mode', 'flat_after_expiry', 'grace_days', 7, 'flat_amount', 250.00, 'currency', 'INR'), 106),
-  (2, 'riverbendschool@hdfcbank', 'Riverbend Test School', '27AABCR2026C1Z4', 0.00, 'Education Exempt', 5, 200.00,
+  (2, 'vidyavihar@hdfcbank', 'Aya Vidyavihar Campus', '27AABCR2026C1Z4', 0.00, 'Education Exempt', 5, 200.00,
    JSON_OBJECT('mode', 'flat_after_expiry', 'grace_days', 5, 'flat_amount', 200.00, 'currency', 'INR'), 107)
 ON DUPLICATE KEY UPDATE
   `receiver_upi_id` = VALUES(`receiver_upi_id`),

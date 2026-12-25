@@ -155,13 +155,20 @@ abstract interface class ServerUrlStore {
   void writeServerUrl(String? url);
   bool readAllowInsecureLan();
   void writeAllowInsecureLan(bool allow);
+  bool readHasSeenOnboarding();
+  void writeHasSeenOnboarding(bool seen);
 }
 
 final class MemoryServerUrlStore implements ServerUrlStore {
-  MemoryServerUrlStore([this._url, this._allowInsecureLan = false]);
+  MemoryServerUrlStore([
+    this._url,
+    this._allowInsecureLan = false,
+    this._hasSeenOnboarding = true,
+  ]);
 
   String? _url;
   bool _allowInsecureLan;
+  bool _hasSeenOnboarding;
 
   @override
   Future<void> init() async {}
@@ -180,6 +187,14 @@ final class MemoryServerUrlStore implements ServerUrlStore {
   @override
   void writeAllowInsecureLan(bool allow) {
     _allowInsecureLan = allow;
+  }
+
+  @override
+  bool readHasSeenOnboarding() => _hasSeenOnboarding;
+
+  @override
+  void writeHasSeenOnboarding(bool seen) {
+    _hasSeenOnboarding = seen;
   }
 }
 

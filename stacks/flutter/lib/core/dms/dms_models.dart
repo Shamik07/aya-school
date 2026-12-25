@@ -1358,6 +1358,54 @@ enum DmsOfficialTemplate {
     officeGroup: 'Academic & Exam Cell',
     departmentScope: DmsVisibilityScope.admissionsOffice,
     defaultEntityType: DmsEntityType.student,
+  ),
+  ngo80gDonationReceipt(
+    wireValue: 'ngo_80g_donation_receipt',
+    title: 'Section 80G Donation Tax Receipt',
+    shortLabel: '80G Donation Receipt',
+    officeGroup: 'Grants, Donors & Finance',
+    departmentScope: DmsVisibilityScope.accountsFinance,
+    defaultEntityType: DmsEntityType.school,
+  ),
+  ngoGrantUtilizationCert(
+    wireValue: 'ngo_grant_utilization_cert',
+    title: 'Grant / CSR Fund Utilization Certificate (UC)',
+    shortLabel: 'Grant Utilization Cert',
+    officeGroup: 'Grants, Donors & Finance',
+    departmentScope: DmsVisibilityScope.accountsFinance,
+    defaultEntityType: DmsEntityType.school,
+  ),
+  ngoBeneficiaryEnrollment(
+    wireValue: 'ngo_beneficiary_enrollment',
+    title: 'Beneficiary Enrollment & Aid Verification Letter',
+    shortLabel: 'Beneficiary Enrollment',
+    officeGroup: 'Programs & Beneficiaries',
+    departmentScope: DmsVisibilityScope.admissionsOffice,
+    defaultEntityType: DmsEntityType.school,
+  ),
+  ngoVolunteerCertificate(
+    wireValue: 'ngo_volunteer_certificate',
+    title: 'Volunteer / Intern Service & Appreciation Certificate',
+    shortLabel: 'Volunteer Certificate',
+    officeGroup: 'Staff & Volunteers HR',
+    departmentScope: DmsVisibilityScope.hrConfidential,
+    defaultEntityType: DmsEntityType.staff,
+  ),
+  ngoBoardResolution(
+    wireValue: 'ngo_board_resolution',
+    title: 'Governing Body / Trustee Board Resolution',
+    shortLabel: 'Board Resolution',
+    officeGroup: 'Statutory & FCRA Compliance',
+    departmentScope: DmsVisibilityScope.operationsCompliance,
+    defaultEntityType: DmsEntityType.school,
+  ),
+  ngoExpenseVoucher(
+    wireValue: 'ngo_expense_voucher',
+    title: 'Program & Field Expense Payment Voucher',
+    shortLabel: 'Program Expense Voucher',
+    officeGroup: 'Grants, Donors & Finance',
+    departmentScope: DmsVisibilityScope.accountsFinance,
+    defaultEntityType: DmsEntityType.cashFlow,
   );
 
   const DmsOfficialTemplate({
@@ -1375,6 +1423,14 @@ enum DmsOfficialTemplate {
   final String officeGroup;
   final DmsVisibilityScope departmentScope;
   final DmsEntityType defaultEntityType;
+
+  bool get isNgoTemplate => wireValue.startsWith('ngo_');
+
+  bool get isSharedTemplate =>
+      this == DmsOfficialTemplate.cashflowVoucher ||
+      this == DmsOfficialTemplate.staffOfferLetter ||
+      this == DmsOfficialTemplate.staffConfirmationLetter ||
+      this == DmsOfficialTemplate.staffExperienceLetter;
 
   static DmsOfficialTemplate fromWire(String? raw) {
     final normalized = (raw ?? '').trim().toLowerCase();
@@ -1622,6 +1678,163 @@ int? _readNullableInt(Object? raw) {
   if (raw is num) return raw.toInt();
   if (raw is String) return int.tryParse(raw.trim());
   return null;
+}
+
+final class DmsStorageConfig {
+  const DmsStorageConfig({
+    required this.schoolId,
+    required this.orgProfile,
+    required this.storageDriver,
+    required this.effectiveDriver,
+    required this.isByoStorage,
+    required this.maxUploadBytes,
+    required this.minUploadBytes,
+    required this.serverMaxUploadCeilingBytes,
+    required this.usedBytes,
+    required this.versionCount,
+    required this.missingRemoteCount,
+    required this.connectionStatus,
+    required this.canManage,
+    this.displayLabel,
+    this.schoolQuotaBytes,
+    this.lastTestedAt,
+    this.lastError,
+    this.providerConfig = const <String, dynamic>{},
+  });
+
+  final int schoolId;
+  final String orgProfile;
+  final String storageDriver;
+  final String effectiveDriver;
+  final bool isByoStorage;
+  final String? displayLabel;
+  final int maxUploadBytes;
+  final int minUploadBytes;
+  final int serverMaxUploadCeilingBytes;
+  final int? schoolQuotaBytes;
+  final int usedBytes;
+  final int versionCount;
+  final int missingRemoteCount;
+  final String connectionStatus;
+  final String? lastTestedAt;
+  final String? lastError;
+  final Map<String, dynamic> providerConfig;
+  final bool canManage;
+
+  int get maxUploadMiB => (maxUploadBytes / (1024 * 1024)).round();
+  int get ceilingMiB => (serverMaxUploadCeilingBytes / (1024 * 1024)).round();
+
+  String get driverDisplayLabel => switch (storageDriver) {
+    'google_drive' => 'Google Workspace Shared Drive',
+    's3_custom' => 'Custom S3 Bucket',
+    _ => 'Aya Managed Storage',
+  };
+
+  factory DmsStorageConfig.fromJson(Map<String, dynamic> json) {
+    return DmsStorageConfig(
+      schoolId: _readInt(json['school_id']),
+      orgProfile: (json['org_profile'] as String?) ?? 'school',
+      storageDriver: (json['storage_driver'] as String?) ?? 'default',
+      effectiveDriver: (json['effective_driver'] as String?) ?? 'local',
+      isByoStorage: _readBool(json['is_byo_storage']),
+      displayLabel: json['display_label'] as String?,
+      maxUploadBytes: _readInt(json['max_upload_bytes']),
+      minUploadBytes: _readInt(json['min_upload_bytes']),
+      serverMaxUploadCeilingBytes: _readInt(
+        json['server_max_upload_ceiling_bytes'],
+      ),
+      schoolQuotaBytes: _readNullableInt(json['school_quota_bytes']),
+      usedBytes: _readInt(json['used_bytes']),
+      versionCount: _readInt(json['version_count']),
+      missingRemoteCount: _readInt(json['missing_remote_count']),
+      connectionStatus: (json['connection_status'] as String?) ?? 'default',
+      lastTestedAt: json['last_tested_at'] as String?,
+      lastError: json['last_error'] as String?,
+      providerConfig:
+          json['provider_config'] is Map<String, dynamic>
+              ? json['provider_config'] as Map<String, dynamic>
+              : const <String, dynamic>{},
+      canManage: _readBool(json['can_manage']),
+    );
+  }
+}
+
+final class DmsStorageTestResult {
+  const DmsStorageTestResult({
+    required this.ok,
+    required this.storageDriver,
+    required this.message,
+    this.testedAt,
+  });
+
+  final bool ok;
+  final String storageDriver;
+  final String message;
+  final String? testedAt;
+
+  factory DmsStorageTestResult.fromJson(Map<String, dynamic> json) {
+    return DmsStorageTestResult(
+      ok: _readBool(json['ok']),
+      storageDriver: (json['storage_driver'] as String?) ?? 'default',
+      message: (json['message'] as String?) ?? '',
+      testedAt: json['tested_at'] as String?,
+    );
+  }
+}
+
+final class DmsStorageIntegrityResult {
+  const DmsStorageIntegrityResult({
+    required this.checkedCount,
+    required this.healthyCount,
+    required this.missingCount,
+    required this.missingDocuments,
+    this.checkedAt,
+  });
+
+  final int checkedCount;
+  final int healthyCount;
+  final int missingCount;
+  final List<Map<String, dynamic>> missingDocuments;
+  final String? checkedAt;
+
+  factory DmsStorageIntegrityResult.fromJson(Map<String, dynamic> json) {
+    final rawMissing = json['missing_documents'];
+    final list = <Map<String, dynamic>>[];
+    if (rawMissing is List) {
+      for (final item in rawMissing) {
+        if (item is Map<String, dynamic>) {
+          list.add(item);
+        }
+      }
+    }
+    return DmsStorageIntegrityResult(
+      checkedCount: _readInt(json['checked_count']),
+      healthyCount: _readInt(json['healthy_count']),
+      missingCount: _readInt(json['missing_count']),
+      missingDocuments: list,
+      checkedAt: json['checked_at'] as String?,
+    );
+  }
+}
+
+final class DmsNgoStarterResult {
+  const DmsNgoStarterResult({
+    required this.orgProfile,
+    required this.foldersCreated,
+    required this.requirementsCreated,
+  });
+
+  final String orgProfile;
+  final int foldersCreated;
+  final int requirementsCreated;
+
+  factory DmsNgoStarterResult.fromJson(Map<String, dynamic> json) {
+    return DmsNgoStarterResult(
+      orgProfile: (json['org_profile'] as String?) ?? 'ngo_general',
+      foldersCreated: _readInt(json['folders_created']),
+      requirementsCreated: _readInt(json['requirements_created']),
+    );
+  }
 }
 
 bool _readBool(Object? raw, {bool fallback = false}) {

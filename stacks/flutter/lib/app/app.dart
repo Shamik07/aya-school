@@ -145,7 +145,7 @@ class AppServices {
        fileDownloader = fileDownloader ?? MemoryFileDownloadAdapter(),
        systemStatus = systemStatus ?? AyaSystemStatusNotifier(),
        themeModeNotifier =
-           themeModeNotifier ?? ValueNotifier<ThemeMode>(ThemeMode.system),
+           themeModeNotifier ?? ValueNotifier<ThemeMode>(ThemeMode.light),
        diagnostics =
            diagnostics ??
            (kDebugMode ? const LocalDiagnostics() : const NoopDiagnostics());
@@ -710,12 +710,24 @@ class _AyaAppState extends State<AyaApp> {
       role == AyaRole.student ||
       role == AyaRole.exStudent;
 
+  bool get _shouldAutoShowOnboarding {
+    if (kIsWeb) return false;
+    final isMobile =
+        defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS;
+    if (!isMobile) return false;
+    return !(services.serverUrlStore?.readHasSeenOnboarding() ?? true);
+  }
+
   String _resolveInitialRoute() {
     final session = services.authApi.currentSession;
     final requested = _startupRoute;
     if (session == null) {
       if (requested != null && _isPublicRoute(requested)) {
         return requested;
+      }
+      if (_shouldAutoShowOnboarding) {
+        return AppRoutes.onboarding;
       }
       return AppRoutes.signIn;
     }
@@ -846,13 +858,7 @@ class _AyaAppState extends State<AyaApp> {
               name: AppRoutes.register,
               arguments: settings.arguments,
             ),
-            builder:
-                (_) => RegistrationFlowView(
-                  authApi: services.authApi,
-                  opsApi: services.opsApi,
-                  initialSchoolId: initialSchoolId,
-                  diagnostics: services.diagnostics,
-                ),
+            builder: (_) => _registrationView(initialSchoolId: initialSchoolId),
           );
         }
         if (routeName == AppRoutes.home) {
@@ -870,7 +876,7 @@ class _AyaAppState extends State<AyaApp> {
         if (routeName == AppRoutes.onboarding) {
           return MaterialPageRoute<void>(
             settings: const RouteSettings(name: AppRoutes.onboarding),
-            builder: (_) => const OnboardingCarouselView(),
+            builder: (_) => _onboardingView(),
           );
         }
         if (routeName == AppRoutes.profile && session.user.userId > 0) {
@@ -951,13 +957,7 @@ class _AyaAppState extends State<AyaApp> {
             settings.arguments is int ? settings.arguments as int : null;
         return MaterialPageRoute<void>(
           settings: normalizedSettings,
-          builder:
-              (_) => RegistrationFlowView(
-                authApi: services.authApi,
-                opsApi: services.opsApi,
-                initialSchoolId: initialSchoolId,
-                diagnostics: services.diagnostics,
-              ),
+          builder: (_) => _registrationView(initialSchoolId: initialSchoolId),
         );
       case AppRoutes.guestExplorer:
         final initialSchoolId =
@@ -978,7 +978,7 @@ class _AyaAppState extends State<AyaApp> {
       case AppRoutes.onboarding:
         return MaterialPageRoute<void>(
           settings: normalizedSettings,
-          builder: (_) => const OnboardingCarouselView(),
+          builder: (_) => _onboardingView(),
         );
       case AppRoutes.profile:
         return MaterialPageRoute<void>(
@@ -1531,6 +1531,86 @@ class _AyaAppState extends State<AyaApp> {
     return 'This sign-in link has expired, was already used, or could not be verified. Sign in with your password instead.';
   }
 
+  Future<void> _launchDemoFromEntry(String roleKey) async {
+    final presets = services.demoAccounts;
+    if (presets == null || presets.isEmpty) return;
+    final match = DemoAccount.matchQueryRole(roleKey, presets) ?? presets.first;
+    services.serverUrlStore?.writeHasSeenOnboarding(true);
+    try {
+      await services.authApi.signIn(
+        identifier: match.identifier,
+        password: match.password,
+      );
+      unawaited(
+        _navigatorKey.currentState?.pushNamedAndRemoveUntil(
+          AppRoutes.home,
+          (_) => false,
+        ),
+      );
+    } catch (error, stack) {
+      services.diagnostics.recordError(
+        DiagnosticEvent.authSignInFailed,
+        error,
+        stack,
+      );
+    }
+  }
+
+  Future<void> _scanQrFromEntry(BuildContext context) async {
+    final scanner = _effectiveOnScanQr;
+    if (scanner == null || services.rebuildForServerUrl == null) return;
+    final raw = await scanner(context);
+    if (!mounted || raw == null || raw.trim().isEmpty) return;
+    final payload = ConnectLinkPayload.tryParse(raw);
+    if (payload != null) {
+      services.serverUrlStore?.writeHasSeenOnboarding(true);
+      _enqueueConnectLink(payload);
+    }
+  }
+
+  Widget _onboardingView() {
+    final hasDemo =
+        services.demoAccounts != null && services.demoAccounts!.isNotEmpty;
+    final canScanQr =
+        _effectiveOnScanQr != null && services.rebuildForServerUrl != null;
+    return OnboardingCarouselView(
+      isDemoAvailable: hasDemo,
+      onFinished: () {
+        services.serverUrlStore?.writeHasSeenOnboarding(true);
+        final nav = _navigatorKey.currentState;
+        if (nav == null) return;
+        if (nav.canPop()) {
+          nav.pop();
+        } else {
+          unawaited(
+            nav.pushNamedAndRemoveUntil(AppRoutes.signIn, (_) => false),
+          );
+        }
+      },
+      onTryDemoRole: hasDemo ? _launchDemoFromEntry : null,
+      onScanQr: canScanQr ? _scanQrFromEntry : null,
+      onRegister: () {
+        services.serverUrlStore?.writeHasSeenOnboarding(true);
+        unawaited(_navigatorKey.currentState?.pushNamed(AppRoutes.register));
+      },
+    );
+  }
+
+  Widget _registrationView({int? initialSchoolId}) {
+    final hasDemo =
+        services.demoAccounts != null && services.demoAccounts!.isNotEmpty;
+    final canScanQr =
+        _effectiveOnScanQr != null && services.rebuildForServerUrl != null;
+    return RegistrationFlowView(
+      authApi: services.authApi,
+      opsApi: services.opsApi,
+      initialSchoolId: initialSchoolId,
+      diagnostics: services.diagnostics,
+      onScanQr: canScanQr ? _scanQrFromEntry : null,
+      onExploreDemo: hasDemo ? () => _launchDemoFromEntry('teacher') : null,
+    );
+  }
+
   Widget _signInView() => SignInView(
     authApi: services.authApi,
     demoAccounts: services.demoAccounts,
@@ -1593,6 +1673,7 @@ class _AyaAppState extends State<AyaApp> {
         services.rebuildForServerUrl == null ? null : _switchServerUrl,
     onScanQr: _effectiveOnScanQr,
     onOpenConnectQr: _settingsOpenConnectQr,
+    isDemoShowcase: services.isDemoShowcase,
     diagnostics: services.diagnostics,
   );
 }

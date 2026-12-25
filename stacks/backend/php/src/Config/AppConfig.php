@@ -22,6 +22,8 @@ final class AppConfig
         public readonly string $dmsStorageDriver = 'local',
         public readonly string $dmsLocalRoot = '/var/lib/aya/dms',
         public readonly int $dmsMaxUploadBytes = 10485760,
+        public readonly int $dmsMaxUploadCeilingBytes = 104857600,
+        public readonly string $storageEncryptionKey = '',
         public readonly string $dmsS3Endpoint = '',
         public readonly string $dmsS3Bucket = '',
         public readonly string $dmsS3Region = 'auto',
@@ -85,6 +87,11 @@ final class AppConfig
             ? (int) $maxUploadRaw
             : 10485760;
 
+        $maxCeilingRaw = self::readEnv('AYA_DMS_MAX_UPLOAD_CEILING_BYTES');
+        $dmsMaxUploadCeilingBytes = is_string($maxCeilingRaw) && ctype_digit($maxCeilingRaw) && (int) $maxCeilingRaw > 0
+            ? (int) $maxCeilingRaw
+            : 104857600;
+
         $schoolQuotaRaw = self::readEnv('AYA_DMS_SCHOOL_QUOTA_BYTES');
         $dmsSchoolQuotaBytes = is_string($schoolQuotaRaw) && ctype_digit($schoolQuotaRaw)
             ? (int) $schoolQuotaRaw
@@ -134,6 +141,8 @@ final class AppConfig
             dmsStorageDriver: $dmsDriver,
             dmsLocalRoot: $dmsLocalRoot,
             dmsMaxUploadBytes: $dmsMaxUploadBytes,
+            dmsMaxUploadCeilingBytes: $dmsMaxUploadCeilingBytes,
+            storageEncryptionKey: self::readEnv('AYA_STORAGE_ENCRYPTION_KEY') ?? '',
             dmsS3Endpoint: self::readEnv('AYA_DMS_S3_ENDPOINT') ?? '',
             dmsS3Bucket: self::readEnv('AYA_DMS_S3_BUCKET') ?? '',
             dmsS3Region: self::readEnv('AYA_DMS_S3_REGION') ?? 'auto',
@@ -167,6 +176,14 @@ final class AppConfig
         }
 
         throw new RuntimeException('AYA_AUTH_SECRET must be at least 32 bytes in production/test');
+    }
+
+    public function requireStorageEncryptionKey(): string
+    {
+        if (strlen($this->storageEncryptionKey) >= 32) {
+            return $this->storageEncryptionKey;
+        }
+        return $this->requireAuthSecret();
     }
 
     public function isOriginAllowed(string $origin): bool

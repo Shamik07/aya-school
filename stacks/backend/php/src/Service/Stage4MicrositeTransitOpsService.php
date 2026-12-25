@@ -264,13 +264,14 @@ final class Stage4MicrositeTransitOpsService
         $galleryTab = [];
         foreach ($galStmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
             $docId = $r['document_id'] !== null ? (int) $r['document_id'] : null;
+            $galleryId = (int) $r['guest_school_image_id'];
             $galleryTab[] = [
-                'gallery_id' => (int) $r['guest_school_image_id'],
+                'gallery_id' => $galleryId,
                 'title' => (string) $r['title'],
                 'description' => (string) $r['description'],
                 'document_id' => $docId,
                 'preview_url' => $docId !== null
-                    ? "/api/v1/dms/documents/{$docId}/preview"
+                    ? "/api/v1/public/schools/{$guestSchoolId}/gallery/{$galleryId}/image"
                     : (is_string($r['image'] ?? null) && $r['image'] !== '' ? $r['image'] : null),
             ];
         }

@@ -204,4 +204,16 @@ abstract interface class DmsApi {
   );
 
   Future<DmsExpiringRadarResult> getExpiringDocuments({int withinDays = 30});
+
+  Future<DmsStorageConfig> getStorageConfig();
+
+  Future<DmsStorageConfig> updateStorageConfig(Map<String, dynamic> payload);
+
+  Future<DmsStorageTestResult> testStorageConnection([
+    Map<String, dynamic>? payload,
+  ]);
+
+  Future<DmsStorageIntegrityResult> verifyStorageIntegrity({int limit = 50});
+
+  Future<DmsNgoStarterResult> seedNgoStarterPack();
 }

@@ -7,6 +7,7 @@ import 'package:stacked/stacked.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/auth/auth_api.dart';
+import '../../core/auth/role_labels.dart';
 import '../../core/diagnostics/diagnostics.dart';
 import '../../core/dms/dms_api.dart';
 import '../../core/dms/dms_models.dart';
@@ -982,7 +983,10 @@ class _BillUpiCheckoutInspector extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (!bill.isPaid && intent == null && (intentFailed || intentLoading))
+        if (!bill.isPaid &&
+            model.canCreateUpiIntent &&
+            intent == null &&
+            (intentFailed || intentLoading))
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -1017,7 +1021,10 @@ class _BillUpiCheckoutInspector extends StatelessWidget {
               ),
             ),
           ),
-        if (!bill.isPaid && intent == null && (intentFailed || intentLoading))
+        if (!bill.isPaid &&
+            model.canCreateUpiIntent &&
+            intent == null &&
+            (intentFailed || intentLoading))
           const SizedBox(height: 8),
         AppUpiCheckoutCard(
           payeeName: payee,
@@ -1092,6 +1099,32 @@ class _BillUpiCheckoutInspector extends StatelessWidget {
                   ? null
                   : () => unawaited(onOpenReceipt(bill.receiptDocumentId)),
         ),
+        if (!bill.isPaid && model.isPrincipal) ...[
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerRight,
+            child: OutlinedButton.icon(
+              key: ValueKey<String>('remind_parent_btn_${bill.feeStudentId}'),
+              onPressed: () {
+                final text =
+                    'Gentle reminder from Aya: ${bill.feeTitle} '
+                    '(${AyaLabels.formatIndianCurrency(payable)}) is awaiting payment'
+                    '${formattedExpiry.isNotEmpty ? ' (due $formattedExpiry)' : ''}. '
+                    'Please view details in the Aya app.';
+                final uri = Uri.https('wa.me', '/', {'text': text});
+                unawaited(
+                  launchUrl(
+                    uri,
+                    mode: LaunchMode.externalApplication,
+                    webOnlyWindowName: '_blank',
+                  ),
+                );
+              },
+              icon: const Icon(Icons.chat_outlined, size: 18),
+              label: const Text('Remind Parent'),
+            ),
+          ),
+        ],
         if (!bill.isPaid && model.canReconcileFees) ...[
           const SizedBox(height: 12),
           Align(

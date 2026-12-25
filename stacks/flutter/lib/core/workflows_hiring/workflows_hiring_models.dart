@@ -1,5 +1,7 @@
 import 'package:aya_ui/aya_ui.dart';
 
+import '../auth/role_labels.dart';
+
 // =============================================================================
 // S3.4 — STAFF WORKFLOW HUB (`Assign`, `Plan`, `Staff Workload`)
 // =============================================================================
@@ -423,15 +425,8 @@ final class StaffWorkloadEntry {
   AyaStaffDepartment? get staffDepartment =>
       resolveDepartmentFromSubRole(subRole);
 
-  String get subRoleDisplayLabel => switch (subRole.toLowerCase()) {
-    'staff_type_a' => 'Registrar (StaffTypeA)',
-    'staff_type_b' => 'HR Office (StaffTypeB)',
-    'staff_type_c' => 'Accounts (StaffTypeC)',
-    'staff_type_d' => 'Operations & Fleet (StaffTypeD)',
-    'teacher_type_a' => 'Class Teacher',
-    'teacher_type_b' => 'Subject Faculty',
-    _ => jobTitle,
-  };
+  String get subRoleDisplayLabel =>
+      AyaLabels.roleLabel(subRole, fallback: jobTitle);
 
   factory StaffWorkloadEntry.fromJson(Map<String, dynamic> json) {
     final activeAssignments = _readInt(json['active_assignments']);
@@ -596,13 +591,8 @@ final class VacancyRecord {
   final int numberOfApplicants;
   final String? createdAt;
 
-  String get employmentLabel => switch (employmentType.toLowerCase()) {
-    'full_time' => 'Full-Time',
-    'part_time' => 'Part-Time',
-    'visiting_tutor' => 'Visiting Tutor',
-    'contract' => 'Contract',
-    _ => employmentType.replaceAll('_', ' '),
-  };
+  String get employmentLabel =>
+      AyaLabels.humanizeCode(employmentType, fallback: employmentType);
 
   factory VacancyRecord.fromJson(Map<String, dynamic> json) {
     return VacancyRecord(

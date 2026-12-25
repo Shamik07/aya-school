@@ -693,6 +693,51 @@ final class HttpDmsApi implements DmsApi {
     return DmsExpiringRadarResult.fromJson(res);
   }
 
+  @override
+  Future<DmsStorageConfig> getStorageConfig() async {
+    final res = await _client.getJson('/api/v1/dms/storage/config');
+    return DmsStorageConfig.fromJson(res);
+  }
+
+  @override
+  Future<DmsStorageConfig> updateStorageConfig(
+    Map<String, dynamic> payload,
+  ) async {
+    final res = await _client.putJson('/api/v1/dms/storage/config', payload);
+    return DmsStorageConfig.fromJson(res);
+  }
+
+  @override
+  Future<DmsStorageTestResult> testStorageConnection([
+    Map<String, dynamic>? payload,
+  ]) async {
+    final res = await _client.postJson(
+      '/api/v1/dms/storage/test',
+      payload ?? const <String, dynamic>{},
+    );
+    return DmsStorageTestResult.fromJson(res);
+  }
+
+  @override
+  Future<DmsStorageIntegrityResult> verifyStorageIntegrity({
+    int limit = 50,
+  }) async {
+    final res = await _client.postJson(
+      '/api/v1/dms/storage/verify-integrity?limit=$limit',
+      const <String, dynamic>{},
+    );
+    return DmsStorageIntegrityResult.fromJson(res);
+  }
+
+  @override
+  Future<DmsNgoStarterResult> seedNgoStarterPack() async {
+    final res = await _client.postJson(
+      '/api/v1/dms/org-profile/seed-ngo-starter',
+      const <String, dynamic>{},
+    );
+    return DmsNgoStarterResult.fromJson(res);
+  }
+
   DmsDownloadResult _mapBytesResult(ApiBytesResponse res, int documentId) {
     final disposition = res.header('content-disposition') ?? '';
     final match = RegExp(r'filename="([^"]+)"').firstMatch(disposition);

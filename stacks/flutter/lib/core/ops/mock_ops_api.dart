@@ -708,13 +708,13 @@ final class MockOpsApi implements OpsApi {
       schoolAbb: sid == 2 ? 'RTS' : 'ADA',
       role: session.activeContext.role.wireValue,
       activeStudentId: session.activeContext.studentId,
-      date: '2026-12-20',
+      date: '2026-12-22',
       kpis: DashboardKpis(
-        studentsTotal: session.activeContext.schoolId == 2 ? 1 : 2,
-        attendanceTodayPresent: 2,
-        attendanceTodayTotal: 2,
-        activeNotices: 1,
-        timetablePeriodsToday: 1,
+        studentsTotal: session.activeContext.schoolId == 2 ? 42 : 324,
+        attendanceTodayPresent: session.activeContext.schoolId == 2 ? 40 : 312,
+        attendanceTodayTotal: session.activeContext.schoolId == 2 ? 42 : 324,
+        activeNotices: 4,
+        timetablePeriodsToday: 6,
         pendingAssignments: _assignments.length,
         pendingFeesCount: _studentFees.where((f) => !f.isPaid).length,
         pendingFeesAmount: _studentFees
@@ -726,9 +726,27 @@ final class MockOpsApi implements OpsApi {
       recentNotices: const [
         DashboardNoticeSummary(
           notifyId: 1,
+          title: 'Annual Sports Day practice starts Thursday',
+          targetType: 'school',
+          createdAt: '2026-12-21T09:00:00Z',
+        ),
+        DashboardNoticeSummary(
+          notifyId: 2,
+          title: 'Grade 5 parent-teacher meeting on Saturday',
+          targetType: 'class',
+          createdAt: '2026-12-20T11:30:00Z',
+        ),
+        DashboardNoticeSummary(
+          notifyId: 3,
+          title: 'Bus Route 3 arrives 10 minutes early this week',
+          targetType: 'school',
+          createdAt: '2026-12-19T14:15:00Z',
+        ),
+        DashboardNoticeSummary(
+          notifyId: 4,
           title: 'Welcome to Aya Demo Academy',
           targetType: 'school',
-          createdAt: '2026-01-01T00:00:00Z',
+          createdAt: '2026-12-15T08:00:00Z',
         ),
       ],
       recentAssignments: [
@@ -1996,7 +2014,7 @@ final class MockOpsApi implements OpsApi {
         AdminSchoolSummary(
           schoolId: 2,
           guestSchoolId: 2,
-          title: 'Riverbend Test School',
+          title: 'Aya Vidyavihar Campus',
           abb: 'RTS',
           schoolActive: true,
           address: 'Riverbend Tech Park, Pune',
@@ -2034,7 +2052,7 @@ final class MockOpsApi implements OpsApi {
       GuestSchool(
         guestSchoolId: 2,
         schoolId: 2,
-        title: 'Riverbend Test School',
+        title: 'Aya Vidyavihar Campus',
         description: 'Secondary STEM academy',
         abb: 'RTS',
         isPrime: true,
@@ -2052,7 +2070,7 @@ final class MockOpsApi implements OpsApi {
         guestSchoolId: guestSchoolId,
         schoolId: guestSchoolId,
         title:
-            guestSchoolId == 2 ? 'Riverbend Test School' : 'Aya Demo Academy',
+            guestSchoolId == 2 ? 'Aya Vidyavihar Campus' : 'Aya Demo Academy',
         description: 'Aggregate published board results',
         abb: guestSchoolId == 2 ? 'RTS' : 'ADA',
         isPrime: true,

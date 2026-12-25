@@ -169,9 +169,9 @@ class _GuestExplorerViewState extends State<GuestExplorerView> {
   static String _formatResultStats(GuestSchoolResult r) {
     final parts = <String>[
       if (r.overallAverage != null) 'Average score: ${r.overallAverage}%',
-      if (r.overallFirst != null) 'First division: ${r.overallFirst}%',
-      if (r.overallSecond != null) 'Second division: ${r.overallSecond}%',
-      if (r.overallThird != null) 'Third division: ${r.overallThird}%',
+      if (r.overallFirst != null) '1st Topper: ${r.overallFirst}%',
+      if (r.overallSecond != null) '2nd Topper: ${r.overallSecond}%',
+      if (r.overallThird != null) '3rd Topper: ${r.overallThird}%',
     ];
     return parts.isEmpty
         ? 'Summary figures not published yet'

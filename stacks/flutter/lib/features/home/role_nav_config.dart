@@ -185,7 +185,14 @@ abstract final class RoleNavConfig {
         ]);
       case AyaRole.staff:
         final dept = active.staffDepartment;
-        final deptGroup = dept?.label ?? 'Department';
+        final deptGroup = switch (dept) {
+          AyaStaffDepartment.registrar => 'Registrar',
+          AyaStaffDepartment.hrConfidential => 'HR Office',
+          AyaStaffDepartment.accountsFinance => 'Accounts',
+          AyaStaffDepartment.transportCompliance => 'Transport',
+          AyaStaffDepartment.examCell => 'Exam Cell',
+          null => 'Department',
+        };
         base.addAll([
           const RoleNavItem(
             tabIndex: ShellTab.attendance,

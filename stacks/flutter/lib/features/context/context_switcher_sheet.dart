@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:stacked/stacked.dart';
 
 import '../../core/auth/auth_api.dart';
+import '../../core/auth/role_labels.dart';
 import '../../core/auth/session.dart';
 import '../../core/diagnostics/diagnostics.dart';
 import '../../core/ops/ops_api.dart';
@@ -16,6 +17,7 @@ class ContextSwitcherDialog extends StatelessWidget {
     this.opsApi,
     this.diagnostics = const NoopDiagnostics(),
     this.onSwitched,
+    this.onOpenSamplePicker,
     super.key,
   });
 
@@ -23,6 +25,7 @@ class ContextSwitcherDialog extends StatelessWidget {
   final OpsApi? opsApi;
   final Diagnostics diagnostics;
   final VoidCallback? onSwitched;
+  final VoidCallback? onOpenSamplePicker;
 
   static Future<bool?> show(
     BuildContext context, {
@@ -30,6 +33,7 @@ class ContextSwitcherDialog extends StatelessWidget {
     OpsApi? opsApi,
     Diagnostics diagnostics = const NoopDiagnostics(),
     VoidCallback? onSwitched,
+    VoidCallback? onOpenSamplePicker,
   }) {
     final width = MediaQuery.sizeOf(context).width;
     if (width < AppAdaptiveSheet.compactBreakpoint) {
@@ -46,6 +50,7 @@ class ContextSwitcherDialog extends StatelessWidget {
               opsApi: opsApi,
               diagnostics: diagnostics,
               onSwitched: onSwitched,
+              onOpenSamplePicker: onOpenSamplePicker,
             ),
           );
         },
@@ -68,6 +73,7 @@ class ContextSwitcherDialog extends StatelessWidget {
                   opsApi: opsApi,
                   diagnostics: diagnostics,
                   onSwitched: onSwitched,
+                  onOpenSamplePicker: onOpenSamplePicker,
                 ),
               ),
             ),
@@ -118,8 +124,32 @@ class ContextSwitcherDialog extends StatelessWidget {
           }
         }
 
+        final showSchoolPicker =
+            schoolEntries.length > 1 || !session.activeContext.hasSchool;
+        final showChildPicker =
+            session.linkedChildren.length > 1 &&
+            session.activeContext.role == AyaRole.guardian;
+        final showRolePicker =
+            membership != null && membership.roles.length > 1;
+        final showSubRolePicker =
+            subRoles.length > 1 &&
+            (session.activeContext.role == AyaRole.staff ||
+                session.activeContext.role == AyaRole.teacher);
+
+        final dimensions = <String>[
+          if (showSchoolPicker) 'School',
+          if (showRolePicker || showSubRolePicker) 'Role',
+          if (showChildPicker) 'Child',
+        ];
+        final dynamicTitle = switch (dimensions.length) {
+          0 => 'Workspace Context',
+          1 => 'Switch ${dimensions.first}',
+          2 => 'Switch ${dimensions[0]} & ${dimensions[1]}',
+          _ => 'Switch School, Role & Child',
+        };
+
         return AppAdaptiveSheet(
-          title: 'Switch School, Role & Child',
+          title: dynamicTitle,
           subtitle: session.activeContext.roleBadgeLabel,
           onClose: () => Navigator.of(context).pop(model.didChange),
           actions: [
@@ -152,7 +182,28 @@ class ContextSwitcherDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
               ],
-              if (schoolEntries.isNotEmpty) ...[
+              if (!showSchoolPicker &&
+                  !showChildPicker &&
+                  !showRolePicker &&
+                  !showSubRolePicker) ...[
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: surfaces.card,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: surfaces.cardBorder),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Text(
+                      'You are currently signed in to ${membership?.schoolName ?? 'your school'} as ${session.activeContext.roleBadgeLabel}.',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+              if (showSchoolPicker && schoolEntries.isNotEmpty) ...[
                 Text(
                   model.isFounderAdmin
                       ? 'Founder Cross-School Switcher'
@@ -180,8 +231,7 @@ class ContextSwitcherDialog extends StatelessWidget {
                   ],
                 ),
               ],
-              if (session.linkedChildren.isNotEmpty &&
-                  session.activeContext.role == AyaRole.guardian) ...[
+              if (showChildPicker) ...[
                 const SizedBox(height: 12),
                 Text('Child', style: theme.textTheme.labelLarge),
                 const SizedBox(height: 6),
@@ -237,7 +287,7 @@ class ContextSwitcherDialog extends StatelessWidget {
                   ),
                 ),
               ],
-              if (membership != null && membership.roles.isNotEmpty) ...[
+              if (showRolePicker) ...[
                 const SizedBox(height: 12),
                 Text('Role', style: theme.textTheme.labelLarge),
                 const SizedBox(height: 8),
@@ -263,9 +313,7 @@ class ContextSwitcherDialog extends StatelessWidget {
                   ],
                 ),
               ],
-              if (subRoles.length > 1 &&
-                  (session.activeContext.role == AyaRole.staff ||
-                      session.activeContext.role == AyaRole.teacher)) ...[
+              if (showSubRolePicker) ...[
                 const SizedBox(height: 12),
                 Text(
                   session.activeContext.role == AyaRole.staff
@@ -280,7 +328,7 @@ class ContextSwitcherDialog extends StatelessWidget {
                   children: [
                     for (final sub in subRoles)
                       ChoiceChip(
-                        label: Text(_subRoleLabel(sub)),
+                        label: Text(AyaLabels.roleLabel(sub)),
                         selected:
                             sub ==
                             (session.activeContext.subRole ?? '').toLowerCase(),
@@ -292,6 +340,28 @@ class ContextSwitcherDialog extends StatelessWidget {
                                 ),
                       ),
                   ],
+                ),
+              ],
+              if (onOpenSamplePicker != null) ...[
+                const SizedBox(height: 16),
+                Divider(height: 1, color: surfaces.cardBorder),
+                const SizedBox(height: 12),
+                Text('Switch Sample Role', style: theme.textTheme.labelLarge),
+                const SizedBox(height: 4),
+                Text(
+                  'Jump directly to another sample account without signing out.',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: () {
+                    Navigator.of(context).pop(model.didChange);
+                    onOpenSamplePicker!.call();
+                  },
+                  icon: const Icon(Icons.switch_account_outlined, size: 18),
+                  label: const Text('Browse All Sample Accounts'),
                 ),
               ],
               if (model.errorMessage != null) ...[
@@ -309,16 +379,6 @@ class ContextSwitcherDialog extends StatelessWidget {
       },
     );
   }
-
-  static String _subRoleLabel(String sub) => switch (sub) {
-    'staff_type_a' => 'Registrar',
-    'staff_type_b' => 'HR',
-    'staff_type_c' => 'Accounts',
-    'staff_type_d' => 'Transport',
-    'teacher_type_a' => 'Class Teacher',
-    'teacher_type_b' => 'Subject Teacher',
-    _ => sub,
-  };
 }
 
 class _RoleRingBadge extends StatelessWidget {

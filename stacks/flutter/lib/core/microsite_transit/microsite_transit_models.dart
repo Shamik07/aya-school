@@ -359,11 +359,29 @@ final class MicrositeCoursesFeesTab {
   List<String> get offeredStreams {
     final raw = cmsDetails['streams'] ?? cmsDetails['programs'];
     if (raw is List) {
-      return [
-        for (final item in raw)
-          if (item != null && item.toString().trim().isNotEmpty)
-            item.toString().trim(),
-      ];
+      final result = <String>[];
+      for (final item in raw) {
+        if (item == null) continue;
+        if (item is Map) {
+          final name =
+              (item['name'] ?? item['title'] ?? item['label'] ?? '')
+                  .toString()
+                  .trim();
+          final seats = item['seats'] ?? item['capacity'];
+          final seatsText = seats == null ? '' : seats.toString().trim();
+          if (name.isNotEmpty && seatsText.isNotEmpty) {
+            result.add('$name · $seatsText seats');
+          } else if (name.isNotEmpty) {
+            result.add(name);
+          } else if (seatsText.isNotEmpty) {
+            result.add('$seatsText seats');
+          }
+          continue;
+        }
+        final text = item.toString().trim();
+        if (text.isNotEmpty) result.add(text);
+      }
+      return result;
     }
     return const <String>[];
   }

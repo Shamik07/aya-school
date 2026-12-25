@@ -240,7 +240,7 @@ void main() {
         ),
       );
 
-      expect(find.text('Support & Founder Desk'), findsOneWidget);
+      expect(find.text('Support & Aya Helpdesk'), findsOneWidget);
       expect(find.text('0 messages'), findsOneWidget);
       expect(find.text('No messages yet'), findsOneWidget);
     });

@@ -69,7 +69,7 @@ All tables use `InnoDB` with `utf8mb4` / `utf8mb4_0900_ai_ci`, zero `DEFINER=` c
    - `application/vnd.openxmlformats-officedocument.wordprocessingml.document`
    - `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
    - HTML (`text/html`), SVG (`image/svg+xml`), PHP (`text/x-php`), and executables are rejected with `422 validation_error`.
-2. **Upload size limit:** Enforced against `AYA_DMS_MAX_UPLOAD_BYTES` (default `10485760` = 10 MiB; rejects `0`-byte or oversized files with `422 validation_error`).
+2. **Upload size limit:** Enforced dynamically per tenant up to `AYA_DMS_MAX_UPLOAD_CEILING_BYTES` (default `10485760` = 10 MiB for default storage, configurable up to `104857600` = 100 MiB for BYO storage; rejects `0`-byte or oversized files with `422 validation_error`). Demo school (`school_id = 1`) is separately capped by `AYA_DMS_DEMO_SCHOOL_QUOTA_BYTES` (`20971520` = 20 MiB).
 3. **Safe download headers:** Every `GET /api/v1/dms/documents/{document_id}/download` sets:
    - `Content-Type: <validated_mime_type>`
    - `X-Content-Type-Options: nosniff`
@@ -90,6 +90,10 @@ All tables use `InnoDB` with `utf8mb4` / `utf8mb4_0900_ai_ci`, zero `DEFINER=` c
 - **Production Storage (`hosted-server` -> Cloudflare R2 `aya-dms`):**
   - Production `hosted-server` uses `AYA_DMS_STORAGE_DRIVER=s3` talking via AWS SigV4 to `deploy/cloudflare/aya-dms-r2-gateway/` backed by Cloudflare R2 bucket `aya-dms` (\$0 10 GB free tier, zero egress).
   - Self-hosted deployments without S3/R2 default to `AYA_DMS_STORAGE_DRIVER=local` on volume `aya_dms_data:/var/lib/aya/dms`.
+- **Per-Tenant BYO Storage & NGO Profile (Migration `013_aya_byo_storage_and_org_profiles.sql`):**
+  - Schools and NGOs can connect their own **Google Shared Drive** (`GoogleDriveStorageAdapter`) or **custom S3-compatible bucket** (R2/MinIO/B2/Wasabi/AWS S3) via `GET/PUT /api/v1/dms/storage/config`, `POST /api/v1/dms/storage/test`, and `POST /api/v1/dms/storage/verify-integrity`. Credentials are encrypted at rest (`AYA_STORAGE_ENCRYPTION_KEY`, falling back to `AYA_AUTH_SECRET`).
+  - `POST /api/v1/dms/org-profile/seed-ngo-starter` switches a tenant into NGO/foundation vocabulary (`org_vocabulary.dart`) and seeds starter folders.
+  - Note: Presign responses continue to return the authenticated `/api/v1/dms/documents/{id}/preview?presign_token=...` route so tenant auth checks are never bypassed.
 
 ---
 

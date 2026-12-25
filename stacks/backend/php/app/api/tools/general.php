@@ -405,7 +405,7 @@ class general
         $userLastSeen = getServerTimeComplete();
         $isPrime = 0;
         $userBlocked = 0;
-        $userBlockedMessage = "Please contact Thinktek customer care at support@shamik.app if you see this message";
+        $userBlockedMessage = "Please contact Aya School support at support@shamik.app if you see this message";
 
         $stmt = $mysqli->prepare($query);
 

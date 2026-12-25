@@ -30,23 +30,15 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(samplePicker);
       await tester.pumpAndSettle();
-      final adminChip = find.text('School Admin (Dev)');
+      final adminChip = find.text('School Admin (Dev Mehta)');
       await tester.ensureVisible(adminChip);
       await tester.pumpAndSettle();
       await tester.tap(adminChip);
       await tester.pumpAndSettle();
 
-      expect(find.text('Select a School to Continue'), findsOneWidget);
-      expect(find.text('Select School'), findsOneWidget);
+      // PR 2 P0 fix: School Admin lands directly in Aya Demo Academy (no school-picker dead-end).
+      expect(find.text('Select a School to Continue'), findsNothing);
       expect(find.text('Attendance unavailable'), findsNothing);
-
-      await tester.tap(find.text('Select School'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Aya Demo Academy'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Done').last);
-      await tester.pumpAndSettle();
-
       expect(find.text('Aya Demo Academy'), findsWidgets);
       expect(find.text('Overview'), findsWidgets);
     },

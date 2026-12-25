@@ -129,7 +129,31 @@ cd aya-school/deploy/self-host
 
 ## Day-1 Onboarding (`AYA_SEED_DEMO=false`)
 
-When `AYA_SEED_DEMO=false` (the production default), the database starts with **zero schools and zero users**. Public self-registration only creates pending user requests for an existing `school_id`, so bootstrap your first school and initial `school_admin` once before signing in:
+When `AYA_SEED_DEMO=false` (the production default), the database starts with **zero schools and zero users**. Public self-registration only creates pending adult requests for an existing `school_id`, so bootstrap your first school and initial `school_admin` once before signing in:
+
+### Recommended: Guided Bootstrap Script (`./bootstrap-school.sh`)
+
+```bash
+./bootstrap-school.sh
+```
+
+The script prompts for your school name, short code, admin name/email/phone, and password (hidden input), runs an atomic parameterized PDO transaction inside the running `php` container (works with both bundled MySQL and `--external-db` with TLS), and prints your sign-in URL and **School Connect QR** link.
+
+For unattended or AI-agent deployments, pass flags and `--password-stdin`:
+
+```bash
+printf '%s\n' "$ADMIN_PASSWORD" | ./bootstrap-school.sh \
+  --school "My Aya School" \
+  --abb "MAS" \
+  --address "Pune, Maharashtra" \
+  --admin-name "School Admin" \
+  --email "admin@myschool.edu.in" \
+  --phone "+910000000101" \
+  --password-stdin
+```
+
+<details>
+<summary>Manual SQL fallback (if you prefer running raw SQL directly)</summary>
 
 1. Generate a bcrypt password hash using the running `php` container:
    ```bash
@@ -201,6 +225,8 @@ When `AYA_SEED_DEMO=false` (the production default), the database starts with **
    SQL
    ```
 3. Sign in at `https://aya.myschool.edu.in/app/` with `admin@myschool.edu.in` and your chosen password.
+
+</details>
 
 ## Connecting Web, Desktop, Android & iOS Clients
 

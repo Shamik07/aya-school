@@ -2502,6 +2502,110 @@ paths:
         "403":
           $ref: "#/components/responses/Forbidden"
 
+  /api/v1/dms/storage/config:
+    get:
+      tags: [DMS]
+      operationId: getDmsStorageConfig
+      summary: Read per-tenant BYO storage configuration, upload limit ceiling, and org profile (`school` | `ngo_general`)
+      responses:
+        "200":
+          description: Masked tenant storage configuration and usage metrics
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    put:
+      tags: [DMS]
+      operationId: updateDmsStorageConfig
+      summary: Configure per-tenant BYO storage (Google Workspace Shared Drive or custom S3), max upload size, and org profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated masked tenant storage configuration
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+
+  /api/v1/dms/storage/test:
+    post:
+      tags: [DMS]
+      operationId: testDmsStorageConnection
+      summary: Run a live read/write/delete connection probe against the tenant's Google Drive or S3 storage
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Connection probe outcome
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /api/v1/dms/storage/verify-integrity:
+    post:
+      tags: [DMS]
+      operationId: verifyDmsStorageIntegrity
+      summary: Verify active document versions against connected Google Drive or S3 to flag externally deleted files
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+      responses:
+        "200":
+          description: Integrity audit summary with any missing remote documents
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+  /api/v1/dms/org-profile/seed-ngo-starter:
+    post:
+      tags: [DMS]
+      operationId: seedNgoStarterPack
+      summary: Switch organization profile to `ngo_general` and idempotently seed Indian NGO statutory folders and expiry requirements
+      responses:
+        "201":
+          description: NGO starter pack seeded
+          content:
+            application/json:
+              schema:
+                type: object
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
   /api/v1/dms/documents/{document_id}/links:
     post:
       tags: [DMS]
@@ -11058,6 +11162,10 @@ components:
           format: date
         mode:
           $ref: "#/components/schemas/AttendanceMode"
+        attendance_state:
+          type: string
+          enum: [not_marked, all_present, marked]
+          description: Distinguishes unmarked days (total == 0) from all-present days (total > 0 and absent == 0).
         records:
           type: array
           items:
@@ -11829,6 +11937,16 @@ components:
         date:
           type: string
           format: date
+        is_holiday_today:
+          type: boolean
+          description: True when today (Asia/Kolkata calendar date) falls within an active school holiday.
+        holiday_title:
+          type: ["string", "null"]
+          description: Active holiday title when is_holiday_today is true.
+        attendance_state:
+          type: string
+          enum: [not_marked, all_present, marked]
+          description: Distinguishes unmarked days (total == 0) from all-present days (total > 0 and present == total).
         kpis:
           type: object
           additionalProperties: true
@@ -11842,6 +11960,66 @@ components:
           items:
             type: object
             additionalProperties: true
+        today_periods:
+          type: array
+          description: Unified resolved periods for today (daily overrides if present, else weekly template fallback).
+          items:
+            type: object
+            additionalProperties: true
+        executive_pulse:
+          type: ["object", "null"]
+          description: Compact executive pulse metrics for principal, school_admin, trustee, and accounts staff (null for other roles).
+          properties:
+            attendance_trend_7d:
+              type: array
+              items:
+                type: object
+                properties:
+                  date:
+                    type: string
+                    format: date
+                  present:
+                    type: integer
+                  total:
+                    type: integer
+                  pct:
+                    type: number
+            fee_collection:
+              type: object
+              properties:
+                collected_inr:
+                  type: number
+                pending_inr:
+                  type: number
+                target_inr:
+                  type: number
+                pct:
+                  type: number
+            cash_flow_3m:
+              type: array
+              items:
+                type: object
+                properties:
+                  month:
+                    type: string
+                  income_inr:
+                    type: number
+                  expense_inr:
+                    type: number
+        quick_study:
+          type: ["object", "null"]
+          description: Compact quick-study links for students (null for other roles).
+          properties:
+            next_quiz_title:
+              type: ["string", "null"]
+            next_quiz_id:
+              type: ["integer", "null"]
+            continue_video_title:
+              type: ["string", "null"]
+            continue_video_id:
+              type: ["integer", "null"]
+            word_duel_label:
+              type: string
 
     DefaultersListResponse:
       type: object

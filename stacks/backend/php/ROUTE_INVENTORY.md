@@ -1,11 +1,12 @@
 # Aya PHP Backend Route Inventory (`stacks/backend/php/`)
 
-> **Live Status (Updated 2026-12-25):** Slim 4 (`src/AppBootstrap.php`) now registers **419 route handlers across 19 controllers** implementing [`spec/openapi/aya-v1.yaml`](../../../spec/openapi/aya-v1.yaml) (`231` paths / `407` operations). Zero legacy `app/api/features/*.php` or `app/api/register.php` routes are loaded or reachable directly.
+> **Live Status (Updated 2026-12-25):** Slim 4 (`src/AppBootstrap.php`) now registers **424 route handlers across 19 controllers** implementing [`spec/openapi/aya-v1.yaml`](../../../spec/openapi/aya-v1.yaml) (`235` paths / `412` operations). Zero legacy `app/api/features/*.php` or `app/api/register.php` routes are loaded or reachable directly.
 
 ## Current Active Surface (`src/AppBootstrap.php`)
 
-- **OpenAPI 3.1 Contract:** `231` paths / `407` operations (`GET: 119`, `POST: 131`, `PATCH: 83`, `DELETE: 70`, `PUT: 4`).
-- **Registered Slim 4 Handlers:** `419` route registrations in `src/AppBootstrap.php` (`GET: 124`, `POST: 137`, `PATCH: 84`, `DELETE: 70`, `PUT: 4` — includes public auth/health/verify/webhook/guest-school endpoints plus `/api/v1/*` authenticated tenant routes).
+- **OpenAPI 3.1 Contract:** `235` paths / `412` operations (`GET: 120`, `POST: 134`, `PATCH: 83`, `DELETE: 70`, `PUT: 5`).
+- **Registered Slim 4 Handlers:** `424` route registrations in `src/AppBootstrap.php` (`GET: 125`, `POST: 140`, `PATCH: 84`, `DELETE: 70`, `PUT: 5` — includes public auth/health/verify/webhook/guest-school endpoints plus `/api/v1/*` authenticated tenant routes).
+- **BYO Storage & NGO Profile Endpoints (`013`):** `GET/PUT /api/v1/dms/storage/config`, `POST /api/v1/dms/storage/test`, `POST /api/v1/dms/storage/verify-integrity`, `POST /api/v1/dms/org-profile/seed-ngo-starter`.
 - **Deny-by-Default Posture:** Any unregistered `/api/*` request returns `404` (`not_found`) with the standard JSON error envelope.
 - **Active Controllers (`19` files in `src/Controller/`):**
   `AttendanceController`, `AuthController`, `CampusErpController`, `ClassesController`, `ContextController`, `DashboardController`, `DmsController`, `EvaluationController`, `FinanceExamController`, `HealthController`, `LearningController`, `MastersController`, `NoticeController`, `OpsController`, `ProfileController`, `SettingsController`, `Stage3Controller`, `Stage4Controller`, `TimetableController`.
@@ -14,7 +15,7 @@
 
 ## Historical Wave 1 Baseline Audit (Commit `91ed6c5`, Pre-Stage 1–4 Expansion)
 
-> *The tables below preserve the original Wave 1 baseline audit of the legacy Slim 3 codebase (`67` modules / `788` routes) reconciled against [`docs/audit/MODULE_MIGRATION_PLAN.md`](../../docs/audit/MODULE_MIGRATION_PLAN.md). At Wave 1 start, only the initial 12 core slice routes were migrated; Stages 1–4 subsequently expanded the Slim 4 `/api/v1/*` surface to the current 419 handlers listed above.*
+> *The tables below preserve the original Wave 1 baseline audit of the legacy Slim 3 codebase (`67` modules / `788` routes) reconciled against [`docs/audit/MODULE_MIGRATION_PLAN.md`](../../docs/audit/MODULE_MIGRATION_PLAN.md). At Wave 1 start, only the initial 12 core slice routes were migrated; Stages 1–4 and BYO Storage subsequently expanded the Slim 4 `/api/v1/*` surface to the current 424 handlers listed above.*
 
 - **Legacy Surface Audited:** **67 modules / 788 routes** in `MODULE_MIGRATION_PLAN.md` (`temporary/books.php` + `temporary/hello.php` = 2 routes were already deleted in baseline commit `91ed6c5`, leaving **65 files / 786 legacy route definitions** at branch start).
 - **Legacy Security Cleanup:** Removed unauthenticated `fileUpload.php`, `tasks.php`, `updateToken.php`, `register.php` test-token endpoints (`generateTestApiToken`, `verifyTestApiToken`), debug `/hello/{name}`, `temporary/*`, and `gzcompress()`/`gzencode()` payload modes. All modern endpoints use Slim 4 PSR-7 controllers, prepared statements, and `aya_sessions`.

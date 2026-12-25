@@ -27,7 +27,7 @@ final class DashboardService
         $schoolId = $session->requireSchoolId();
         $primeId = $session->requirePrimeId();
         $role = $session->requireRole();
-        $today = (new DateTimeImmutable('now', new DateTimeZone('UTC')))->format('Y-m-d');
+        $today = (new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata')))->format('Y-m-d');
 
         $targetStudentId = null;
         $targetDivId = null;
@@ -72,7 +72,20 @@ final class DashboardService
         $studentsStmt->execute([':school_id' => $schoolId]);
         $studentsTotal = (int) $studentsStmt->fetchColumn();
 
-        if ($targetStudentId !== null) {
+        $canSeeAttendanceToday = in_array($role, [
+            'principal',
+            'school_admin',
+            'trustee',
+            'main_admin',
+            'teacher',
+            'student',
+            'junior_kids',
+            'guardian',
+        ], true);
+
+        if (!$canSeeAttendanceToday) {
+            $attCounts = ['total' => 0, 'present_count' => 0];
+        } elseif ($targetStudentId !== null) {
             $attStmt = $this->pdo->prepare(
                 'SELECT
                     COUNT(*) AS total,
@@ -86,6 +99,7 @@ final class DashboardService
                 ':student_id' => $targetStudentId,
                 ':att_date' => $today,
             ]);
+            $attCounts = $attStmt->fetch(PDO::FETCH_ASSOC) ?: ['total' => 0, 'present_count' => 0];
         } else {
             $attStmt = $this->pdo->prepare(
                 'SELECT
@@ -99,8 +113,17 @@ final class DashboardService
                 ':school_id' => $schoolId,
                 ':att_date' => $today,
             ]);
+            $attCounts = $attStmt->fetch(PDO::FETCH_ASSOC) ?: ['total' => 0, 'present_count' => 0];
         }
-        $attCounts = $attStmt->fetch(PDO::FETCH_ASSOC) ?: ['total' => 0, 'present_count' => 0];
+        $attTotal = (int) ($attCounts['total'] ?? 0);
+        $attPresent = (int) ($attCounts['present_count'] ?? 0);
+        if ($attTotal === 0) {
+            $attendanceState = 'not_marked';
+        } elseif ($attPresent >= $attTotal) {
+            $attendanceState = 'all_present';
+        } else {
+            $attendanceState = 'marked';
+        }
 
         $noticesStmt = $this->pdo->prepare(
             'SELECT notify_id, COALESCE(title, "") AS title, COALESCE(notify_type, "school") AS target_type, date_created
@@ -123,15 +146,25 @@ final class DashboardService
             ];
         }
 
-        $assignSql = 'SELECT assignment_id, COALESCE(title, "") AS title, school_div_id, expiry_date
-                      FROM assignments
-                      WHERE school_id = :school_id AND (is_deleted = 0 OR is_deleted IS NULL) AND (is_closed = 0 OR is_closed IS NULL)';
+        $assignSql = 'SELECT a.assignment_id, COALESCE(a.title, "") AS title, a.school_div_id, a.expiry_date
+                      FROM assignments a
+                      WHERE a.school_id = :school_id AND (a.is_deleted = 0 OR a.is_deleted IS NULL) AND (a.is_closed = 0 OR a.is_closed IS NULL)';
         $assignParams = [':school_id' => $schoolId];
         if ($targetDivId !== null) {
-            $assignSql .= ' AND school_div_id = :div_id';
+            $assignSql .= ' AND a.school_div_id = :div_id';
             $assignParams[':div_id'] = $targetDivId;
         }
-        $assignSql .= ' ORDER BY assignment_id DESC LIMIT 5';
+        if ($targetStudentId !== null) {
+            $assignSql .= ' AND NOT EXISTS (
+                SELECT 1 FROM assignment_results ar
+                WHERE ar.assignment_id = a.assignment_id
+                  AND ar.student_id = :student_id
+                  AND ar.completed_by_student = 1
+                  AND (ar.is_deleted = "0" OR ar.is_deleted IS NULL)
+            )';
+            $assignParams[':student_id'] = $targetStudentId;
+        }
+        $assignSql .= ' ORDER BY a.assignment_id DESC LIMIT 5';
         $assignStmt = $this->pdo->prepare($assignSql);
         $assignStmt->execute($assignParams);
         $recentAssignments = [];
@@ -194,22 +227,41 @@ final class DashboardService
         $holStmt->execute([':school_id' => $schoolId, ':today' => $today]);
         $upcomingHolidays = (int) $holStmt->fetchColumn();
 
-        $ttSql = 'SELECT COUNT(*) FROM timetable_daily td
-                  INNER JOIN timetable t ON t.timetable_id = td.timetable_id
-                  WHERE td.school_id = :school_id AND t.timetable_date = :today AND (td.is_deleted = 0 OR td.is_deleted IS NULL)';
-        $ttParams = [':school_id' => $schoolId, ':today' => $today];
-        if ($targetDivId !== null) {
-            $ttSql .= ' AND t.school_div_id = :div_id';
-            $ttParams[':div_id'] = $targetDivId;
-        }
-        $ttStmt = $this->pdo->prepare($ttSql);
-        $ttStmt->execute($ttParams);
-        $periodsToday = (int) $ttStmt->fetchColumn();
-
-        $periodsToday = max(
-            $periodsToday,
-            $this->countTemplatePeriodsFallback($schoolId, $targetDivId, $today)
+        $holTodayStmt = $this->pdo->prepare(
+            'SELECT holiday_title FROM holidays
+             WHERE school_id = :school_id
+               AND (is_deleted = 0 OR is_deleted IS NULL)
+               AND holiday_from_date <= :today_start
+               AND holiday_to_date >= :today_end
+             ORDER BY holiday_from_date ASC, holiday_id ASC
+             LIMIT 1'
         );
+        $holTodayStmt->execute([
+            ':school_id' => $schoolId,
+            ':today_start' => $today,
+            ':today_end' => $today,
+        ]);
+        $holidayTitleRaw = $holTodayStmt->fetchColumn();
+        $isHolidayToday = $holidayTitleRaw !== false;
+        $holidayTitle = $isHolidayToday ? (string) $holidayTitleRaw : null;
+
+        $timetableService = new TimetableService($this->pdo, $this->authService);
+        $todayPeriods = $timetableService->resolvePeriodsForDate($schoolId, $targetDivId, $today);
+        $nonBreakPeriodsCount = count(array_filter(
+            $todayPeriods,
+            static fn (array $p): bool => empty($p['is_break'])
+        ));
+        $periodsToday = $nonBreakPeriodsCount > 0
+            ? $nonBreakPeriodsCount
+            : $this->countTemplatePeriodsFallback($schoolId, $targetDivId, $today);
+
+        $showExecutivePulse = in_array($role, ['principal', 'school_admin', 'trustee'], true)
+            || ($role === 'staff' && $session->activeSubRole === 'staff_type_c');
+        $executivePulse = $showExecutivePulse ? $this->buildExecutivePulse($schoolId, $today) : null;
+
+        $quickStudy = $role === 'student'
+            ? $this->buildQuickStudy($schoolId, $targetDivId)
+            : null;
 
         return [
             'school_id' => $schoolId,
@@ -220,10 +272,13 @@ final class DashboardService
             'department_scope' => $session->departmentScope,
             'active_student_id' => $targetStudentId,
             'date' => $today,
+            'is_holiday_today' => $isHolidayToday,
+            'holiday_title' => $holidayTitle,
+            'attendance_state' => $attendanceState,
             'kpis' => [
                 'students_total' => $studentsTotal,
-                'attendance_today_present' => (int) ($attCounts['present_count'] ?? 0),
-                'attendance_today_total' => (int) ($attCounts['total'] ?? 0),
+                'attendance_today_present' => $attPresent,
+                'attendance_today_total' => $attTotal,
                 'active_notices' => count($recentNotices),
                 'timetable_periods_today' => $periodsToday,
                 'pending_assignments' => count($recentAssignments),
@@ -234,12 +289,171 @@ final class DashboardService
             ],
             'recent_notices' => $recentNotices,
             'recent_assignments' => $recentAssignments,
+            'today_periods' => $todayPeriods,
+            'executive_pulse' => $executivePulse,
+            'quick_study' => $quickStudy,
+        ];
+    }
+
+    /**
+     * Additive compact pulse metrics for leadership & accounts (`principal`, `school_admin`, `trustee`, `staff_type_c`).
+     *
+     * @return array<string, mixed>
+     */
+    private function buildExecutivePulse(int $schoolId, string $today): array
+    {
+        $trendStmt = $this->pdo->prepare(
+            'SELECT date AS att_date,
+                    COUNT(*) AS total,
+                    COALESCE(SUM(CASE WHEN student_is_present = 1 THEN 1 ELSE 0 END), 0) AS present_count
+             FROM attendance_daily_student_list
+             WHERE school_id = :school_id
+               AND date <= :today
+               AND (is_deleted = 0 OR is_deleted IS NULL)
+             GROUP BY date
+             ORDER BY date DESC
+             LIMIT 7'
+        );
+        $trendStmt->execute([':school_id' => $schoolId, ':today' => $today]);
+        $trendRows = array_reverse($trendStmt->fetchAll(PDO::FETCH_ASSOC));
+        $attendanceTrend = [];
+        foreach ($trendRows as $row) {
+            $tot = (int) ($row['total'] ?? 0);
+            $pres = (int) ($row['present_count'] ?? 0);
+            $attendanceTrend[] = [
+                'date' => (string) ($row['att_date'] ?? ''),
+                'present' => $pres,
+                'total' => $tot,
+                'pct' => $tot > 0 ? round(($pres / $tot) * 100, 1) : 0.0,
+            ];
+        }
+
+        $collStmt = $this->pdo->prepare(
+            'SELECT
+                COALESCE(SUM(COALESCE(fs.amount_paid, 0)), 0) AS collected_inr,
+                COALESCE(SUM(COALESCE(f.total_post_tax, 0)), 0) AS target_inr
+             FROM fee_students fs
+             INNER JOIN fees f ON f.fee_id = fs.fee_id
+             WHERE fs.school_id = :school_id
+               AND (fs.is_deleted = 0 OR fs.is_deleted IS NULL)
+               AND (f.is_deleted = 0 OR f.is_deleted IS NULL)'
+        );
+        $collStmt->execute([':school_id' => $schoolId]);
+        $collRow = $collStmt->fetch(PDO::FETCH_ASSOC) ?: ['collected_inr' => 0.0, 'target_inr' => 0.0];
+        $collected = round((float) ($collRow['collected_inr'] ?? 0.0), 2);
+        $target = round((float) ($collRow['target_inr'] ?? 0.0), 2);
+        $pending = round(max(0.0, $target - $collected), 2);
+        $feePct = $target > 0 ? round(min(100.0, ($collected / $target) * 100), 1) : 0.0;
+
+        $cashFlow3m = [];
+        try {
+            $cfStmt = $this->pdo->prepare(
+                'SELECT DATE_FORMAT(cfm.for_the_month_of, "%Y-%m") AS month_key,
+                        COALESCE(SUM(CASE WHEN cf.is_income = 1 THEN cf.amount ELSE 0 END), 0) AS income_inr,
+                        COALESCE(SUM(CASE WHEN cf.is_income = 0 THEN cf.amount ELSE 0 END), 0) AS expense_inr
+                 FROM cash_flow_monthly cfm
+                 INNER JOIN cash_flow cf
+                   ON cf.cash_flow_monthly_id = cfm.cash_flow_monthly_id
+                  AND (cf.is_deleted = 0 OR cf.is_deleted IS NULL)
+                 WHERE cfm.school_id = :school_id
+                 GROUP BY cfm.for_the_month_of
+                 ORDER BY cfm.for_the_month_of DESC
+                 LIMIT 3'
+            );
+            $cfStmt->execute([':school_id' => $schoolId]);
+            $cfRows = array_reverse($cfStmt->fetchAll(PDO::FETCH_ASSOC));
+            foreach ($cfRows as $cfRow) {
+                $cashFlow3m[] = [
+                    'month' => (string) ($cfRow['month_key'] ?? ''),
+                    'income_inr' => round((float) ($cfRow['income_inr'] ?? 0.0), 2),
+                    'expense_inr' => round((float) ($cfRow['expense_inr'] ?? 0.0), 2),
+                ];
+            }
+        } catch (\Throwable) {
+            $cashFlow3m = [];
+        }
+
+        return [
+            'attendance_trend_7d' => $attendanceTrend,
+            'fee_collection' => [
+                'collected_inr' => $collected,
+                'pending_inr' => $pending,
+                'target_inr' => $target,
+                'pct' => $feePct,
+            ],
+            'cash_flow_3m' => $cashFlow3m,
+        ];
+    }
+
+    /**
+     * Additive compact study strip for students (`student` role only).
+     *
+     * @return array<string, mixed>
+     */
+    private function buildQuickStudy(int $schoolId, ?int $targetDivId): array
+    {
+        $nextQuizId = null;
+        $nextQuizTitle = null;
+        try {
+            $qSql = 'SELECT quiz_id, COALESCE(title, "") AS title
+                     FROM aya_quizzes
+                     WHERE school_id = :school_id
+                       AND is_published = 1
+                       AND is_deleted = 0';
+            $qParams = [':school_id' => $schoolId];
+            if ($targetDivId !== null) {
+                $qSql .= ' AND (school_div_id = :div_id OR school_div_id IS NULL)';
+                $qParams[':div_id'] = $targetDivId;
+            }
+            $qSql .= ' ORDER BY quiz_id ASC LIMIT 1';
+            $qStmt = $this->pdo->prepare($qSql);
+            $qStmt->execute($qParams);
+            $qRow = $qStmt->fetch(PDO::FETCH_ASSOC);
+            if (is_array($qRow)) {
+                $nextQuizId = (int) $qRow['quiz_id'];
+                $nextQuizTitle = (string) $qRow['title'];
+            }
+        } catch (\Throwable) {
+            // Minimal fixtures may omit Stage 2 quiz tables.
+        }
+
+        $videoId = null;
+        $videoTitle = null;
+        try {
+            $vSql = 'SELECT video_lecture_id, COALESCE(title, "") AS title
+                     FROM aya_video_lectures
+                     WHERE school_id = :school_id
+                       AND is_published = 1
+                       AND is_deleted = 0';
+            $vParams = [':school_id' => $schoolId];
+            if ($targetDivId !== null) {
+                $vSql .= ' AND (school_div_id = :div_id OR school_div_id IS NULL)';
+                $vParams[':div_id'] = $targetDivId;
+            }
+            $vSql .= ' ORDER BY video_lecture_id ASC LIMIT 1';
+            $vStmt = $this->pdo->prepare($vSql);
+            $vStmt->execute($vParams);
+            $vRow = $vStmt->fetch(PDO::FETCH_ASSOC);
+            if (is_array($vRow)) {
+                $videoId = (int) $vRow['video_lecture_id'];
+                $videoTitle = (string) $vRow['title'];
+            }
+        } catch (\Throwable) {
+            // Minimal fixtures may omit Stage 2 video tables.
+        }
+
+        return [
+            'next_quiz_title' => $nextQuizTitle,
+            'next_quiz_id' => $nextQuizId,
+            'continue_video_title' => $videoTitle,
+            'continue_video_id' => $videoId,
+            'word_duel_label' => 'Word Duel',
         ];
     }
 
     private function countTemplatePeriodsFallback(int $schoolId, ?int $targetDivId, string $today): int
     {
-        $dt = DateTimeImmutable::createFromFormat('!Y-m-d', $today, new DateTimeZone('UTC'));
+        $dt = DateTimeImmutable::createFromFormat('!Y-m-d', $today, new DateTimeZone('Asia/Kolkata'));
         $dayNumber = $dt instanceof DateTimeImmutable ? (int) $dt->format('N') : 1;
 
         foreach (array_values(array_unique([$dayNumber, 1])) as $candidateDay) {

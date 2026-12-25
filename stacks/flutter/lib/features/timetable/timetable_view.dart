@@ -930,13 +930,13 @@ class _TimetableViewState extends State<TimetableView> {
   }
 
   static String _to12Hour(String hhmm) {
-    final parts = hhmm.split(':');
+    final parts = hhmm.trim().split(':');
     if (parts.length < 2) return hhmm;
     final h = int.tryParse(parts[0]) ?? 0;
     final m = parts[1].padLeft(2, '0');
     final suffix = h >= 12 ? 'PM' : 'AM';
     final h12 = h == 0 ? 12 : (h > 12 ? h - 12 : h);
-    return '$h12:$m $suffix';
+    return '$h12:$m\u00A0$suffix';
   }
 
   Future<void> _openSubstitutionSheet(
@@ -1305,30 +1305,56 @@ class _FifteenDayStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final surface = Theme.of(context).colorScheme.surface;
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 48),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: [
-            for (var index = 0; index < dates.length; index++) ...[
-              if (index > 0) const SizedBox(width: 8),
-              () {
-                final iso = dates[index];
-                final parsed = DateTime.tryParse(iso);
-                final label =
-                    parsed == null
-                        ? iso
-                        : '${_shortWeekdays[parsed.weekday - 1]} ${parsed.month}/${parsed.day}';
-                return ChoiceChip(
-                  label: Text(label),
-                  selected: iso == selectedDate,
-                  onSelected: (_) => onSelectDate(iso),
-                );
-              }(),
-            ],
-          ],
-        ),
+      child: Stack(
+        alignment: Alignment.centerRight,
+        children: [
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.only(right: 28),
+            child: Row(
+              children: [
+                for (var index = 0; index < dates.length; index++) ...[
+                  if (index > 0) const SizedBox(width: 8),
+                  () {
+                    final iso = dates[index];
+                    final parsed = DateTime.tryParse(iso);
+                    final label =
+                        parsed == null
+                            ? iso
+                            : '${_shortWeekdays[parsed.weekday - 1]} ${parsed.month}/${parsed.day}';
+                    return ChoiceChip(
+                      label: Text(label),
+                      selected: iso == selectedDate,
+                      onSelected: (_) => onSelectDate(iso),
+                    );
+                  }(),
+                ],
+              ],
+            ),
+          ),
+          IgnorePointer(
+            child: Container(
+              width: 32,
+              height: 40,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  colors: [surface.withValues(alpha: 0), surface],
+                ),
+              ),
+              alignment: Alignment.centerRight,
+              child: Icon(
+                Icons.chevron_right,
+                size: 16,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

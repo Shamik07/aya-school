@@ -105,7 +105,7 @@ void main() {
     testWidgets(
       'Upgrade B: Certificate Studio includes NEP 2020 360° Holistic Progress Card & generates PDF',
       (tester) async {
-        expect(DmsOfficialTemplate.values.length, 14);
+        expect(DmsOfficialTemplate.values.length, 20);
         expect(
           DmsOfficialTemplate.fromWire('nep_holistic_progress_card'),
           DmsOfficialTemplate.nepHolisticProgressCard,

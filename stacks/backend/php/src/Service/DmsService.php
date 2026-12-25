@@ -11,8 +11,10 @@ use Aya\Exception\UnauthorizedException;
 use Aya\Exception\ValidationException;
 use Aya\Security\AuthContextService;
 use Aya\Security\AuthenticatedSession;
+use Aya\Storage\GoogleDriveStorageAdapter;
 use Aya\Storage\S3CompatibleStorageAdapter;
 use Aya\Storage\StorageAdapterInterface;
+use Aya\Storage\TenantStorageResolver;
 use DateTimeImmutable;
 use DateTimeZone;
 use PDO;
@@ -82,26 +84,38 @@ final class DmsService
         'school_bus',
     ];
 
+    public const VALID_ORG_PROFILES = [
+        'school',
+        'ngo_general',
+    ];
+
     /**
-     * 14 Official School Certificate, HR Letter, Finance Voucher & NEP 2020 HPC Templates -> required department scope & title.
+     * Official School & NGO Certificate, HR Letter, Finance Voucher & NEP 2020 HPC Templates -> required department scope & title.
      *
-     * @var array<string, array{title: string, scope: string, default_entity: string}>
+     * @var array<string, array{title: string, scope: string, default_entity: string, profile?: string}>
      */
     public const GENERATOR_TEMPLATES = [
-        'bonafide_certificate' => ['title' => 'Bonafide Student Certificate', 'scope' => 'admissions_office', 'default_entity' => 'student'],
-        'character_certificate' => ['title' => 'Student Character & Conduct Certificate', 'scope' => 'admissions_office', 'default_entity' => 'student'],
-        'transfer_certificate' => ['title' => 'School Transfer / Leaving Certificate', 'scope' => 'admissions_office', 'default_entity' => 'student'],
-        'admission_confirmation' => ['title' => 'Official Admission Confirmation Letter', 'scope' => 'admissions_office', 'default_entity' => 'student'],
-        'nep_holistic_progress_card' => ['title' => 'NEP 2020 360° Holistic Progress Card (HPC)', 'scope' => 'admissions_office', 'default_entity' => 'student'],
-        'fee_receipt' => ['title' => 'Official School Fee Payment Receipt', 'scope' => 'accounts_finance', 'default_entity' => 'student'],
-        'tuition_tax_80c' => ['title' => 'Annual Tuition Fee Tax (Section 80C) Certificate', 'scope' => 'accounts_finance', 'default_entity' => 'student'],
-        'no_dues_certificate' => ['title' => 'No-Dues & Accounts Clearance Certificate', 'scope' => 'accounts_finance', 'default_entity' => 'student'],
-        'cashflow_voucher' => ['title' => 'Accounts Payment & Expense Cashflow Voucher', 'scope' => 'accounts_finance', 'default_entity' => 'cash_flow'],
-        'staff_offer_letter' => ['title' => 'Staff Offer & Appointment Letter', 'scope' => 'hr_confidential', 'default_entity' => 'staff'],
-        'staff_confirmation_letter' => ['title' => 'Staff Probation Confirmation Letter', 'scope' => 'hr_confidential', 'default_entity' => 'staff'],
-        'staff_experience_letter' => ['title' => 'Staff Experience & Relieving Certificate', 'scope' => 'hr_confidential', 'default_entity' => 'staff'],
-        'report_card' => ['title' => 'Official Academic Progress Report Card', 'scope' => 'admissions_office', 'default_entity' => 'student'],
-        'hall_ticket' => ['title' => 'Examination Hall Ticket / Admit Card', 'scope' => 'admissions_office', 'default_entity' => 'student'],
+        'bonafide_certificate' => ['title' => 'Bonafide Student Certificate', 'scope' => 'admissions_office', 'default_entity' => 'student', 'profile' => 'school'],
+        'character_certificate' => ['title' => 'Student Character & Conduct Certificate', 'scope' => 'admissions_office', 'default_entity' => 'student', 'profile' => 'school'],
+        'transfer_certificate' => ['title' => 'School Transfer / Leaving Certificate', 'scope' => 'admissions_office', 'default_entity' => 'student', 'profile' => 'school'],
+        'admission_confirmation' => ['title' => 'Official Admission Confirmation Letter', 'scope' => 'admissions_office', 'default_entity' => 'student', 'profile' => 'school'],
+        'nep_holistic_progress_card' => ['title' => 'NEP 2020 360° Holistic Progress Card (HPC)', 'scope' => 'admissions_office', 'default_entity' => 'student', 'profile' => 'school'],
+        'fee_receipt' => ['title' => 'Official School Fee Payment Receipt', 'scope' => 'accounts_finance', 'default_entity' => 'student', 'profile' => 'school'],
+        'tuition_tax_80c' => ['title' => 'Annual Tuition Fee Tax (Section 80C) Certificate', 'scope' => 'accounts_finance', 'default_entity' => 'student', 'profile' => 'school'],
+        'no_dues_certificate' => ['title' => 'No-Dues & Accounts Clearance Certificate', 'scope' => 'accounts_finance', 'default_entity' => 'student', 'profile' => 'school'],
+        'cashflow_voucher' => ['title' => 'Accounts Payment & Expense Cashflow Voucher', 'scope' => 'accounts_finance', 'default_entity' => 'cash_flow', 'profile' => 'both'],
+        'staff_offer_letter' => ['title' => 'Staff Offer & Appointment Letter', 'scope' => 'hr_confidential', 'default_entity' => 'staff', 'profile' => 'both'],
+        'staff_confirmation_letter' => ['title' => 'Staff Probation Confirmation Letter', 'scope' => 'hr_confidential', 'default_entity' => 'staff', 'profile' => 'both'],
+        'staff_experience_letter' => ['title' => 'Staff Experience & Relieving Certificate', 'scope' => 'hr_confidential', 'default_entity' => 'staff', 'profile' => 'both'],
+        'report_card' => ['title' => 'Official Academic Progress Report Card', 'scope' => 'admissions_office', 'default_entity' => 'student', 'profile' => 'school'],
+        'hall_ticket' => ['title' => 'Examination Hall Ticket / Admit Card', 'scope' => 'admissions_office', 'default_entity' => 'student', 'profile' => 'school'],
+        // NGO / Trust / Section 8 Templates
+        'ngo_80g_donation_receipt' => ['title' => 'Section 80G Donation Tax Receipt', 'scope' => 'accounts_finance', 'default_entity' => 'school', 'profile' => 'ngo_general'],
+        'ngo_grant_utilization_cert' => ['title' => 'Grant / CSR Fund Utilization Certificate (UC)', 'scope' => 'accounts_finance', 'default_entity' => 'school', 'profile' => 'ngo_general'],
+        'ngo_beneficiary_enrollment' => ['title' => 'Beneficiary Enrollment & Aid Verification Letter', 'scope' => 'admissions_office', 'default_entity' => 'school', 'profile' => 'ngo_general'],
+        'ngo_volunteer_certificate' => ['title' => 'Volunteer / Intern Service & Appreciation Certificate', 'scope' => 'hr_confidential', 'default_entity' => 'staff', 'profile' => 'ngo_general'],
+        'ngo_board_resolution' => ['title' => 'Governing Body / Trustee Board Resolution', 'scope' => 'operations_compliance', 'default_entity' => 'school', 'profile' => 'ngo_general'],
+        'ngo_expense_voucher' => ['title' => 'Program & Field Expense Payment Voucher', 'scope' => 'accounts_finance', 'default_entity' => 'cash_flow', 'profile' => 'ngo_general'],
     ];
 
     /**
@@ -125,12 +139,16 @@ final class DmsService
         'php', 'phtml', 'phar', 'html', 'htm', 'xhtml', 'svg', 'svgz', 'js', 'mjs', 'cjs', 'exe', 'sh', 'bash', 'bat', 'cmd',
     ];
 
+    private readonly TenantStorageResolver $storageResolver;
+
     public function __construct(
         private readonly PDO $pdo,
         private readonly AuthContextService $authService,
         private readonly StorageAdapterInterface $storage,
-        private readonly AppConfig $config
+        private readonly AppConfig $config,
+        ?TenantStorageResolver $storageResolver = null
     ) {
+        $this->storageResolver = $storageResolver ?? new TenantStorageResolver($pdo, $storage, $config);
     }
 
     // =========================================================================
@@ -737,7 +755,7 @@ final class DmsService
             $this->assertEntityBelongsToSchool($entityType, $entityId, $schoolId);
         }
 
-        $staged = $this->stageAndInspectUpload($file);
+        $staged = $this->stageAndInspectUpload($file, $schoolId);
         try {
             $this->assertStorageQuotaAvailable($schoolId, $staged['byte_size']);
         } catch (Throwable $quotaErr) {
@@ -787,12 +805,13 @@ final class DmsService
             $documentId = (int) $this->pdo->lastInsertId();
             $storageKey = $this->buildStorageKey($schoolId, $documentId, 1, $staged['ext']);
 
+            $writeStorage = $this->storageResolver->forSchoolWrite($schoolId);
             $readStream = fopen($staged['tmp_path'], 'rb');
             if (!is_resource($readStream)) {
                 throw new RuntimeException('Failed to open staged upload file');
             }
             try {
-                $this->storage->putStream($storageKey, $readStream, $staged['byte_size'], $staged['mime_type']);
+                $writeStorage->putStream($storageKey, $readStream, $staged['byte_size'], $staged['mime_type']);
             } finally {
                 fclose($readStream);
             }
@@ -809,7 +828,7 @@ final class DmsService
             $insVer->execute([
                 ':doc_id' => $documentId,
                 ':school_id' => $schoolId,
-                ':driver' => $this->storage->driverName(),
+                ':driver' => $writeStorage->driverName(),
                 ':storage_key' => $storageKey,
                 ':orig_name' => $staged['filename'],
                 ':mime_type' => $staged['mime_type'],
@@ -850,7 +869,7 @@ final class DmsService
             }
             if ($storedKey !== null) {
                 try {
-                    $this->storage->delete($storedKey);
+                    $this->storageResolver->forSchoolWrite($schoolId)->delete($storedKey);
                 } catch (Throwable) {
                 }
             }
@@ -1129,7 +1148,7 @@ final class DmsService
         $row = $this->fetchDocumentRowOrFail($documentId, $schoolId);
         $this->assertCanModifyDocument($row, $session);
 
-        $staged = $this->stageAndInspectUpload($file);
+        $staged = $this->stageAndInspectUpload($file, $schoolId);
         try {
             $this->assertStorageQuotaAvailable($schoolId, $staged['byte_size']);
         } catch (Throwable $quotaErr) {
@@ -1155,12 +1174,13 @@ final class DmsService
             $nextVersion = ((int) $currentCount) + 1;
             $storageKey = $this->buildStorageKey($schoolId, $documentId, $nextVersion, $staged['ext']);
 
+            $writeStorage = $this->storageResolver->forSchoolWrite($schoolId);
             $readStream = fopen($staged['tmp_path'], 'rb');
             if (!is_resource($readStream)) {
                 throw new RuntimeException('Failed to open staged upload file');
             }
             try {
-                $this->storage->putStream($storageKey, $readStream, $staged['byte_size'], $staged['mime_type']);
+                $writeStorage->putStream($storageKey, $readStream, $staged['byte_size'], $staged['mime_type']);
             } finally {
                 fclose($readStream);
             }
@@ -1178,7 +1198,7 @@ final class DmsService
                 ':doc_id' => $documentId,
                 ':school_id' => $schoolId,
                 ':ver_num' => $nextVersion,
-                ':driver' => $this->storage->driverName(),
+                ':driver' => $writeStorage->driverName(),
                 ':storage_key' => $storageKey,
                 ':orig_name' => $staged['filename'],
                 ':mime_type' => $staged['mime_type'],
@@ -1214,7 +1234,7 @@ final class DmsService
             }
             if ($storedKey !== null) {
                 try {
-                    $this->storage->delete($storedKey);
+                    $this->storageResolver->forSchoolWrite($schoolId)->delete($storedKey);
                 } catch (Throwable) {
                 }
             }
@@ -1265,7 +1285,7 @@ final class DmsService
         }
 
         $stmt = $this->pdo->prepare(
-            'SELECT version_id, storage_key, original_filename, mime_type, byte_size, sha256_checksum
+            'SELECT version_id, storage_driver, storage_key, original_filename, mime_type, byte_size, sha256_checksum
              FROM dms_document_versions
              WHERE version_id = :ver_id AND document_id = :doc_id AND school_id = :school_id
              LIMIT 1'
@@ -1280,7 +1300,8 @@ final class DmsService
             throw new NotFoundException('Document version not found');
         }
 
-        $stream = $this->storage->getStream((string) $ver['storage_key']);
+        $readStorage = $this->storageResolver->forVersionRead($schoolId, (string) ($ver['storage_driver'] ?? ''));
+        $stream = $readStorage->getStream((string) $ver['storage_key']);
 
         $this->insertAuditLog($schoolId, $documentId, (int) $ver['version_id'], $session, $auditAction, [
             'version_id' => (int) $ver['version_id'],
@@ -1319,7 +1340,7 @@ final class DmsService
         }
 
         $stmt = $this->pdo->prepare(
-            'SELECT version_id, storage_key, original_filename, mime_type, byte_size
+            'SELECT version_id, storage_driver, storage_key, original_filename, mime_type, byte_size
              FROM dms_document_versions
              WHERE version_id = :ver_id AND document_id = :doc_id AND school_id = :school_id
              LIMIT 1'
@@ -1394,7 +1415,7 @@ final class DmsService
 
         $this->fetchDocumentRowOrFail($documentId, $schoolId);
         $stmt = $this->pdo->prepare(
-            'SELECT version_id, storage_key, original_filename, mime_type, byte_size, sha256_checksum
+            'SELECT version_id, storage_driver, storage_key, original_filename, mime_type, byte_size, sha256_checksum
              FROM dms_document_versions
              WHERE version_id = :ver_id AND document_id = :doc_id AND school_id = :school_id
              LIMIT 1'
@@ -1405,8 +1426,9 @@ final class DmsService
             throw new NotFoundException('Document version not found');
         }
 
+        $readStorage = $this->storageResolver->forVersionRead($schoolId, (string) ($ver['storage_driver'] ?? ''));
         return [
-            'stream' => $this->storage->getStream((string) $ver['storage_key']),
+            'stream' => $readStorage->getStream((string) $ver['storage_key']),
             'mime_type' => (string) $ver['mime_type'],
             'byte_size' => (int) $ver['byte_size'],
             'filename' => $this->sanitizeFilename((string) $ver['original_filename']),
@@ -2263,6 +2285,7 @@ final class DmsService
             $insDoc->execute();
             $documentId = (int) $this->pdo->lastInsertId();
 
+            $writeStorage = $this->storageResolver->forSchoolWrite($schoolId);
             $storageKey = $this->buildStorageKey($schoolId, $documentId, 1, 'pdf');
             $memStream = fopen('php://temp', 'w+b');
             if (!is_resource($memStream)) {
@@ -2271,7 +2294,7 @@ final class DmsService
             try {
                 fwrite($memStream, $pdfBytes);
                 rewind($memStream);
-                $this->storage->putStream($storageKey, $memStream, $byteSize, 'application/pdf');
+                $writeStorage->putStream($storageKey, $memStream, $byteSize, 'application/pdf');
             } finally {
                 fclose($memStream);
             }
@@ -2288,7 +2311,7 @@ final class DmsService
             $insVer->execute([
                 ':did' => $documentId,
                 ':sid' => $schoolId,
-                ':drv' => $this->storage->driverName(),
+                ':drv' => $writeStorage->driverName(),
                 ':skey' => $storageKey,
                 ':fname' => $origFilename,
                 ':bsize' => $byteSize,
@@ -2374,7 +2397,7 @@ final class DmsService
             }
             if ($storedKey !== null) {
                 try {
-                    $this->storage->delete($storedKey);
+                    $this->storageResolver->forSchoolWrite($schoolId)->delete($storedKey);
                 } catch (Throwable) {
                 }
             }
@@ -3426,6 +3449,12 @@ final class DmsService
             'character_certificate' => "This is to certify that {$entitySummary['label']} has demonstrated exemplary conduct, discipline, and moral character at {$schoolName} during academic year {$academicYear}.",
             'admission_confirmation' => "We are pleased to confirm the official admission of {$entitySummary['label']} to {$schoolName} for the academic session {$academicYear}.",
             'fee_receipt' => "Received tuition and campus fees with thanks for {$entitySummary['label']} at {$schoolName} under academic session {$academicYear}.",
+            'ngo_80g_donation_receipt' => "Received with gratitude a charitable contribution recorded under {$schoolName} (FY {$academicYear}). Eligible donors may claim tax deduction under Section 80G of the Income Tax Act, 1961, subject to valid registration details cited in Remarks.",
+            'ngo_grant_utilization_cert' => "This Utilization Certificate (UC) certifies that grant/CSR funds disbursed to {$schoolName} for FY {$academicYear} have been utilized strictly for the approved charitable objectives and audited vouchers on record.",
+            'ngo_beneficiary_enrollment' => "This certifies that {$entitySummary['label']} is officially registered under {$schoolName} outreach and welfare programs for {$academicYear}.",
+            'ngo_volunteer_certificate' => "This certificate acknowledges the dedicated voluntary service and community contribution of {$entitySummary['label']} with {$schoolName} during {$academicYear}.",
+            'ngo_board_resolution' => "Certified true copy of the Governing Body / Board of Trustees Resolution duly passed by {$schoolName} for FY {$academicYear} and recorded in the official minute register.",
+            'ngo_expense_voucher' => "Approved program and field operational expenditure voucher recorded under {$schoolName} accounts for FY {$academicYear}.",
             'tuition_tax_80c' => "Certified annual tuition fee statement issued for Income Tax Section 80C deduction purposes for {$entitySummary['label']} ({$academicYear}).",
             'no_dues_certificate' => "Certified that {$entitySummary['label']} has zero pending fee, laboratory, or library dues with {$schoolName} as of date of issue.",
             'cashflow_voucher' => "Authorized school accounts disbursement / receipt voucher recorded in {$schoolName} monthly cashflow ledger ({$academicYear}).",
@@ -3938,6 +3967,11 @@ final class DmsService
      */
     private function assertStorageQuotaAvailable(int $schoolId, int $incomingBytes): void
     {
+        // Tenants connected to their own BYO Google Drive or S3 bucket manage their own storage quota.
+        if ($this->storageResolver->isByoStorageActive($schoolId)) {
+            return;
+        }
+
         $effectiveSchoolQuota = $schoolId === 1
             ? min($this->config->dmsSchoolQuotaBytes, $this->config->dmsDemoSchoolQuotaBytes)
             : $this->config->dmsSchoolQuotaBytes;
@@ -3990,7 +4024,7 @@ final class DmsService
     {
         $days = max(1, $retentionDays);
         $stmt = $this->pdo->prepare(
-            'SELECT d.document_id, COALESCE(dv.byte_size, 0) AS byte_size, dv.storage_key
+            'SELECT d.document_id, d.school_id, COALESCE(dv.byte_size, 0) AS byte_size, dv.storage_driver, dv.storage_key
              FROM dms_documents d
              LEFT JOIN dms_document_versions dv ON dv.document_id = d.document_id
              WHERE d.is_deleted = 1 AND COALESCE(d.deleted_at, d.updated_at) < DATE_SUB(NOW(6), INTERVAL :days DAY)'
@@ -3999,13 +4033,19 @@ final class DmsService
         $stmt->execute();
 
         $docBytes = [];
+        /** @var array<int, array<string, array{school_id: int, driver: string, key: string}>> $docKeys */
         $docKeys = [];
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
             $docId = (int) $row['document_id'];
             $docBytes[$docId] = ($docBytes[$docId] ?? 0) + (int) $row['byte_size'];
             $docKeys[$docId] ??= [];
             if (is_string($row['storage_key'] ?? null) && $row['storage_key'] !== '') {
-                $docKeys[$docId][$row['storage_key']] = true;
+                $k = (string) $row['storage_key'];
+                $docKeys[$docId][$k] = [
+                    'school_id' => (int) $row['school_id'],
+                    'driver' => (string) ($row['storage_driver'] ?? ''),
+                    'key' => $k,
+                ];
             }
         }
 
@@ -4017,12 +4057,12 @@ final class DmsService
         $purgedBytes = 0;
         foreach ($docKeys as $docId => $keyMap) {
             $allDeleted = true;
-            foreach (array_keys($keyMap) as $key) {
+            foreach ($keyMap as $item) {
                 try {
-                    $this->storage->delete($key);
+                    $this->storageResolver->forVersionRead($item['school_id'], $item['driver'])->delete($item['key']);
                 } catch (Throwable $e) {
                     $allDeleted = false;
-                    error_log(sprintf('[dms.purge] failed to delete blob for doc=%d key=%s: %s', $docId, $key, $e->getMessage()));
+                    error_log(sprintf('[dms.purge] failed to delete blob for doc=%d key=%s: %s', $docId, $item['key'], $e->getMessage()));
                 }
             }
             if ($allDeleted) {
@@ -4061,9 +4101,11 @@ final class DmsService
     /**
      * @return array{tmp_path: string, mime_type: string, ext: string, byte_size: int, sha256: string, filename: string}
      */
-    private function stageAndInspectUpload(UploadedFileInterface $file): array
+    private function stageAndInspectUpload(UploadedFileInterface $file, int $schoolId = 0): array
     {
-        $maxBytes = $this->config->dmsMaxUploadBytes;
+        $maxBytes = $schoolId > 0
+            ? $this->storageResolver->maxUploadBytesForSchool($schoolId)
+            : $this->config->dmsMaxUploadBytes;
         $reportedSize = $file->getSize();
         if ($reportedSize !== null && $reportedSize > $maxBytes) {
             throw new ValidationException(['file' => "File exceeds maximum upload limit of {$maxBytes} bytes"]);
@@ -4601,6 +4643,618 @@ final class DmsService
         $dt = DateTimeImmutable::createFromFormat('Y-m-d H:i:s.u', $mysqlDatetime, $tz)
             ?: DateTimeImmutable::createFromFormat('Y-m-d H:i:s', $mysqlDatetime, $tz);
         return $dt instanceof DateTimeImmutable ? $dt->format(DateTimeImmutable::ATOM) : null;
+    }
+
+    // =========================================================================
+    // BYO Storage Settings (Google Drive / Custom S3), Integrity & NGO Profile
+    // =========================================================================
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function getStorageConfig(AuthenticatedSession $session): array
+    {
+        $schoolId = $session->requireSchoolId();
+        $role = $session->requireRole();
+        $isAdmin = in_array($role, ['school_admin', 'principal', 'trustee'], true);
+
+        $orgProfile = $this->loadOrgProfile($schoolId);
+        $row = $this->storageResolver->loadTenantRow($schoolId);
+        $driver = is_array($row) ? (string) ($row['storage_driver'] ?? 'default') : 'default';
+        $effectiveMax = $this->storageResolver->maxUploadBytesForSchool($schoolId);
+        $serverCeiling = $this->storageResolver->serverUploadCeilingBytes();
+
+        $masked = [];
+        if ($isAdmin && is_array($row) && in_array($driver, ['google_drive', 's3_custom'], true)) {
+            try {
+                $creds = $this->storageResolver->decryptRowCredentials($row);
+                if ($driver === 'google_drive') {
+                    $masked = [
+                        'drive_id' => (string) ($creds['drive_id'] ?? ''),
+                        'root_folder_id' => (string) ($creds['root_folder_id'] ?? ''),
+                        'client_email' => (string) ($creds['client_email'] ?? ''),
+                        'has_private_key' => trim((string) ($creds['private_key'] ?? '')) !== '',
+                    ];
+                } elseif ($driver === 's3_custom') {
+                    $masked = [
+                        'endpoint' => (string) ($creds['endpoint'] ?? ''),
+                        'bucket' => (string) ($creds['bucket'] ?? ''),
+                        'region' => (string) ($creds['region'] ?? 'auto'),
+                        'access_key_masked' => $this->maskSecret((string) ($creds['access_key'] ?? '')),
+                        'has_secret_key' => trim((string) ($creds['secret_key'] ?? '')) !== '',
+                    ];
+                }
+            } catch (Throwable) {
+                $masked = ['decrypt_error' => true];
+            }
+        }
+
+        $usedStmt = $this->pdo->prepare(
+            'SELECT COUNT(*) AS version_count, COALESCE(SUM(dv.byte_size), 0) AS used_bytes
+             FROM dms_document_versions dv
+             INNER JOIN dms_documents d ON d.document_id = dv.document_id
+             WHERE d.school_id = :school_id AND d.is_deleted = 0'
+        );
+        $usedStmt->execute([':school_id' => $schoolId]);
+        $usage = $usedStmt->fetch(PDO::FETCH_ASSOC) ?: ['version_count' => 0, 'used_bytes' => 0];
+
+        $missingCount = 0;
+        try {
+            $missStmt = $this->pdo->prepare(
+                "SELECT COUNT(*) FROM dms_storage_object_map WHERE school_id = :school_id AND integrity_status = 'missing_remote'"
+            );
+            $missStmt->execute([':school_id' => $schoolId]);
+            $missingCount = (int) $missStmt->fetchColumn();
+        } catch (PDOException) {
+            $missingCount = 0;
+        }
+
+        return [
+            'school_id' => $schoolId,
+            'org_profile' => $orgProfile,
+            'storage_driver' => $driver,
+            'effective_driver' => $driver === 'default' ? $this->storage->driverName() : $driver,
+            'is_byo_storage' => in_array($driver, ['google_drive', 's3_custom'], true),
+            'display_label' => is_array($row) ? ($row['display_label'] ?? null) : null,
+            'max_upload_bytes' => $effectiveMax,
+            'min_upload_bytes' => TenantStorageResolver::MIN_UPLOAD_BYTES,
+            'server_max_upload_ceiling_bytes' => $serverCeiling,
+            'school_quota_bytes' => in_array($driver, ['google_drive', 's3_custom'], true)
+                ? null
+                : ($this->config->dmsSchoolQuotaBytes > 0 ? $this->config->dmsSchoolQuotaBytes : null),
+            'used_bytes' => (int) $usage['used_bytes'],
+            'version_count' => (int) $usage['version_count'],
+            'missing_remote_count' => $missingCount,
+            'connection_status' => is_array($row) ? (string) ($row['connection_status'] ?? 'unconfigured') : 'default',
+            'last_tested_at' => is_array($row) ? $this->formatIsoUtc(is_string($row['last_tested_at'] ?? null) ? $row['last_tested_at'] : null) : null,
+            'last_error' => is_array($row) ? ($row['last_error'] ?? null) : null,
+            'provider_config' => $masked,
+            'can_manage' => in_array($role, ['school_admin', 'principal'], true),
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $body
+     * @return array<string, mixed>
+     */
+    public function updateStorageConfig(AuthenticatedSession $session, array $body): array
+    {
+        $this->requireStorageAdmin($session);
+        $schoolId = $session->requireSchoolId();
+        $primeId = $session->requirePrimeId();
+
+        $existingRow = $this->storageResolver->loadTenantRow($schoolId);
+        $driver = is_string($body['storage_driver'] ?? null)
+            ? strtolower(trim($body['storage_driver']))
+            : (is_array($existingRow) ? (string) ($existingRow['storage_driver'] ?? 'default') : 'default');
+
+        $fields = [];
+        if (!in_array($driver, TenantStorageResolver::VALID_DRIVERS, true)) {
+            $fields['storage_driver'] = 'storage_driver must be one of: default, google_drive, s3_custom';
+        }
+
+        $orgProfile = null;
+        if (array_key_exists('org_profile', $body) && is_string($body['org_profile'])) {
+            $candidateProfile = strtolower(trim($body['org_profile']));
+            if (!in_array($candidateProfile, self::VALID_ORG_PROFILES, true)) {
+                $fields['org_profile'] = 'org_profile must be one of: school, ngo_general';
+            } else {
+                $orgProfile = $candidateProfile;
+            }
+        }
+
+        $maxUploadBytes = is_array($existingRow) && isset($existingRow['max_upload_bytes'])
+            ? (int) $existingRow['max_upload_bytes']
+            : null;
+        if (array_key_exists('max_upload_bytes', $body)) {
+            $rawMax = $body['max_upload_bytes'];
+            if ($rawMax === null || $rawMax === '') {
+                $maxUploadBytes = null;
+            } elseif (is_int($rawMax) || (is_string($rawMax) && ctype_digit(trim($rawMax)))) {
+                $parsed = (int) $rawMax;
+                $ceiling = $this->storageResolver->serverUploadCeilingBytes();
+                if ($parsed < TenantStorageResolver::MIN_UPLOAD_BYTES || $parsed > $ceiling) {
+                    $fields['max_upload_bytes'] = sprintf(
+                        'max_upload_bytes must be between %d and %d bytes',
+                        TenantStorageResolver::MIN_UPLOAD_BYTES,
+                        $ceiling
+                    );
+                } else {
+                    $maxUploadBytes = $parsed;
+                }
+            } else {
+                $fields['max_upload_bytes'] = 'max_upload_bytes must be a positive integer';
+            }
+        }
+
+        $displayLabel = array_key_exists('display_label', $body)
+            ? (is_string($body['display_label']) && trim($body['display_label']) !== '' ? substr(trim($body['display_label']), 0, 160) : null)
+            : (is_array($existingRow) ? ($existingRow['display_label'] ?? null) : null);
+
+        $existingCreds = [];
+        if (is_array($existingRow) && ($existingRow['storage_driver'] ?? '') === $driver) {
+            try {
+                $existingCreds = $this->storageResolver->decryptRowCredentials($existingRow);
+            } catch (Throwable) {
+                $existingCreds = [];
+            }
+        }
+
+        $encryptedEnvelope = null;
+        $connectionStatus = is_array($existingRow) ? (string) ($existingRow['connection_status'] ?? 'unconfigured') : 'unconfigured';
+
+        if ($driver === 'default') {
+            $connectionStatus = 'default';
+        } else {
+            $incomingCreds = $this->extractProviderCredentials($driver, $body, $existingCreds, $fields);
+            if ($fields === []) {
+                $json = json_encode($incomingCreds, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+                $encryptedEnvelope = $this->storageResolver->requireSecretBox()->encrypt($json);
+                if ($connectionStatus === 'default') {
+                    $connectionStatus = 'unconfigured';
+                }
+            }
+        }
+
+        if ($fields !== []) {
+            throw new ValidationException($fields);
+        }
+
+        if ($orgProfile !== null) {
+            $this->pdo->prepare('UPDATE prime_schools SET org_profile = :profile WHERE school_id = :school_id')
+                ->execute([':profile' => $orgProfile, ':school_id' => $schoolId]);
+        }
+
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO dms_tenant_storage_configs
+                (school_id, storage_driver, max_upload_bytes, display_label,
+                 config_json_encrypted, config_iv, config_tag, connection_status, updated_by_prime_id, created_at, updated_at)
+             VALUES
+                (:school_id, :driver, :max_bytes, :label, :cipher, :iv, :tag, :status, :prime_id, NOW(6), NOW(6))
+             ON DUPLICATE KEY UPDATE
+                storage_driver = VALUES(storage_driver),
+                max_upload_bytes = VALUES(max_upload_bytes),
+                display_label = VALUES(display_label),
+                config_json_encrypted = VALUES(config_json_encrypted),
+                config_iv = VALUES(config_iv),
+                config_tag = VALUES(config_tag),
+                connection_status = VALUES(connection_status),
+                updated_by_prime_id = VALUES(updated_by_prime_id),
+                updated_at = NOW(6)'
+        );
+        $stmt->execute([
+            ':school_id' => $schoolId,
+            ':driver' => $driver,
+            ':max_bytes' => $maxUploadBytes,
+            ':label' => $displayLabel,
+            ':cipher' => $encryptedEnvelope['ciphertext'] ?? null,
+            ':iv' => $encryptedEnvelope['iv'] ?? null,
+            ':tag' => $encryptedEnvelope['tag'] ?? null,
+            ':status' => $connectionStatus,
+            ':prime_id' => $primeId,
+        ]);
+
+        $this->storageResolver->invalidateCache($schoolId);
+        return $this->getStorageConfig($session);
+    }
+
+    /**
+     * @param array<string, mixed> $body
+     * @return array<string, mixed>
+     */
+    public function testStorageConnection(AuthenticatedSession $session, array $body): array
+    {
+        $this->requireStorageAdmin($session);
+        $schoolId = $session->requireSchoolId();
+
+        $existingRow = $this->storageResolver->loadTenantRow($schoolId);
+        $driver = is_string($body['storage_driver'] ?? null)
+            ? strtolower(trim($body['storage_driver']))
+            : (is_array($existingRow) ? (string) ($existingRow['storage_driver'] ?? 'default') : 'default');
+
+        if ($driver === 'default') {
+            return [
+                'ok' => true,
+                'storage_driver' => 'default',
+                'effective_driver' => $this->storage->driverName(),
+                'message' => 'Aya managed storage (' . $this->storage->driverName() . ') is active and ready.',
+            ];
+        }
+
+        if (!in_array($driver, ['google_drive', 's3_custom'], true)) {
+            throw new ValidationException(['storage_driver' => 'Invalid storage_driver']);
+        }
+
+        $existingCreds = [];
+        if (is_array($existingRow) && ($existingRow['storage_driver'] ?? '') === $driver) {
+            try {
+                $existingCreds = $this->storageResolver->decryptRowCredentials($existingRow);
+            } catch (Throwable) {
+                $existingCreds = [];
+            }
+        }
+
+        $fields = [];
+        $creds = $this->extractProviderCredentials($driver, $body, $existingCreds, $fields);
+        if ($fields !== []) {
+            throw new ValidationException($fields);
+        }
+
+        try {
+            $adapter = $this->storageResolver->buildAdapterFromCredentials($schoolId, $driver, $creds);
+            if ($adapter instanceof GoogleDriveStorageAdapter) {
+                $probe = $adapter->testConnection();
+                $message = $probe['message'];
+            } else {
+                $probeKey = "schools/{$schoolId}/docs/0/v1_probe_" . bin2hex(random_bytes(6)) . '.txt';
+                $stream = fopen('php://temp', 'r+b');
+                if (!is_resource($stream)) {
+                    throw new RuntimeException('Failed to open memory stream for S3 connection probe');
+                }
+                $content = 'aya-s3-healthcheck-ok';
+                try {
+                    fwrite($stream, $content);
+                    rewind($stream);
+                    $adapter->putStream($probeKey, $stream, strlen($content), 'text/plain');
+                } finally {
+                    fclose($stream);
+                }
+                try {
+                    $readStream = $adapter->getStream($probeKey);
+                    $readBack = stream_get_contents($readStream);
+                    fclose($readStream);
+                    if ($readBack !== $content) {
+                        throw new RuntimeException('S3 probe readback mismatch');
+                    }
+                } finally {
+                    try {
+                        $adapter->delete($probeKey);
+                    } catch (Throwable) {
+                    }
+                }
+                $message = 'Connected to custom S3 bucket (read/write/delete verified).';
+            }
+
+            if (is_array($existingRow)) {
+                $this->pdo->prepare(
+                    "UPDATE dms_tenant_storage_configs
+                     SET connection_status = 'verified', last_tested_at = NOW(6), last_error = NULL, updated_at = NOW(6)
+                     WHERE school_id = :school_id"
+                )->execute([':school_id' => $schoolId]);
+                $this->storageResolver->invalidateCache($schoolId);
+            }
+
+            return [
+                'ok' => true,
+                'storage_driver' => $driver,
+                'message' => $message,
+                'tested_at' => (new DateTimeImmutable('now', new DateTimeZone('UTC')))->format(DateTimeImmutable::ATOM),
+            ];
+        } catch (Throwable $e) {
+            if (is_array($existingRow)) {
+                $this->pdo->prepare(
+                    "UPDATE dms_tenant_storage_configs
+                     SET connection_status = 'error', last_tested_at = NOW(6), last_error = :err, updated_at = NOW(6)
+                     WHERE school_id = :school_id"
+                )->execute([
+                    ':err' => substr($e->getMessage(), 0, 500),
+                    ':school_id' => $schoolId,
+                ]);
+                $this->storageResolver->invalidateCache($schoolId);
+            }
+            return [
+                'ok' => false,
+                'storage_driver' => $driver,
+                'message' => $e->getMessage(),
+                'tested_at' => (new DateTimeImmutable('now', new DateTimeZone('UTC')))->format(DateTimeImmutable::ATOM),
+            ];
+        }
+    }
+
+    /**
+     * Audits active DMS document versions against their configured storage backend to detect external deletions.
+     *
+     * @return array<string, mixed>
+     */
+    public function verifyStorageIntegrity(AuthenticatedSession $session, int $limit = 50): array
+    {
+        $this->requireStorageAdmin($session);
+        $schoolId = $session->requireSchoolId();
+        $cappedLimit = max(1, min(200, $limit));
+
+        $stmt = $this->pdo->prepare(
+            'SELECT d.document_id, d.title, dv.version_id, dv.storage_driver, dv.storage_key, dv.original_filename
+             FROM dms_documents d
+             INNER JOIN dms_document_versions dv ON dv.version_id = d.current_version_id
+             WHERE d.school_id = :school_id AND d.is_deleted = 0
+             ORDER BY d.updated_at DESC
+             LIMIT :lim'
+        );
+        $stmt->bindValue(':school_id', $schoolId, PDO::PARAM_INT);
+        $stmt->bindValue(':lim', $cappedLimit, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $checked = 0;
+        $healthy = 0;
+        $missing = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $checked++;
+            $driver = (string) ($row['storage_driver'] ?? '');
+            $key = (string) ($row['storage_key'] ?? '');
+            try {
+                $adapter = $this->storageResolver->forVersionRead($schoolId, $driver);
+                if ($adapter->exists($key)) {
+                    $healthy++;
+                } else {
+                    $missing[] = [
+                        'document_id' => (int) $row['document_id'],
+                        'version_id' => (int) $row['version_id'],
+                        'title' => (string) $row['title'],
+                        'filename' => (string) $row['original_filename'],
+                        'storage_driver' => $driver,
+                    ];
+                }
+            } catch (Throwable $e) {
+                $missing[] = [
+                    'document_id' => (int) $row['document_id'],
+                    'version_id' => (int) $row['version_id'],
+                    'title' => (string) $row['title'],
+                    'filename' => (string) $row['original_filename'],
+                    'storage_driver' => $driver,
+                    'error' => $e->getMessage(),
+                ];
+            }
+        }
+
+        return [
+            'school_id' => $schoolId,
+            'checked_count' => $checked,
+            'healthy_count' => $healthy,
+            'missing_count' => count($missing),
+            'missing_documents' => $missing,
+            'checked_at' => (new DateTimeImmutable('now', new DateTimeZone('UTC')))->format(DateTimeImmutable::ATOM),
+        ];
+    }
+
+    /**
+     * Idempotently switches org_profile to ngo_general and seeds standard Indian NGO statutory folders & checklists.
+     *
+     * @return array<string, mixed>
+     */
+    public function seedNgoStarterPack(AuthenticatedSession $session): array
+    {
+        $this->requireStorageAdmin($session);
+        $schoolId = $session->requireSchoolId();
+        $primeId = $session->requirePrimeId();
+
+        $this->pdo->prepare("UPDATE prime_schools SET org_profile = 'ngo_general' WHERE school_id = :school_id")
+            ->execute([':school_id' => $schoolId]);
+
+        $starterFolders = [
+            ['name' => '01 Statutory & Registrations (12A / 80G / FCRA / PAN)', 'category' => 'compliance', 'visibility_scope' => 'operations_compliance'],
+            ['name' => '02 Grants, Donors & CSR MoUs', 'category' => 'finance', 'visibility_scope' => 'accounts_finance'],
+            ['name' => '03 Programs & Beneficiary Dossiers', 'category' => 'programs', 'visibility_scope' => 'admissions_office'],
+            ['name' => '04 Staff & Volunteers HR', 'category' => 'hr', 'visibility_scope' => 'hr_confidential'],
+            ['name' => '05 Audit, Vouchers & Utilization Certificates', 'category' => 'finance', 'visibility_scope' => 'accounts_finance'],
+        ];
+
+        $foldersCreated = 0;
+        $findFolder = $this->pdo->prepare(
+            'SELECT folder_id FROM dms_folders WHERE school_id = :school_id AND parent_folder_id IS NULL AND name = :name AND is_deleted = 0 LIMIT 1'
+        );
+        $insFolder = $this->pdo->prepare(
+            'INSERT INTO dms_folders (school_id, parent_folder_id, name, category, visibility_scope, created_by_prime_id, created_at, updated_at)
+             VALUES (:school_id, NULL, :name, :cat, :vis, :prime_id, NOW(6), NOW(6))'
+        );
+        foreach ($starterFolders as $f) {
+            $findFolder->execute([':school_id' => $schoolId, ':name' => $f['name']]);
+            if ($findFolder->fetchColumn() === false) {
+                $insFolder->execute([
+                    ':school_id' => $schoolId,
+                    ':name' => $f['name'],
+                    ':cat' => $f['category'],
+                    ':vis' => $f['visibility_scope'],
+                    ':prime_id' => $primeId,
+                ]);
+                $foldersCreated++;
+            }
+        }
+
+        $starterReqs = [
+            ['title' => 'FCRA Registration / Renewal Certificate', 'target_role' => 'vendor', 'dept' => 'operations_compliance', 'cat' => 'statutory', 'expiry' => 1, 'orig' => 1],
+            ['title' => 'Income Tax 12A Registration Certificate', 'target_role' => 'vendor', 'dept' => 'operations_compliance', 'cat' => 'statutory', 'expiry' => 1, 'orig' => 1],
+            ['title' => 'Section 80G Tax Exemption Certificate', 'target_role' => 'vendor', 'dept' => 'accounts_finance', 'cat' => 'statutory', 'expiry' => 1, 'orig' => 1],
+            ['title' => 'MCA Form CSR-1 Registration', 'target_role' => 'vendor', 'dept' => 'accounts_finance', 'cat' => 'statutory', 'expiry' => 0, 'orig' => 0],
+            ['title' => 'Annual CA Audit Report & ITR-7 Filing', 'target_role' => 'vendor', 'dept' => 'accounts_finance', 'cat' => 'audit', 'expiry' => 1, 'orig' => 1],
+            ['title' => 'Staff / Volunteer Identity & Background Check', 'target_role' => 'staff', 'dept' => 'hr_confidential', 'cat' => 'hr', 'expiry' => 0, 'orig' => 0],
+        ];
+
+        $reqsCreated = 0;
+        $findReq = $this->pdo->prepare(
+            'SELECT requirement_id FROM dms_requirements WHERE school_id = :school_id AND title = :title AND is_active = 1 LIMIT 1'
+        );
+        $insReq = $this->pdo->prepare(
+            'INSERT INTO dms_requirements
+                (school_id, target_role, school_class_id, department_scope, title, category,
+                 is_mandatory, requires_expiry, requires_physical_original, is_active, created_by_prime_id, created_at, updated_at)
+             VALUES
+                (:school_id, :role, NULL, :dept, :title, :cat, 1, :expiry, :orig, 1, :prime_id, NOW(6), NOW(6))'
+        );
+        foreach ($starterReqs as $r) {
+            $findReq->execute([':school_id' => $schoolId, ':title' => $r['title']]);
+            if ($findReq->fetchColumn() === false) {
+                $insReq->execute([
+                    ':school_id' => $schoolId,
+                    ':role' => $r['target_role'],
+                    ':dept' => $r['dept'],
+                    ':title' => $r['title'],
+                    ':cat' => $r['cat'],
+                    ':expiry' => $r['expiry'],
+                    ':orig' => $r['orig'],
+                    ':prime_id' => $primeId,
+                ]);
+                $reqsCreated++;
+            }
+        }
+
+        return [
+            'school_id' => $schoolId,
+            'org_profile' => 'ngo_general',
+            'folders_created' => $foldersCreated,
+            'requirements_created' => $reqsCreated,
+        ];
+    }
+
+    private function requireStorageAdmin(AuthenticatedSession $session): void
+    {
+        $role = $session->requireRole();
+        if (!in_array($role, ['school_admin', 'principal'], true)) {
+            throw new ForbiddenException('forbidden_role', 'Only organization administrators or principals can manage DMS storage configuration');
+        }
+    }
+
+    private function loadOrgProfile(int $schoolId): string
+    {
+        try {
+            $stmt = $this->pdo->prepare('SELECT org_profile FROM prime_schools WHERE school_id = :school_id LIMIT 1');
+            $stmt->execute([':school_id' => $schoolId]);
+            $val = $stmt->fetchColumn();
+            if (is_string($val) && in_array($val, self::VALID_ORG_PROFILES, true)) {
+                return $val;
+            }
+        } catch (PDOException) {
+            // Column may not exist on un-migrated test schemas.
+        }
+        return 'school';
+    }
+
+    /**
+     * @param array<string, mixed> $body
+     * @param array<string, mixed> $existingCreds
+     * @param array<string, string> $fields
+     * @return array<string, string>
+     */
+    private function extractProviderCredentials(string $driver, array $body, array $existingCreds, array &$fields): array
+    {
+        if ($driver === 'google_drive') {
+            $driveId = is_string($body['drive_id'] ?? null)
+                ? trim($body['drive_id'])
+                : (string) ($existingCreds['drive_id'] ?? '');
+            $rootFolderId = is_string($body['root_folder_id'] ?? null)
+                ? trim($body['root_folder_id'])
+                : (string) ($existingCreds['root_folder_id'] ?? '');
+            $clientEmail = is_string($body['client_email'] ?? null)
+                ? trim($body['client_email'])
+                : (string) ($existingCreds['client_email'] ?? '');
+            $privateKey = is_string($body['private_key'] ?? null) && trim($body['private_key']) !== ''
+                ? trim($body['private_key'])
+                : (string) ($existingCreds['private_key'] ?? '');
+
+            // Allow pasting the full Google Service Account JSON directly
+            if (is_string($body['service_account_json'] ?? null) && trim($body['service_account_json']) !== '') {
+                $parsedSa = json_decode($body['service_account_json'], true);
+                if (!is_array($parsedSa)) {
+                    $fields['service_account_json'] = 'service_account_json must be valid JSON from Google Cloud Console';
+                } else {
+                    if (is_string($parsedSa['client_email'] ?? null) && trim($parsedSa['client_email']) !== '') {
+                        $clientEmail = trim($parsedSa['client_email']);
+                    }
+                    if (is_string($parsedSa['private_key'] ?? null) && trim($parsedSa['private_key']) !== '') {
+                        $privateKey = trim($parsedSa['private_key']);
+                    }
+                }
+            }
+
+            if ($rootFolderId === '' && $driveId !== '') {
+                $rootFolderId = $driveId;
+            }
+            if ($rootFolderId === '') {
+                $fields['drive_id'] = 'Google Shared Drive ID or Root Folder ID is required';
+            }
+            if ($clientEmail === '' || !str_contains($clientEmail, '@')) {
+                $fields['client_email'] = 'Valid Google Service Account client_email is required';
+            }
+            if ($privateKey === '' || !str_contains($privateKey, 'BEGIN')) {
+                $fields['private_key'] = 'Valid Google Service Account PEM private_key is required';
+            }
+
+            return [
+                'drive_id' => $driveId,
+                'root_folder_id' => $rootFolderId,
+                'client_email' => $clientEmail,
+                'private_key' => $privateKey,
+            ];
+        }
+
+        // s3_custom
+        $endpoint = is_string($body['endpoint'] ?? null)
+            ? rtrim(trim($body['endpoint']), '/')
+            : (string) ($existingCreds['endpoint'] ?? '');
+        $bucket = is_string($body['bucket'] ?? null)
+            ? trim($body['bucket'])
+            : (string) ($existingCreds['bucket'] ?? '');
+        $region = is_string($body['region'] ?? null) && trim($body['region']) !== ''
+            ? trim($body['region'])
+            : ((string) ($existingCreds['region'] ?? '') !== '' ? (string) $existingCreds['region'] : 'auto');
+        $accessKey = is_string($body['access_key'] ?? null) && trim($body['access_key']) !== ''
+            ? trim($body['access_key'])
+            : (string) ($existingCreds['access_key'] ?? '');
+        $secretKey = is_string($body['secret_key'] ?? null) && trim($body['secret_key']) !== ''
+            ? trim($body['secret_key'])
+            : (string) ($existingCreds['secret_key'] ?? '');
+
+        if ($endpoint === '' || !preg_match('#^https?://#i', $endpoint)) {
+            $fields['endpoint'] = 'Valid S3-compatible https:// endpoint URL is required';
+        }
+        if ($bucket === '') {
+            $fields['bucket'] = 'Bucket name is required';
+        }
+        if ($accessKey === '') {
+            $fields['access_key'] = 'Access key ID is required';
+        }
+        if ($secretKey === '') {
+            $fields['secret_key'] = 'Secret access key is required';
+        }
+
+        return [
+            'endpoint' => $endpoint,
+            'bucket' => $bucket,
+            'region' => $region,
+            'access_key' => $accessKey,
+            'secret_key' => $secretKey,
+        ];
+    }
+
+    private function maskSecret(string $val): string
+    {
+        $len = strlen($val);
+        if ($len === 0) {
+            return '';
+        }
+        if ($len <= 6) {
+            return str_repeat('*', $len);
+        }
+        return substr($val, 0, 4) . str_repeat('*', max(4, $len - 6)) . substr($val, -2);
     }
 
     private function toPositiveInt(mixed $val): ?int

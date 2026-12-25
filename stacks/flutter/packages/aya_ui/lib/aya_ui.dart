@@ -19,6 +19,7 @@ export 'src/app_master_detail_scaffold.dart';
 export 'src/app_metric_card.dart';
 export 'src/app_page_scaffold.dart';
 export 'src/app_poll_card.dart';
+export 'src/app_pulse_strip.dart';
 export 'src/app_radial_score_gauge.dart';
 export 'src/app_role_avatar.dart';
 export 'src/app_role_palette.dart';

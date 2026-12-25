@@ -20,7 +20,7 @@ INSERT INTO `dms_folders` (
   (1, 1, NULL, NULL, NULL, 'Academic Circulars', 'circular', 'school', 105, 0, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
   (2, 1, NULL, 1, 1, 'Grade 5-A Resources', 'syllabus', 'division', 104, 0, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
   (3, 1, NULL, NULL, NULL, 'Staff Policies', 'policy', 'staff', 106, 0, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
-  (4, 2, NULL, 2, 2, 'Riverbend Grade 6-B', 'syllabus', 'division', 201, 0, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000')
+  (4, 2, NULL, 2, 2, 'Vidyavihar Grade 6-B', 'syllabus', 'division', 201, 0, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000')
 ON DUPLICATE KEY UPDATE
   `name` = VALUES(`name`),
   `category` = VALUES(`category`),
@@ -40,7 +40,7 @@ INSERT INTO `dms_documents` (
   (1, 1, 1, NULL, NULL, '2026 Academic Calendar', 'School-wide term schedule and holiday dates.', 'circular', 'school', NULL, 1, 105, 105, 'principal', 0, NULL, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
   (2, 1, 2, 1, 1, 'Grade 5-A Mathematics Syllabus', 'Term 1 and Term 2 mathematics learning plan.', 'syllabus', 'division', NULL, 1, 104, 104, 'teacher', 0, NULL, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
   (3, 1, 3, NULL, NULL, 'Faculty Leave Policy', 'Internal staff leave and substitution procedures.', 'policy', 'staff', NULL, 1, 106, 106, 'school_admin', 0, NULL, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
-  (4, 2, 4, 2, 2, 'Riverbend Grade 6 Lab Guide', 'Science lab safety rules for School 2.', 'syllabus', 'division', NULL, 1, 201, 201, 'teacher', 0, NULL, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000')
+  (4, 2, 4, 2, 2, 'Vidyavihar Grade 6 Lab Guide', 'Science lab safety rules for School 2.', 'syllabus', 'division', NULL, 1, 201, 201, 'teacher', 0, NULL, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000')
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
   `description` = VALUES(`description`),
@@ -59,10 +59,10 @@ INSERT INTO `dms_document_versions` (
   `storage_key`, `original_filename`, `mime_type`, `byte_size`, `sha256_checksum`,
   `uploaded_by_user_id`, `uploaded_by_prime_id`, `created_at`
 ) VALUES
-  (1, 1, 1, 1, 'local', 'schools/1/docs/1/v1_demo_calendar.txt', 'academic-calendar-2026.txt', 'text/plain', 56, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 105, 105, '2026-01-01 00:00:00.000000'),
-  (2, 2, 1, 1, 'local', 'schools/1/docs/2/v1_demo_syllabus.txt', 'grade5a-math-syllabus.txt', 'text/plain', 54, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 104, 104, '2026-01-01 00:00:00.000000'),
-  (3, 3, 1, 1, 'local', 'schools/1/docs/3/v1_demo_staff_policy.txt', 'faculty-leave-policy.txt', 'text/plain', 48, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 106, 106, '2026-01-01 00:00:00.000000'),
-  (4, 4, 2, 1, 'local', 'schools/2/docs/4/v1_demo_lab_guide.txt', 'grade6-lab-guide.txt', 'text/plain', 42, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 201, 201, '2026-01-01 00:00:00.000000')
+  (1, 1, 1, 1, 'local', 'schools/1/docs/1/v1_demo_calendar.txt', 'academic-calendar-2026.txt', 'text/plain', 179, '09923a94bd6545424f927fa4530bf7187dec275a71d336cfbe017fbdcd98f2bd', 105, 105, '2026-01-01 00:00:00.000000'),
+  (2, 2, 1, 1, 'local', 'schools/1/docs/2/v1_demo_syllabus.txt', 'grade5a-math-syllabus.txt', 'text/plain', 170, '953a70bc753cd3e99d189b9710e5a5acb4d627329a57caf75753e2a271a60696', 104, 104, '2026-01-01 00:00:00.000000'),
+  (3, 3, 1, 1, 'local', 'schools/1/docs/3/v1_demo_staff_policy.txt', 'faculty-leave-policy.txt', 'text/plain', 166, 'e77939013090efbae03eb701b370dda2c7c7e71f72e877cfa441d360bd2878cc', 106, 106, '2026-01-01 00:00:00.000000'),
+  (4, 4, 2, 1, 'local', 'schools/2/docs/4/v1_demo_lab_guide.txt', 'grade6-lab-guide.txt', 'text/plain', 191, 'ecf9c593ee9a3fee1ad347ddc15f62b36c924b55f2287c586a3fabbcbf90cf62', 201, 201, '2026-01-01 00:00:00.000000')
 ON DUPLICATE KEY UPDATE
   `storage_key` = VALUES(`storage_key`),
   `original_filename` = VALUES(`original_filename`),

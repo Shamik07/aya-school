@@ -3,7 +3,7 @@
 --   S4.1 Threads & messages across ALL 12 Native Android contexts (`aya_context_threads` + `aya_context_messages`)
 --   S4.2 Robotics & Eco Clubs (5-tab) + Annual Science Fair Event with 3 Itinerary Slots & DMS Galleries
 --   S4.3 STEM Showcase Discussion Poll + 1 Flagged Post in `ReviewDiscuss` + 3-Page `Campus Buzz` Flip-News + 1 Pending Student Article
---   S4.4 Populated 14-Tab Public Guest School Microsite (`Aya Demo Academy` Mumbai + `Riverbend Test School` Pune) + 2 `Google Schools` Leads
+--   S4.4 Populated 14-Tab Public Guest School Microsite (`Aya Demo Academy` Mumbai + `Aya Vidyavihar Campus` Pune) + 2 `Google Schools` Leads
 --   S4.5 2 School Buses with Heavy-License DMS Docs, Route Stops & Assigned Students (`location_tracking = 0` OFF by default on Student 1001!)
 --   S4.6 Detailed Student/Staff Medical Emergency Cards, Multi-Tier Principal/HR/Class-Teacher/Supervisor Approvals & Founder Support Ticket
 -- 100% idempotent on replay with FOREIGN_KEY_CHECKS = 1.
@@ -38,8 +38,8 @@ INSERT INTO `dms_documents` (
 ) VALUES
   (40, 1, 16, NULL, NULL, 'Robotics Club Line-Follower Bot Showcase', 'Student autonomous rover build from Grade 5 Robotics Lab.', 'gallery', 'school', NULL, 'gallery', 1, 'verified', 104, '2026-12-10 10:00:00.000000', NULL, NULL, 30, NULL, 1, 104, 104, 'teacher', 0, NULL, '2026-12-10 10:00:00.000000', NOW(6)),
   (41, 1, 16, NULL, NULL, 'Annual Science & Innovation Fair Campus Banner', 'Main atrium exhibition poster and public microsite gallery highlight.', 'gallery', 'school', NULL, 'gallery', 1, 'verified', 105, '2026-12-11 10:00:00.000000', NULL, NULL, 30, NULL, 1, 105, 105, 'principal', 0, NULL, '2026-12-11 10:00:00.000000', NOW(6)),
-  (42, 1, 14, NULL, NULL, 'Heavy Motor Vehicle License - Rajesh Sawant (Bus 01)', 'Verified RTO HMV + PSV badge for Bus 01 North Campus route.', 'fleet_compliance', 'operations_compliance', NULL, 'school_bus', 1, 'verified', 115, '2026-12-01 09:00:00.000000', NULL, DATE_ADD(CURDATE(), INTERVAL 180 DAY), 30, NULL, 1, 115, 115, 'staff', 0, NULL, '2026-12-01 09:00:00.000000', NOW(6)),
-  (43, 1, 14, NULL, NULL, 'Heavy Motor Vehicle License - Mahesh Kadam (Bus 02)', 'Verified RTO HMV + PSV badge for Bus 02 East Harbor route.', 'fleet_compliance', 'operations_compliance', NULL, 'school_bus', 2, 'verified', 115, '2026-12-01 09:30:00.000000', NULL, DATE_ADD(CURDATE(), INTERVAL 210 DAY), 30, NULL, 1, 115, 115, 'staff', 0, NULL, '2026-12-01 09:30:00.000000', NOW(6)),
+  (42, 1, 14, NULL, NULL, 'Heavy Motor Vehicle License - Rajesh Sawant (Bus 01)', 'Verified RTO HMV + PSV badge for Bus 01 North Campus route.', 'fleet_compliance', 'operations_compliance', NULL, 'school_bus', 1, 'verified', 115, '2026-12-01 09:00:00.000000', NULL, DATE_ADD(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), INTERVAL 180 DAY), 30, NULL, 1, 115, 115, 'staff', 0, NULL, '2026-12-01 09:00:00.000000', NOW(6)),
+  (43, 1, 14, NULL, NULL, 'Heavy Motor Vehicle License - Mahesh Kadam (Bus 02)', 'Verified RTO HMV + PSV badge for Bus 02 East Harbor route.', 'fleet_compliance', 'operations_compliance', NULL, 'school_bus', 2, 'verified', 115, '2026-12-01 09:30:00.000000', NULL, DATE_ADD(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), INTERVAL 210 DAY), 30, NULL, 1, 115, 115, 'staff', 0, NULL, '2026-12-01 09:30:00.000000', NOW(6)),
   (44, 1, 11, 1, 1, 'Pediatric Allergy & Inhaler Action Plan - Rohan Patel', 'Signed physician instructions for mild peanut allergy & emergency inhaler.', 'medical_action_plan', 'admissions_office', NULL, 'student', 1002, 'verified', 112, '2026-12-05 11:00:00.000000', NULL, NULL, 30, NULL, 1, 103, 103, 'guardian', 0, NULL, '2026-12-05 10:30:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
@@ -54,14 +54,16 @@ INSERT INTO `dms_document_versions` (
   `storage_key`, `original_filename`, `mime_type`, `byte_size`, `sha256_checksum`,
   `uploaded_by_user_id`, `uploaded_by_prime_id`, `created_at`
 ) VALUES
-  (40, 40, 1, 1, 'local', 'schools/1/docs/40/v1_robotics_rover.png', 'robotics-rover-showcase.png', 'image/png', 1024, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 104, 104, '2026-12-10 10:00:00.000000'),
-  (41, 41, 1, 1, 'local', 'schools/1/docs/41/v1_science_fair_banner.png', 'annual-science-fair-2027.png', 'image/png', 1024, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 105, 105, '2026-12-11 10:00:00.000000'),
-  (42, 42, 1, 1, 'local', 'schools/1/docs/42/v1_hmv_license_rajesh.pdf', 'hmv-license-bus01.pdf', 'application/pdf', 640, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 115, 115, '2026-12-01 09:00:00.000000'),
-  (43, 43, 1, 1, 'local', 'schools/1/docs/43/v1_hmv_license_mahesh.pdf', 'hmv-license-bus02.pdf', 'application/pdf', 640, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 115, 115, '2026-12-01 09:30:00.000000'),
-  (44, 44, 1, 1, 'local', 'schools/1/docs/44/v1_medical_plan_rohan.pdf', 'rohan-allergy-action-plan.pdf', 'application/pdf', 680, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 103, 103, '2026-12-05 10:30:00.000000')
+  (40, 40, 1, 1, 'local', 'schools/1/docs/40/v1_robotics_rover.png', 'robotics-rover-showcase.png', 'image/png', 56120, '5ba8fdb444b6ffdfde7931af7c5217af88922168178bd949f04f566cdfe7ccc2', 104, 104, '2026-12-10 10:00:00.000000'),
+  (41, 41, 1, 1, 'local', 'schools/1/docs/41/v1_science_fair_banner.png', 'annual-science-fair-2027.png', 'image/png', 4504, '1e64813c064691e64f37f1141851c108b1089872358a4e69fbb4137bdaa8a370', 105, 105, '2026-12-11 10:00:00.000000'),
+  (42, 42, 1, 1, 'local', 'schools/1/docs/42/v1_hmv_license_rajesh.pdf', 'hmv-license-bus01.pdf', 'application/pdf', 1875, '4706c12b33df0a0f575ffe9b42e29484a0830c5c38b59811a16553b2736d0b16', 115, 115, '2026-12-01 09:00:00.000000'),
+  (43, 43, 1, 1, 'local', 'schools/1/docs/43/v1_hmv_license_mahesh.pdf', 'hmv-license-bus02.pdf', 'application/pdf', 1874, '411b9ef205623f9338200f9ddb9b5db55e7d8b72ed7c453a8a283eaa50a2e131', 115, 115, '2026-12-01 09:30:00.000000'),
+  (44, 44, 1, 1, 'local', 'schools/1/docs/44/v1_medical_plan_rohan.pdf', 'rohan-allergy-action-plan.pdf', 'application/pdf', 1966, '3c10ec88244f070ed23f3cfbe798bede104dca29c7ea1403a1f1891926d86ec3', 103, 103, '2026-12-05 10:30:00.000000')
 ON DUPLICATE KEY UPDATE
   `original_filename` = VALUES(`original_filename`),
-  `mime_type` = VALUES(`mime_type`);
+  `mime_type` = VALUES(`mime_type`),
+  `byte_size` = VALUES(`byte_size`),
+  `sha256_checksum` = VALUES(`sha256_checksum`);
 
 UPDATE `dms_documents` SET `current_version_id` = 40 WHERE `document_id` = 40;
 UPDATE `dms_documents` SET `current_version_id` = 41 WHERE `document_id` = 41;
@@ -90,7 +92,7 @@ INSERT INTO `chat` (
   `created_by_user_sub_account_type`, `date_created`, `date_modified`
 ) VALUES
   (1, 1, 'group', 'aya-s1-chat-1', 'Grade 5-A Faculty & Parent Announcements', 'Direct & group coordination room for Grade 5-A.', 'Welcome to Term 2!', 2, 0, 104, 3001, 'teacher', '2026-12-10 08:30:00.000000', NOW(6)),
-  (2, 2, 'group', 'aya-s2-chat-2', 'Riverbend Grade 6-B Faculty Room', 'Direct & group coordination room for Riverbend Grade 6-B.', 'Riverbend School 2 internal announcement.', 1, 0, 201, 3002, 'teacher', '2026-12-10 09:00:00.000000', NOW(6))
+  (2, 2, 'group', 'aya-s2-chat-2', 'Vidyavihar Grade 6-B Faculty Room', 'Direct & group coordination room for Vidyavihar Grade 6-B.', 'Vidyavihar School 2 internal announcement.', 1, 0, 201, 3002, 'teacher', '2026-12-10 09:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
   `is_deleted` = 0,
@@ -158,7 +160,7 @@ INSERT INTO `aya_events` (
   (1, 1, 'academic_fair', '2027-01-18 09:00:00.000000', '2027-01-18 15:30:00.000000', 'Annual Science & Innovation Fair 2027',
    'Main Campus Atrium & STEM Wing', 'Student robotics, clean-energy models, and parent interactive demos.',
    'Full-day campus exhibition featuring Grade 5-7 student prototypes, live robotics obstacle trials, and guest alumni jury.',
-   1, '/api/v1/dms/documents/41/preview', 41, 'SIF', 1, 19.076090, 72.877426, 0, 0.00,
+   1, '/api/v1/dms/documents/41/preview', 41, 'SIF', 1, 19.119700, 72.905100, 0, 0.00,
    0, 0, 1, 1, 3, 105, 4001, 'principal', '2026-12-08 09:00:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `event_title` = VALUES(`event_title`),
@@ -356,28 +358,29 @@ ON DUPLICATE KEY UPDATE `is_deleted` = 0;
 UPDATE `guest_schools`
 SET `city` = 'Mumbai',
     `board` = 'CBSE',
-    `fee_band` = 'INR 24,000 - 26,000 / year',
+    `fee_band` = 'INR 22,000 - 26,000 / year',
     `address` = '100 Vidya Vihar Marg, Powai, Mumbai 400076',
     `public_email` = 'admissions.mumbai@aya.example.test',
     `office_hours` = 'Mon - Sat, 8:30 AM - 4:00 PM IST',
-    `lat` = 19.076090,
-    `lan` = 72.877426,
+    `lat` = 19.119700,
+    `lan` = 72.905100,
     `principal` = 'Vikram Nair',
     `vice_principal` = 'Kabir Sharma',
     `courses_fees_json` = JSON_OBJECT(
       'board', 'CBSE',
       'academic_year', '2026-27',
-      'fee_band', 'INR 24,000 - 26,000 / year',
+      'fee_band', 'INR 22,000 - 26,000 / year',
       'scholarships_available', TRUE,
       'programs', JSON_ARRAY(
         JSON_OBJECT('program', 'Early Years Visual OS (Kindergarten)', 'annual_fee_inr', 22000, 'seats', 40),
+        JSON_OBJECT('program', 'Primary Foundation (Grades 1-4)', 'annual_fee_inr', 24000, 'seats', 120),
         JSON_OBJECT('program', 'Middle School STEM & Humanities (Grades 5-8)', 'annual_fee_inr', 26000, 'seats', 120)
       )
     ),
     `enquire_config_json` = JSON_OBJECT(
       'accepts_enquiries', TRUE,
       'academic_year', '2027-28',
-      'supported_grades', JSON_ARRAY('Kindergarten', 'Grade 5', 'Grade 6', 'Grade 7'),
+      'supported_grades', JSON_ARRAY('Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'),
       'response_sla_hours', 24
     )
 WHERE `guest_school_id` = 1;
@@ -386,7 +389,7 @@ UPDATE `guest_schools`
 SET `city` = 'Pune',
     `board` = 'ICSE',
     `fee_band` = 'INR 28,000 - 32,000 / year',
-    `address` = '200 Riverbend Knowledge Park, Baner, Pune 411045',
+    `address` = '200 Vidyavihar Knowledge Park, Baner, Pune 411045',
     `public_email` = 'admissions.pune@aya.example.test',
     `office_hours` = 'Mon - Fri, 9:00 AM - 4:30 PM IST',
     `lat` = 18.520430,
@@ -469,10 +472,11 @@ INSERT INTO `guest_school_gallery` (
   `guest_school_image_id`, `guest_school_id`, `title`, `description`, `image`, `document_id`,
   `is_deleted`, `date_created`, `date_modified`, `created_by_user_prime_id`, `created_by_user_account_id`, `created_by_user_sub_account_type`
 ) VALUES
-  (1, 1, 'STEM & Robotics Studio', 'Grade 5 autonomous rover testing track.', '/api/v1/dms/documents/40/preview', 40, 0, '2026-12-10 10:00:00.000000', NOW(6), 106, 5001, 'school_admin'),
-  (2, 1, 'Annual Science & Innovation Fair', 'Campus atrium science showcase.', '/api/v1/dms/documents/41/preview', 41, 0, '2026-12-11 10:00:00.000000', NOW(6), 106, 5001, 'school_admin')
+  (1, 1, 'STEM & Robotics Studio', 'Grade 5 autonomous rover testing track.', '/api/v1/public/schools/1/gallery/1/image', 40, 0, '2026-12-10 10:00:00.000000', NOW(6), 106, 5001, 'school_admin'),
+  (2, 1, 'Annual Science & Innovation Fair', 'Campus atrium science showcase.', '/api/v1/public/schools/1/gallery/2/image', 41, 0, '2026-12-11 10:00:00.000000', NOW(6), 106, 5001, 'school_admin')
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
+  `image` = VALUES(`image`),
   `document_id` = VALUES(`document_id`),
   `is_deleted` = 0,
   `date_modified` = VALUES(`date_modified`);
@@ -569,9 +573,9 @@ INSERT INTO `aya_school_bus_stops` (
 ) VALUES
   (1, 1, 1, 1, 'North Park Gate', 19.089200, 72.885400, '07:45', '15:10', 0, '2026-12-01 09:00:00.000000', NOW(6)),
   (2, 1, 1, 2, 'Lakeside Promenade Circle', 19.082500, 72.881200, '07:55', '15:00', 0, '2026-12-01 09:00:00.000000', NOW(6)),
-  (3, 1, 1, 3, 'Aya Demo Academy Main Gate', 19.076090, 72.877426, '08:15', '14:40', 0, '2026-12-01 09:00:00.000000', NOW(6)),
+  (3, 1, 1, 3, 'Aya Demo Academy Main Gate', 19.119700, 72.905100, '08:15', '14:40', 0, '2026-12-01 09:00:00.000000', NOW(6)),
   (4, 1, 2, 1, 'East Harbor Garden', 19.071400, 72.899100, '07:50', '15:05', 0, '2026-12-01 09:30:00.000000', NOW(6)),
-  (5, 1, 2, 2, 'Aya Demo Academy Main Gate', 19.076090, 72.877426, '08:15', '14:40', 0, '2026-12-01 09:30:00.000000', NOW(6))
+  (5, 1, 2, 2, 'Aya Demo Academy Main Gate', 19.119700, 72.905100, '08:15', '14:40', 0, '2026-12-01 09:30:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `stop_name` = VALUES(`stop_name`),
   `lat` = VALUES(`lat`),
@@ -584,7 +588,13 @@ INSERT INTO `school_bus_students` (
 ) VALUES
   (1, 1, 1, 1001, 1, 0, '2026-12-01 09:10:00.000000'),
   (2, 1, 1, 1002, 2, 0, '2026-12-01 09:11:00.000000'),
-  (3, 2, 1, 1010, 4, 0, '2026-12-01 09:35:00.000000')
+  (3, 2, 1, 1010, 4, 0, '2026-12-01 09:35:00.000000'),
+  (10, 1, 1, 1020, 1, 0, '2026-12-01 09:12:00.000000'),
+  (11, 1, 1, 1021, 1, 0, '2026-12-01 09:13:00.000000'),
+  (12, 1, 1, 1022, 2, 0, '2026-12-01 09:14:00.000000'),
+  (13, 1, 1, 1034, 1, 0, '2026-12-01 09:15:00.000000'),
+  (14, 1, 1, 1035, 2, 0, '2026-12-01 09:16:00.000000'),
+  (15, 1, 1, 1036, 2, 0, '2026-12-01 09:17:00.000000')
 ON DUPLICATE KEY UPDATE
   `stop_id` = VALUES(`stop_id`),
   `is_deleted` = 0;
@@ -783,7 +793,7 @@ INSERT INTO `aya_context_threads` (
   (10, 1, 'project_plan', 1, 'Annual STEM & Literary Showcase 2027 Plan Chat', 1, NULL, 1, 'Mathematics & Reading showcase rubrics finalized.', 105, 0, '2026-12-12 10:15:00.000000', NOW(6)),
   (11, 1, 'vacancy', 1, 'Middle School Mathematics Faculty Q&A', 1, NULL, 1, 'Demo lecture topic is Equivalent Fractions (20 mins).', 105, 0, '2026-12-11 09:06:00.000000', NOW(6)),
   (12, 1, 'support_founder', 3, 'Campus Priority Support: Bus 02 Route Pin & School Website Setup', 1, NULL, 2, 'Coordinates verified on Mumbai Powai map; ready for admissions launch!', 105, 0, '2026-12-17 09:00:00.000000', NOW(6)),
-  (13, 2, 'direct_group', 2, 'Riverbend Grade 6-B Faculty Room', 1, NULL, 1, 'Riverbend School 2 internal announcement.', 201, 0, '2026-12-10 09:00:00.000000', NOW(6)),
+  (13, 2, 'direct_group', 2, 'Vidyavihar Grade 6-B Faculty Room', 1, NULL, 1, 'Vidyavihar School 2 internal announcement.', 201, 0, '2026-12-10 09:00:00.000000', NOW(6)),
   (14, 1, 'club', 2, 'Eco & Green Campus Club Lounge', 1, NULL, 1, 'Compost pit moisture check complete.', 111, 0, '2026-12-02 10:00:00.000000', NOW(6)),
   (15, 1, 'support_founder', 1, 'Bulk Timetable Import Question', 1, NULL, 1, 'Shared CSV template link.', 106, 0, '2026-12-12 09:05:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
@@ -810,7 +820,7 @@ INSERT INTO `aya_context_messages` (
   (13, 11, 1, 105, 105, 'Vikram Nair', 'principal', 'Demo lecture topic is Equivalent Fractions (20 mins).', NULL, 0, '2026-12-11 09:06:00.000000'),
   (14, 12, 1, 105, 105, 'Vikram Nair', 'principal', 'Confirming OpenStreetMap pin coordinates and microsite custom brochure link before admissions open.', NULL, 0, '2026-12-17 09:00:00.000000'),
   (15, 12, 1, 118, 118, 'Shamik Founder', 'main_admin', 'Coordinates verified on Mumbai Powai map; ready for admissions launch!', NULL, 0, '2026-12-17 09:12:00.000000'),
-  (16, 13, 2, 201, 201, 'Ananya Rao', 'teacher', 'Riverbend School 2 internal announcement.', NULL, 0, '2026-12-10 09:00:00.000000'),
+  (16, 13, 2, 201, 201, 'Ananya Rao', 'teacher', 'Vidyavihar School 2 internal announcement.', NULL, 0, '2026-12-10 09:00:00.000000'),
   (17, 14, 1, 111, 111, 'Priya Deshmukh', 'teacher', 'Compost pit moisture check complete.', NULL, 0, '2026-12-02 10:00:00.000000'),
   (18, 15, 1, 106, 106, 'Dev Mehta', 'school_admin', 'Shared CSV template link.', NULL, 0, '2026-12-12 09:05:00.000000')
 ON DUPLICATE KEY UPDATE

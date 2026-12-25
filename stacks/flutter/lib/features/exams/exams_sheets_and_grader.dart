@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:aya_ui/aya_ui.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/auth/role_labels.dart';
 import '../../core/dms/file_picker_adapter.dart';
 import '../../core/dms/mock_dms_api.dart';
 import '../../core/exams_eval/exam_eval_models.dart';
@@ -1443,7 +1444,7 @@ class _AnswerSheetGradingStudioState extends State<AnswerSheetGradingStudio> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                       Align(
                         alignment: Alignment.centerRight,
                         child: AppButton(
@@ -1482,7 +1483,7 @@ class _HandwrittenSheetPreviewBackdrop extends StatelessWidget {
     final scheme = theme.colorScheme;
 
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(10),
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: scheme.surface,
@@ -1492,7 +1493,7 @@ class _HandwrittenSheetPreviewBackdrop extends StatelessWidget {
         child: ClipRect(
           child: SingleChildScrollView(
             physics: const NeverScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(12),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1510,7 +1511,10 @@ class _HandwrittenSheetPreviewBackdrop extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'DMS #${documentIds.isEmpty ? '-' : documentIds.join(', #')}',
+                      documentIds.isEmpty
+                          ? AyaLabels.dmsLabel('DMS #0')
+                          : '${AyaLabels.dmsLabel('DMS #${documentIds.first}')}'
+                              '${documentIds.length > 1 ? ' +${documentIds.length - 1}' : ''}',
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),

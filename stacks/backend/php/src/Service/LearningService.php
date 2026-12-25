@@ -1403,7 +1403,7 @@ final class LearningService
         $description = is_string($body['description'] ?? null) ? trim($body['description']) : '';
         $sessionDate = is_string($body['session_date'] ?? null) && trim($body['session_date']) !== ''
             ? trim($body['session_date'])
-            : (new DateTimeImmutable('now', new DateTimeZone('UTC')))->format('Y-m-d');
+            : (new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata')))->format('Y-m-d');
 
         $errors = [];
         if ($schoolDivId === null) {

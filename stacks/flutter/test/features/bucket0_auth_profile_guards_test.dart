@@ -27,6 +27,7 @@ import 'package:flutter_aya/core/ops/ops_models.dart';
 import 'package:flutter_aya/core/profile/mock_profile_api.dart';
 import 'package:flutter_aya/core/school/mock_school_api.dart';
 import 'package:flutter_aya/features/auth/registration_flow_view.dart';
+import 'package:flutter_aya/features/auth/registration_flow_view_model.dart';
 import 'package:flutter_aya/features/auth/sign_in_view.dart';
 import 'package:flutter_aya/features/onboarding/onboarding_carousel_view.dart';
 import 'package:flutter_aya/features/profile/self_profile_view.dart';
@@ -120,6 +121,12 @@ void main() {
         await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
         expect(find.text('Learn.'), findsOneWidget);
+        await tester.tap(find.text('Next'));
+        await tester.pumpAndSettle();
+        expect(find.text('Play & Grow.'), findsOneWidget);
+        await tester.tap(find.text('Next'));
+        await tester.pumpAndSettle();
+        expect(find.text('Stay in Sync.'), findsOneWidget);
         await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
         expect(find.text('Manage.'), findsOneWidget);
@@ -720,6 +727,86 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Fees & Cash Flow'), findsNothing);
         expect(find.text('Asha Patel'), findsWidgets);
+      },
+    );
+
+    testWidgets(
+      'Onboarding showcase role pills/CTAs, Sign-In QR button, and DPDP adult-only registration',
+      (tester) async {
+        // 1. DPDP Section 9: open self-registration excludes under-18 roles.
+        expect(
+          RegistrationFlowViewModel.selfRegistrableRoles,
+          isNot(contains(AyaRole.student)),
+        );
+        expect(
+          RegistrationFlowViewModel.selfRegistrableRoles,
+          isNot(contains(AyaRole.juniorKids)),
+        );
+
+        // 2. OnboardingCarouselView: interactive role pills + Demo/QR CTAs on desktop & mobile.
+        tester.view.physicalSize = const Size(1280, 900);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        String? launchedRole;
+        var qrTapped = false;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light,
+            home: OnboardingCarouselView(
+              isDemoAvailable: true,
+              onTryDemoRole: (roleKey) async => launchedRole = roleKey,
+              onScanQr: (_) async => qrTapped = true,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Teach.'), findsOneWidget);
+        await tester.tap(find.text('Try Teacher Demo'));
+        await tester.pumpAndSettle();
+        expect(launchedRole, 'teacher');
+
+        await tester.tap(find.text('02 Learn'));
+        await tester.pumpAndSettle();
+        expect(find.text('Learn.'), findsOneWidget);
+
+        await tester.tap(find.text('03 Kids'));
+        await tester.pumpAndSettle();
+        expect(find.text('Play & Grow.'), findsOneWidget);
+
+        await tester.tap(find.text('04 Parents'));
+        await tester.pumpAndSettle();
+        expect(find.text('Stay in Sync.'), findsOneWidget);
+
+        await tester.tap(find.text('05 Manage'));
+        await tester.pumpAndSettle();
+        expect(find.text('Manage.'), findsOneWidget);
+        await tester.tap(find.text('Scan School QR'));
+        await tester.pumpAndSettle();
+        expect(qrTapped, isTrue);
+
+        // Mobile compact viewport renders cleanly with zero overflow.
+        tester.view.physicalSize = const Size(390, 844);
+        await tester.pumpAndSettle();
+        expect(find.text('Manage.'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        // 3. SignInView surfaces Scan School QR button when QR + server switching are enabled.
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light,
+            home: SignInView(
+              authApi: MockAuthApi(),
+              onScanQr: (_) async => null,
+              onChangeServerUrl:
+                  (_, {allowInsecureLan = false, pairingToken}) async {},
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Scan School QR or Pairing Code'), findsOneWidget);
+        expect(tester.takeException(), isNull);
       },
     );
   });

@@ -35,7 +35,7 @@ Verifies 1:1 user-journey parity across **Flutter Web** (`app.aya.shamik.app`), 
 ## 3. School, Role & Guardian Child Switching (`POST /api/v1/context/switch`)
 
 - [ ] **Multi-school switcher (`admin.dev@aya.example.test`):**
-  - Active school header displays current school name (*Aya Demo Academy* vs *Riverbend Test School*).
+  - Active school header displays current school name (*Aya Demo Academy* vs *Aya Vidyavihar Campus*).
   - Switching school calls `POST /api/v1/context/switch` with `school_id`, updates active context, and reloads classes, attendance, notices, and timetable for the newly selected school.
 - [ ] **Multi-child switcher (`guardian.meera@aya.example.test`):**
   - Guardian sees linked children (`Asha` / `student_id=1001` and `Rohan` / `student_id=1002`) from `linked_children`.

@@ -93,10 +93,24 @@ final class AttendanceService
             $records = $this->fetchDefaulterRecords($schoolId, $filterDivId, $filterStudentId);
         }
 
+        $total = count($records);
+        $absent = count(array_filter(
+            $records,
+            static fn (array $r): bool => ($r['status'] ?? '') === 'absent'
+        ));
+        if ($total === 0) {
+            $attendanceState = 'not_marked';
+        } elseif ($absent === 0) {
+            $attendanceState = 'all_present';
+        } else {
+            $attendanceState = 'marked';
+        }
+
         return [
             'school_id' => $schoolId,
             'date' => $date,
             'mode' => $mode,
+            'attendance_state' => $attendanceState,
             'records' => $records,
         ];
     }

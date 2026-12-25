@@ -170,6 +170,17 @@ class FeesViewModel extends BaseViewModel {
   bool get canViewFinanceGovernance =>
       canReconcileFees || isPrincipal || isTrustee;
 
+  /// Only payer and counter roles may request a UPI payment intent (`POST .../upi-intent`).
+  /// Principal and Trustee receive read-only breakdowns without triggering 403 errors.
+  bool get canCreateUpiIntent {
+    final role = activeContext?.role;
+    if (role == null) return false;
+    return role == AyaRole.guardian ||
+        role == AyaRole.student ||
+        role == AyaRole.schoolAdmin ||
+        isAccountsStaff;
+  }
+
   bool get canAccessStudentFees {
     final role = activeContext?.role;
     if (role == null) return false;
@@ -291,6 +302,7 @@ class FeesViewModel extends BaseViewModel {
   }
 
   Future<void> ensureUpiIntent(int feeStudentId) async {
+    if (!canCreateUpiIntent) return;
     if (upiIntentsByBill.containsKey(feeStudentId) ||
         loadingUpiIntentIds.contains(feeStudentId) ||
         failedUpiIntentIds.contains(feeStudentId)) {

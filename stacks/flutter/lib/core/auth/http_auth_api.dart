@@ -379,6 +379,14 @@ final class HttpAuthApi implements AuthApi, OtpResendAuthApi, PairingAuthApi {
     }
   }
 
+  /// Marks the active in-memory session as entered via the Sample Picker.
+  /// Ephemeral client-side flag; always cleared on manual login or sign-out.
+  void setSamplePersona(bool value) {
+    final current = _session;
+    if (current == null || current.isSamplePersona == value) return;
+    _session = current.copyWith(isSamplePersona: value);
+  }
+
   @override
   Future<void> signOut() async {
     try {
@@ -411,6 +419,23 @@ final class HttpAuthApi implements AuthApi, OtpResendAuthApi, PairingAuthApi {
       res,
       expiresAt: (res['expires_at'] as String?) ?? '',
     );
+    _session = parsed;
+    final rawContext = res['active_context'] as Map<String, dynamic>?;
+    final rawWireRole = rawContext?['role'] ?? rawContext?['active_role'];
+    // Only auto-switch when wire role is explicitly null (multi-school login).
+    // Unknown non-empty strings must remain fail-closed as AyaRole.unknown.
+    if (rawWireRole == null && parsed.memberships.isNotEmpty) {
+      final first = parsed.memberships.first;
+      final targetRole =
+          first.defaultRole ??
+          (first.roles.isNotEmpty ? first.roles.first : null);
+      if (targetRole != null && targetRole.isKnown) {
+        parsed = await switchContext(
+          schoolId: first.schoolId,
+          role: targetRole,
+        );
+      }
+    }
     if (res['linked_children'] == null &&
         parsed.activeContext.role == AyaRole.guardian) {
       final me = await _client.getJson('/api/v1/auth/me');

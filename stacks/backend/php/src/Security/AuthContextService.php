@@ -98,7 +98,6 @@ final class AuthContextService
         if ($enforceRateLimit) {
             if ($ipBucket !== null) {
                 $this->assertWithinRateLimit($ipBucket, 10, 60);
-                $this->recordRateLimitHit($ipBucket, 60);
             }
             $this->assertWithinRateLimit($idBucket, 5, 60);
         }
@@ -117,6 +116,9 @@ final class AuthContextService
 
         if (!is_array($user)) {
             if ($enforceRateLimit) {
+                if ($ipBucket !== null) {
+                    $this->recordRateLimitHit($ipBucket, 60);
+                }
                 $this->recordRateLimitHit($idBucket, 60);
             }
             throw new UnauthorizedException('invalid_credentials', 'Invalid credentials');
@@ -135,6 +137,9 @@ final class AuthContextService
         $passwordHash = is_string($user['password_hash'] ?? null) ? $user['password_hash'] : '';
         if ($passwordHash === '' || !password_verify($password, $passwordHash)) {
             if ($enforceRateLimit) {
+                if ($ipBucket !== null) {
+                    $this->recordRateLimitHit($ipBucket, 60);
+                }
                 $this->recordRateLimitHit($idBucket, 60);
             }
             throw new UnauthorizedException('invalid_credentials', 'Invalid credentials');

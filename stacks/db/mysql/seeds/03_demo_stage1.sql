@@ -351,6 +351,7 @@ VALUES
 ON DUPLICATE KEY UPDATE `is_deleted` = 0;
 
 -- Realistic Mon-Fri Weekly Timetable Template for School 1 (Division 5-A & Kindergarten KG-A)
+UPDATE `timetable_daily` SET `subject_id` = 3, `teacher_id` = 3011 WHERE `timetable_daily_id` = 104;
 UPDATE `timetable_template` SET `class_room_location_id` = 1 WHERE `timetable_template_id` = 1;
 
 INSERT INTO `timetable_template` (
@@ -459,11 +460,11 @@ INSERT INTO `dms_documents` (
 ) VALUES
   (10, 1, 11, 1, 1, 'Asha Patel Birth Certificate', 'Verified municipal birth certificate scan.', 'identity', 'admissions_office', 1, 'student', 1001, 'verified', 112, '2026-01-03 10:00:00.000000', NULL, NULL, 30, NULL, 1, 112, 112, 'staff', 0, NULL, '2026-01-02 10:00:00.000000', '2026-01-03 10:00:00.000000'),
   (11, 1, 11, 1, 1, 'Rohan Patel Birth Certificate Scan', 'Submitted by parent, pending registrar verification.', 'identity', 'admissions_office', 1, 'student', 1002, 'pending_review', NULL, NULL, NULL, NULL, 30, NULL, 1, 103, 103, 'guardian', 0, NULL, '2026-01-04 10:00:00.000000', '2026-01-04 10:00:00.000000'),
-  (12, 1, 12, NULL, NULL, 'Staff Police Check - Priya Deshmukh', 'Annual police verification & POCSO clearance.', 'background_check', 'hr_confidential', 3, 'staff', 111, 'verified', 113, '2026-01-03 11:00:00.000000', NULL, DATE_ADD(CURDATE(), INTERVAL 27 DAY), 30, NULL, 1, 113, 113, 'staff', 0, NULL, '2026-01-03 11:00:00.000000', NOW(6)),
+  (12, 1, 12, NULL, NULL, 'Staff Police Check - Priya Deshmukh', 'Annual police verification & POCSO clearance.', 'background_check', 'hr_confidential', 3, 'staff', 111, 'verified', 113, '2026-01-03 11:00:00.000000', NULL, DATE_ADD(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), INTERVAL 27 DAY), 30, NULL, 1, 113, 113, 'staff', 0, NULL, '2026-01-03 11:00:00.000000', NOW(6)),
   (13, 1, 13, NULL, NULL, 'Lab Consumables Vendor Invoice #INV-2026-88', 'Tax invoice attached to monthly cashflow ledger.', 'voucher', 'accounts_finance', 4, 'cash_flow', 1, 'verified', 114, '2026-01-05 12:00:00.000000', NULL, NULL, 30, NULL, 1, 114, 114, 'staff', 0, NULL, '2026-01-05 12:00:00.000000', '2026-01-05 12:00:00.000000'),
-  (14, 1, 14, NULL, NULL, 'Bus 01 RTO Fitness Certificate', 'Annual RTO fitness certificate for Bus 01.', 'fleet_compliance', 'operations_compliance', 5, 'school_bus', 1, 'verified', 115, '2026-01-03 09:00:00.000000', NULL, DATE_ADD(CURDATE(), INTERVAL 6 DAY), 30, NULL, 1, 115, 115, 'staff', 0, NULL, '2026-01-03 09:00:00.000000', NOW(6)),
-  (15, 1, 14, NULL, NULL, 'Campus Fire Safety NOC 2026', 'Municipal fire department annual safety clearance.', 'statutory_noc', 'operations_compliance', NULL, 'school', 1, 'verified', 115, '2026-01-03 09:30:00.000000', NULL, DATE_ADD(CURDATE(), INTERVAL 18 DAY), 30, NULL, 1, 115, 115, 'staff', 0, NULL, '2026-01-03 09:30:00.000000', NOW(6)),
-  (16, 1, 14, NULL, NULL, 'Bus 01 Commercial Insurance Policy', 'Comprehensive school bus transit policy.', 'fleet_compliance', 'operations_compliance', NULL, 'school_bus', 1, 'verified', 115, '2026-01-03 09:45:00.000000', NULL, DATE_ADD(CURDATE(), INTERVAL 12 DAY), 30, NULL, 1, 115, 115, 'staff', 0, NULL, '2026-01-03 09:45:00.000000', NOW(6))
+  (14, 1, 14, NULL, NULL, 'Bus 01 RTO Fitness Certificate', 'Annual RTO fitness certificate for Bus 01.', 'fleet_compliance', 'operations_compliance', 5, 'school_bus', 1, 'verified', 115, '2026-01-03 09:00:00.000000', NULL, DATE_ADD(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), INTERVAL 11 DAY), 30, NULL, 1, 115, 115, 'staff', 0, NULL, '2026-01-03 09:00:00.000000', NOW(6)),
+  (15, 1, 14, NULL, NULL, 'Campus Fire Safety NOC 2026', 'Municipal fire department annual safety clearance.', 'statutory_noc', 'operations_compliance', NULL, 'school', 1, 'verified', 115, '2026-01-03 09:30:00.000000', NULL, DATE_ADD(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), INTERVAL 18 DAY), 30, NULL, 1, 115, 115, 'staff', 0, NULL, '2026-01-03 09:30:00.000000', NOW(6)),
+  (16, 1, 14, NULL, NULL, 'Bus 01 Commercial Insurance Policy', 'Comprehensive school bus transit policy.', 'fleet_compliance', 'operations_compliance', NULL, 'school_bus', 1, 'verified', 115, '2026-01-03 09:45:00.000000', NULL, DATE_ADD(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), INTERVAL 12 DAY), 30, NULL, 1, 115, 115, 'staff', 0, NULL, '2026-01-03 09:45:00.000000', NOW(6))
 ON DUPLICATE KEY UPDATE
   `folder_id` = VALUES(`folder_id`),
   `title` = VALUES(`title`),
@@ -482,17 +483,19 @@ INSERT INTO `dms_document_versions` (
   `storage_key`, `original_filename`, `mime_type`, `byte_size`, `sha256_checksum`,
   `uploaded_by_user_id`, `uploaded_by_prime_id`, `created_at`
 ) VALUES
-  (10, 10, 1, 1, 'local', 'schools/1/docs/10/v1_asha_birth_cert.pdf', 'asha-birth-certificate.pdf', 'application/pdf', 512, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 112, 112, '2026-01-02 10:00:00.000000'),
-  (11, 11, 1, 1, 'local', 'schools/1/docs/11/v1_rohan_birth_cert.pdf', 'rohan-birth-certificate.pdf', 'application/pdf', 512, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 103, 103, '2026-01-04 10:00:00.000000'),
-  (12, 12, 1, 1, 'local', 'schools/1/docs/12/v1_priya_police_check.pdf', 'priya-police-check.pdf', 'application/pdf', 512, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 113, 113, '2026-01-03 11:00:00.000000'),
-  (13, 13, 1, 1, 'local', 'schools/1/docs/13/v1_vendor_inv_88.pdf', 'vendor-invoice-2026-88.pdf', 'application/pdf', 512, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 114, 114, '2026-01-05 12:00:00.000000'),
-  (14, 14, 1, 1, 'local', 'schools/1/docs/14/v1_bus01_fitness.pdf', 'bus01-fitness-2026.pdf', 'application/pdf', 512, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 115, 115, '2026-01-03 09:00:00.000000'),
-  (15, 15, 1, 1, 'local', 'schools/1/docs/15/v1_fire_noc_2026.pdf', 'campus-fire-noc-2026.pdf', 'application/pdf', 512, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 115, 115, '2026-01-03 09:30:00.000000'),
-  (16, 16, 1, 1, 'local', 'schools/1/docs/16/v1_bus01_insurance.pdf', 'bus01-insurance-2026.pdf', 'application/pdf', 512, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 115, 115, '2026-01-03 09:45:00.000000')
+  (10, 10, 1, 1, 'local', 'schools/1/docs/10/v1_asha_birth_cert.pdf', 'asha-birth-certificate.pdf', 'application/pdf', 2069, '0853d6a2e6bd0432ea500b175d756fafcf9812a7704f74a333a17523ca298983', 112, 112, '2026-01-02 10:00:00.000000'),
+  (11, 11, 1, 1, 'local', 'schools/1/docs/11/v1_rohan_birth_cert.pdf', 'rohan-birth-certificate.pdf', 'application/pdf', 1973, '8b10c9c7951199e86e9ee4b9e7b1cdc4ce853734e3596a792ae6b88760f353de', 103, 103, '2026-01-04 10:00:00.000000'),
+  (12, 12, 1, 1, 'local', 'schools/1/docs/12/v1_priya_police_check.pdf', 'priya-police-check.pdf', 'application/pdf', 1986, '4e7fdfa54ae381975a7a072654c1a0d9a46e76457bdefdc43a2381fc02f8201d', 113, 113, '2026-01-03 11:00:00.000000'),
+  (13, 13, 1, 1, 'local', 'schools/1/docs/13/v1_vendor_inv_88.pdf', 'vendor-invoice-2026-88.pdf', 'application/pdf', 1987, 'fb11a93c69aee7c8c8839d16708d23bdfe6525ecfe0fbba31db5ac2a89d8501e', 114, 114, '2026-01-05 12:00:00.000000'),
+  (14, 14, 1, 1, 'local', 'schools/1/docs/14/v1_bus01_fitness.pdf', 'bus01-fitness-2026.pdf', 'application/pdf', 2016, '8ba16c207af79e0e76bb15bd14b4a04fcef970280fd652666fcff293362f096d', 115, 115, '2026-01-03 09:00:00.000000'),
+  (15, 15, 1, 1, 'local', 'schools/1/docs/15/v1_fire_noc_2026.pdf', 'campus-fire-noc-2026.pdf', 'application/pdf', 1940, '4babf2a75a0360d9477846262c7ad3c264de929ca18de44801fc3b00630dccab', 115, 115, '2026-01-03 09:30:00.000000'),
+  (16, 16, 1, 1, 'local', 'schools/1/docs/16/v1_bus01_insurance.pdf', 'bus01-insurance-2026.pdf', 'application/pdf', 1926, 'ac9085a2903d8bc3f4be27439413eeb6827ef7d25bfec91450001d3ef143b810', 115, 115, '2026-01-03 09:45:00.000000')
 ON DUPLICATE KEY UPDATE
   `storage_key` = VALUES(`storage_key`),
   `original_filename` = VALUES(`original_filename`),
-  `mime_type` = VALUES(`mime_type`);
+  `mime_type` = VALUES(`mime_type`),
+  `byte_size` = VALUES(`byte_size`),
+  `sha256_checksum` = VALUES(`sha256_checksum`);
 
 UPDATE `dms_documents` SET `current_version_id` = 10 WHERE `document_id` = 10;
 UPDATE `dms_documents` SET `current_version_id` = 11 WHERE `document_id` = 11;
@@ -534,12 +537,289 @@ INSERT INTO `dms_dispatch_register` (
   `category`, `subject`, `counterparty_name`, `counterparty_ref`, `document_id`,
   `assigned_to_prime_id`, `due_date`, `status`, `created_by_prime_id`, `created_at`, `updated_at`
 ) VALUES
-  (1, 1, 'inward', '2026-27', 1, 'AYA/2026-27/IN/0001', 'education_dept', 'Annual RTE Admission Compliance Circular 2026-27', 'District Education Officer', 'DEO/CIR/2026/44', 1, 105, DATE_ADD(CURDATE(), INTERVAL 14 DAY), 'action_pending', 112, '2026-01-03 09:00:00.000000', '2026-01-03 09:00:00.000000'),
+  (1, 1, 'inward', '2026-27', 1, 'AYA/2026-27/IN/0001', 'education_dept', 'Annual RTE Admission Compliance Circular 2026-27', 'District Education Officer', 'DEO/CIR/2026/44', 1, 105, DATE_ADD(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), INTERVAL 14 DAY), 'action_pending', 112, '2026-01-03 09:00:00.000000', '2026-01-03 09:00:00.000000'),
   (2, 1, 'outward', '2026-27', 1, 'AYA/2026-27/OUT/0001', 'board_circular', 'Grade 5 Enrolment & Faculty Return Submission', 'State Examination Board', 'SEB/RET/2026/09', 1, NULL, NULL, 'dispatched', 112, '2026-01-04 14:00:00.000000', '2026-01-04 14:00:00.000000')
 ON DUPLICATE KEY UPDATE
   `subject` = VALUES(`subject`),
   `counterparty_name` = VALUES(`counterparty_name`),
   `updated_at` = VALUES(`updated_at`);
+
+
+-- ---------------------------------------------------------------------------
+-- 7. Healthy School 1 Demo Roster Expansion (41 active students total)
+--    Guardrail: Grade 5-A (school_div_id = 1) stays at EXACTLY 2 students
+--    (1001 Asha & 1002 Rohan) for Stage3/conformance test assertions.
+--    New cohorts: 5-B (14), 6-A (14), KG-A (+10 alongside 1010 Aarav = 11).
+-- ---------------------------------------------------------------------------
+INSERT INTO `school_class` (
+  `school_class_id`, `course_year_id`, `school_id`, `class_name`, `class_description`,
+  `academic_year_start`, `academic_year_end`, `student_chat_room`, `guardian_chat_room`,
+  `class_abb`, `is_class_expired`, `is_deleted`, `created_by_user_prime_id`, `date_created`, `date_modified`
+) VALUES
+  (4, 2, 1, 'Grade 6', 'Aya Demo Academy Grade 6', '2026-04-01', '2027-03-31', '', '', 'G6', 0, 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000')
+ON DUPLICATE KEY UPDATE
+  `class_name` = VALUES(`class_name`),
+  `is_class_expired` = 0,
+  `is_deleted` = 0,
+  `date_modified` = VALUES(`date_modified`);
+
+INSERT INTO `school_div` (
+  `school_div_id`, `school_id`, `school_class_id`, `auto_attendance`, `student_chat_room`, `guardian_chat_room`,
+  `div_name`, `div_description`, `div_abb`, `has_lecture_attendance`, `class_teacher_selected`, `is_deleted`,
+  `created_by_user_prime_id`, `date_created`, `date_modified`
+) VALUES
+  (4, 1, 1, 0, '', '', '5-B', 'Grade 5 Division B', '5B', 1, 0, 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (5, 1, 4, 0, '', '', '6-A', 'Grade 6 Division A', '6A', 1, 0, 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000')
+ON DUPLICATE KEY UPDATE
+  `div_name` = VALUES(`div_name`),
+  `is_deleted` = 0,
+  `date_modified` = VALUES(`date_modified`);
+
+INSERT INTO `users` (
+  `user_id`, `profile_id`, `email`, `name`, `phone`, `country_code`,
+  `password_hash`, `user_blocked`, `user_is`, `otp_verified`, `date_created`, `date_modified`
+) VALUES
+  (1020, 'aya-demo-1020', 'student.1020@aya.example.test', 'Ananya Kulkarni', '+910000001020', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1021, 'aya-demo-1021', 'student.1021@aya.example.test', 'Vihaan Desai', '+910000001021', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1022, 'aya-demo-1022', 'student.1022@aya.example.test', 'Diya Nair', '+910000001022', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1023, 'aya-demo-1023', 'student.1023@aya.example.test', 'Arjun Mehta', '+910000001023', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1024, 'aya-demo-1024', 'student.1024@aya.example.test', 'Kavya Iyer', '+910000001024', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1025, 'aya-demo-1025', 'student.1025@aya.example.test', 'Reyansh Joshi', '+910000001025', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1026, 'aya-demo-1026', 'student.1026@aya.example.test', 'Ira Shah', '+910000001026', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1027, 'aya-demo-1027', 'student.1027@aya.example.test', 'Kabir Bhosale', '+910000001027', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1028, 'aya-demo-1028', 'student.1028@aya.example.test', 'Myra Chatterjee', '+910000001028', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1029, 'aya-demo-1029', 'student.1029@aya.example.test', 'Atharv Rao', '+910000001029', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1030, 'aya-demo-1030', 'student.1030@aya.example.test', 'Sara Khan', '+910000001030', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1031, 'aya-demo-1031', 'student.1031@aya.example.test', 'Advait Patil', '+910000001031', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1032, 'aya-demo-1032', 'student.1032@aya.example.test', 'Nisha Gupta', '+910000001032', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1033, 'aya-demo-1033', 'student.1033@aya.example.test', 'Vivaan Malhotra', '+910000001033', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1034, 'aya-demo-1034', 'student.1034@aya.example.test', 'Riya Menon', '+910000001034', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1035, 'aya-demo-1035', 'student.1035@aya.example.test', 'Aditya Sawant', '+910000001035', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1036, 'aya-demo-1036', 'student.1036@aya.example.test', 'Tara Kapoor', '+910000001036', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1037, 'aya-demo-1037', 'student.1037@aya.example.test', 'Shaurya Verma', '+910000001037', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1038, 'aya-demo-1038', 'student.1038@aya.example.test', 'Meera Subramanian', '+910000001038', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1039, 'aya-demo-1039', 'student.1039@aya.example.test', 'Ishaan Kadam', '+910000001039', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1040, 'aya-demo-1040', 'student.1040@aya.example.test', 'Pari Bansal', '+910000001040', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1041, 'aya-demo-1041', 'student.1041@aya.example.test', 'Pranav Gokhale', '+910000001041', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1042, 'aya-demo-1042', 'student.1042@aya.example.test', 'Zoya Ansari', '+910000001042', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1043, 'aya-demo-1043', 'student.1043@aya.example.test', 'Dev Pawar', '+910000001043', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1044, 'aya-demo-1044', 'student.1044@aya.example.test', 'Saanvi Reddy', '+910000001044', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1045, 'aya-demo-1045', 'student.1045@aya.example.test', 'Siddharth Banerjee', '+910000001045', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1046, 'aya-demo-1046', 'student.1046@aya.example.test', 'Aarya Jain', '+910000001046', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1047, 'aya-demo-1047', 'student.1047@aya.example.test', 'Yash Suryawanshi', '+910000001047', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'student', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1048, 'aya-demo-1048', 'student.1048@aya.example.test', 'Anvi More', '+910000001048', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'junior_kids', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1049, 'aya-demo-1049', 'student.1049@aya.example.test', 'Kian D''Souza', '+910000001049', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'junior_kids', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1050, 'aya-demo-1050', 'student.1050@aya.example.test', 'Navya Bhat', '+910000001050', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'junior_kids', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1051, 'aya-demo-1051', 'student.1051@aya.example.test', 'Ayaan Siddiqui', '+910000001051', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'junior_kids', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1052, 'aya-demo-1052', 'student.1052@aya.example.test', 'Kiara Tiwari', '+910000001052', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'junior_kids', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1053, 'aya-demo-1053', 'student.1053@aya.example.test', 'Rudra Naik', '+910000001053', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'junior_kids', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1054, 'aya-demo-1054', 'student.1054@aya.example.test', 'Pihu Agrawal', '+910000001054', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'junior_kids', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1055, 'aya-demo-1055', 'student.1055@aya.example.test', 'Dhruv Fernandes', '+910000001055', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'junior_kids', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1056, 'aya-demo-1056', 'student.1056@aya.example.test', 'Vanya Hegde', '+910000001056', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'junior_kids', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1057, 'aya-demo-1057', 'student.1057@aya.example.test', 'Samar Chauhan', '+910000001057', '+91', '$2b$10$.Ls8xAewrDnf20pKP4Ld.ecrIZQgUB9OpfrIgrS.Btht2.TmygmGK', 0, 'junior_kids', 1, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000')
+ON DUPLICATE KEY UPDATE
+  `email` = VALUES(`email`),
+  `name` = VALUES(`name`),
+  `phone` = VALUES(`phone`),
+  `user_blocked` = 0,
+  `user_is` = VALUES(`user_is`),
+  `otp_verified` = 1,
+  `date_modified` = VALUES(`date_modified`);
+
+INSERT INTO `prime_users` (
+  `user_prime_id`, `school_id`, `user_id`, `primary_account_type`, `default_account_type`,
+  `user_abb`, `first_name`, `middle_name`, `last_name`, `sex`, `date_of_birth`,
+  `user_home_rectangle_image`, `user_home_square_image`, `is_deleted`, `created_by_user_prime_id`,
+  `date_created`, `date_modified`
+) VALUES
+  (1020, 1, 1020, 'student', 'student', 'AKI', 'Ananya', '', 'Kulkarni', 'female', '2015-03-14', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1021, 1, 1021, 'student', 'student', 'VDI', 'Vihaan', '', 'Desai', 'male', '2015-07-22', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1022, 1, 1022, 'student', 'student', 'DNR', 'Diya', '', 'Nair', 'female', '2015-01-09', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1023, 1, 1023, 'student', 'student', 'AMA', 'Arjun', '', 'Mehta', 'male', '2015-11-03', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1024, 1, 1024, 'student', 'student', 'KIR', 'Kavya', '', 'Iyer', 'female', '2015-04-28', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1025, 1, 1025, 'student', 'student', 'RJI', 'Reyansh', '', 'Joshi', 'male', '2015-08-17', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1026, 1, 1026, 'student', 'student', 'ISH', 'Ira', '', 'Shah', 'female', '2015-06-05', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1027, 1, 1027, 'student', 'student', 'KBE', 'Kabir', '', 'Bhosale', 'male', '2015-10-12', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1028, 1, 1028, 'student', 'student', 'MCE', 'Myra', '', 'Chatterjee', 'female', '2015-02-19', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1029, 1, 1029, 'student', 'student', 'ARO', 'Atharv', '', 'Rao', 'male', '2015-09-25', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1030, 1, 1030, 'student', 'student', 'SKN', 'Sara', '', 'Khan', 'female', '2015-05-30', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1031, 1, 1031, 'student', 'student', 'APL', 'Advait', '', 'Patil', 'male', '2015-12-08', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1032, 1, 1032, 'student', 'student', 'NGA', 'Nisha', '', 'Gupta', 'female', '2015-03-27', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1033, 1, 1033, 'student', 'student', 'VMA', 'Vivaan', '', 'Malhotra', 'male', '2015-07-11', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1034, 1, 1034, 'student', 'student', 'RMN', 'Riya', '', 'Menon', 'female', '2014-04-16', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1035, 1, 1035, 'student', 'student', 'AST', 'Aditya', '', 'Sawant', 'male', '2014-08-21', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1036, 1, 1036, 'student', 'student', 'TKR', 'Tara', '', 'Kapoor', 'female', '2014-02-04', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1037, 1, 1037, 'student', 'student', 'SVA', 'Shaurya', '', 'Verma', 'male', '2014-10-19', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1038, 1, 1038, 'student', 'student', 'MSN', 'Meera', '', 'Subramanian', 'female', '2014-05-12', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1039, 1, 1039, 'student', 'student', 'IKM', 'Ishaan', '', 'Kadam', 'male', '2014-09-03', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1040, 1, 1040, 'student', 'student', 'PBL', 'Pari', '', 'Bansal', 'female', '2014-01-28', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1041, 1, 1041, 'student', 'student', 'PGE', 'Pranav', '', 'Gokhale', 'male', '2014-06-15', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1042, 1, 1042, 'student', 'student', 'ZAI', 'Zoya', '', 'Ansari', 'female', '2014-11-23', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1043, 1, 1043, 'student', 'student', 'DPR', 'Dev', '', 'Pawar', 'male', '2014-03-07', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1044, 1, 1044, 'student', 'student', 'SRY', 'Saanvi', '', 'Reddy', 'female', '2014-07-30', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1045, 1, 1045, 'student', 'student', 'SBE', 'Siddharth', '', 'Banerjee', 'male', '2014-12-14', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1046, 1, 1046, 'student', 'student', 'AJN', 'Aarya', '', 'Jain', 'female', '2014-04-02', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1047, 1, 1047, 'student', 'student', 'YSI', 'Yash', '', 'Suryawanshi', 'male', '2014-08-09', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1048, 1, 1048, 'junior_kids', 'junior_kids', 'AME', 'Anvi', '', 'More', 'female', '2020-02-18', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1049, 1, 1049, 'junior_kids', 'junior_kids', 'KDA', 'Kian', '', 'D''Souza', 'male', '2020-06-24', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1050, 1, 1050, 'junior_kids', 'junior_kids', 'NBT', 'Navya', '', 'Bhat', 'female', '2020-01-13', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1051, 1, 1051, 'junior_kids', 'junior_kids', 'ASI', 'Ayaan', '', 'Siddiqui', 'male', '2020-09-06', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1052, 1, 1052, 'junior_kids', 'junior_kids', 'KTI', 'Kiara', '', 'Tiwari', 'female', '2020-03-29', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1053, 1, 1053, 'junior_kids', 'junior_kids', 'RNK', 'Rudra', '', 'Naik', 'male', '2020-07-15', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1054, 1, 1054, 'junior_kids', 'junior_kids', 'PAL', 'Pihu', '', 'Agrawal', 'female', '2020-05-08', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1055, 1, 1055, 'junior_kids', 'junior_kids', 'DFS', 'Dhruv', '', 'Fernandes', 'male', '2020-11-21', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1056, 1, 1056, 'junior_kids', 'junior_kids', 'VHE', 'Vanya', '', 'Hegde', 'female', '2020-04-04', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1057, 1, 1057, 'junior_kids', 'junior_kids', 'SCN', 'Samar', '', 'Chauhan', 'male', '2020-08-27', '', '', 0, 106, '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000')
+ON DUPLICATE KEY UPDATE
+  `school_id` = VALUES(`school_id`),
+  `first_name` = VALUES(`first_name`),
+  `last_name` = VALUES(`last_name`),
+  `is_deleted` = 0,
+  `date_modified` = VALUES(`date_modified`);
+
+INSERT INTO `prime_students` (
+  `student_id`, `roll_number`, `prime_id`, `user_sub_account_type`, `school_student_reg_id`,
+  `school_id`, `school_div_id`, `school_class_id`, `student_lat`, `student_lan`, `location_tracking`,
+  `student_sex`, `student_abb`, `student_first_name`, `student_middle_name`, `student_last_name`,
+  `is_junior`, `student_email_address`, `student_phone_number`, `student_activate_app`, `is_deleted`,
+  `created_by_user_prime_id`, `date_of_birth`, `date_created`, `date_modified`
+) VALUES
+  (1020, 1, 1020, 'student', 'AYA-S1-5B-01', 1, 4, 1, 0.0, 0.0, 0, 'female', 'AKI', 'Ananya', '', 'Kulkarni', 0, 'student.1020@aya.example.test', '+910000001020', 1, 0, 106, '2015-03-14', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1021, 2, 1021, 'student', 'AYA-S1-5B-02', 1, 4, 1, 0.0, 0.0, 0, 'male', 'VDI', 'Vihaan', '', 'Desai', 0, 'student.1021@aya.example.test', '+910000001021', 1, 0, 106, '2015-07-22', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1022, 3, 1022, 'student', 'AYA-S1-5B-03', 1, 4, 1, 0.0, 0.0, 0, 'female', 'DNR', 'Diya', '', 'Nair', 0, 'student.1022@aya.example.test', '+910000001022', 1, 0, 106, '2015-01-09', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1023, 4, 1023, 'student', 'AYA-S1-5B-04', 1, 4, 1, 0.0, 0.0, 0, 'male', 'AMA', 'Arjun', '', 'Mehta', 0, 'student.1023@aya.example.test', '+910000001023', 1, 0, 106, '2015-11-03', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1024, 5, 1024, 'student', 'AYA-S1-5B-05', 1, 4, 1, 0.0, 0.0, 0, 'female', 'KIR', 'Kavya', '', 'Iyer', 0, 'student.1024@aya.example.test', '+910000001024', 1, 0, 106, '2015-04-28', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1025, 6, 1025, 'student', 'AYA-S1-5B-06', 1, 4, 1, 0.0, 0.0, 0, 'male', 'RJI', 'Reyansh', '', 'Joshi', 0, 'student.1025@aya.example.test', '+910000001025', 1, 0, 106, '2015-08-17', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1026, 7, 1026, 'student', 'AYA-S1-5B-07', 1, 4, 1, 0.0, 0.0, 0, 'female', 'ISH', 'Ira', '', 'Shah', 0, 'student.1026@aya.example.test', '+910000001026', 1, 0, 106, '2015-06-05', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1027, 8, 1027, 'student', 'AYA-S1-5B-08', 1, 4, 1, 0.0, 0.0, 0, 'male', 'KBE', 'Kabir', '', 'Bhosale', 0, 'student.1027@aya.example.test', '+910000001027', 1, 0, 106, '2015-10-12', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1028, 9, 1028, 'student', 'AYA-S1-5B-09', 1, 4, 1, 0.0, 0.0, 0, 'female', 'MCE', 'Myra', '', 'Chatterjee', 0, 'student.1028@aya.example.test', '+910000001028', 1, 0, 106, '2015-02-19', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1029, 10, 1029, 'student', 'AYA-S1-5B-10', 1, 4, 1, 0.0, 0.0, 0, 'male', 'ARO', 'Atharv', '', 'Rao', 0, 'student.1029@aya.example.test', '+910000001029', 1, 0, 106, '2015-09-25', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1030, 11, 1030, 'student', 'AYA-S1-5B-11', 1, 4, 1, 0.0, 0.0, 0, 'female', 'SKN', 'Sara', '', 'Khan', 0, 'student.1030@aya.example.test', '+910000001030', 1, 0, 106, '2015-05-30', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1031, 12, 1031, 'student', 'AYA-S1-5B-12', 1, 4, 1, 0.0, 0.0, 0, 'male', 'APL', 'Advait', '', 'Patil', 0, 'student.1031@aya.example.test', '+910000001031', 1, 0, 106, '2015-12-08', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1032, 13, 1032, 'student', 'AYA-S1-5B-13', 1, 4, 1, 0.0, 0.0, 0, 'female', 'NGA', 'Nisha', '', 'Gupta', 0, 'student.1032@aya.example.test', '+910000001032', 1, 0, 106, '2015-03-27', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1033, 14, 1033, 'student', 'AYA-S1-5B-14', 1, 4, 1, 0.0, 0.0, 0, 'male', 'VMA', 'Vivaan', '', 'Malhotra', 0, 'student.1033@aya.example.test', '+910000001033', 1, 0, 106, '2015-07-11', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1034, 1, 1034, 'student', 'AYA-S1-6A-01', 1, 5, 4, 0.0, 0.0, 0, 'female', 'RMN', 'Riya', '', 'Menon', 0, 'student.1034@aya.example.test', '+910000001034', 1, 0, 106, '2014-04-16', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1035, 2, 1035, 'student', 'AYA-S1-6A-02', 1, 5, 4, 0.0, 0.0, 0, 'male', 'AST', 'Aditya', '', 'Sawant', 0, 'student.1035@aya.example.test', '+910000001035', 1, 0, 106, '2014-08-21', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1036, 3, 1036, 'student', 'AYA-S1-6A-03', 1, 5, 4, 0.0, 0.0, 0, 'female', 'TKR', 'Tara', '', 'Kapoor', 0, 'student.1036@aya.example.test', '+910000001036', 1, 0, 106, '2014-02-04', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1037, 4, 1037, 'student', 'AYA-S1-6A-04', 1, 5, 4, 0.0, 0.0, 0, 'male', 'SVA', 'Shaurya', '', 'Verma', 0, 'student.1037@aya.example.test', '+910000001037', 1, 0, 106, '2014-10-19', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1038, 5, 1038, 'student', 'AYA-S1-6A-05', 1, 5, 4, 0.0, 0.0, 0, 'female', 'MSN', 'Meera', '', 'Subramanian', 0, 'student.1038@aya.example.test', '+910000001038', 1, 0, 106, '2014-05-12', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1039, 6, 1039, 'student', 'AYA-S1-6A-06', 1, 5, 4, 0.0, 0.0, 0, 'male', 'IKM', 'Ishaan', '', 'Kadam', 0, 'student.1039@aya.example.test', '+910000001039', 1, 0, 106, '2014-09-03', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1040, 7, 1040, 'student', 'AYA-S1-6A-07', 1, 5, 4, 0.0, 0.0, 0, 'female', 'PBL', 'Pari', '', 'Bansal', 0, 'student.1040@aya.example.test', '+910000001040', 1, 0, 106, '2014-01-28', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1041, 8, 1041, 'student', 'AYA-S1-6A-08', 1, 5, 4, 0.0, 0.0, 0, 'male', 'PGE', 'Pranav', '', 'Gokhale', 0, 'student.1041@aya.example.test', '+910000001041', 1, 0, 106, '2014-06-15', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1042, 9, 1042, 'student', 'AYA-S1-6A-09', 1, 5, 4, 0.0, 0.0, 0, 'female', 'ZAI', 'Zoya', '', 'Ansari', 0, 'student.1042@aya.example.test', '+910000001042', 1, 0, 106, '2014-11-23', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1043, 10, 1043, 'student', 'AYA-S1-6A-10', 1, 5, 4, 0.0, 0.0, 0, 'male', 'DPR', 'Dev', '', 'Pawar', 0, 'student.1043@aya.example.test', '+910000001043', 1, 0, 106, '2014-03-07', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1044, 11, 1044, 'student', 'AYA-S1-6A-11', 1, 5, 4, 0.0, 0.0, 0, 'female', 'SRY', 'Saanvi', '', 'Reddy', 0, 'student.1044@aya.example.test', '+910000001044', 1, 0, 106, '2014-07-30', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1045, 12, 1045, 'student', 'AYA-S1-6A-12', 1, 5, 4, 0.0, 0.0, 0, 'male', 'SBE', 'Siddharth', '', 'Banerjee', 0, 'student.1045@aya.example.test', '+910000001045', 1, 0, 106, '2014-12-14', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1046, 13, 1046, 'student', 'AYA-S1-6A-13', 1, 5, 4, 0.0, 0.0, 0, 'female', 'AJN', 'Aarya', '', 'Jain', 0, 'student.1046@aya.example.test', '+910000001046', 1, 0, 106, '2014-04-02', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1047, 14, 1047, 'student', 'AYA-S1-6A-14', 1, 5, 4, 0.0, 0.0, 0, 'male', 'YSI', 'Yash', '', 'Suryawanshi', 0, 'student.1047@aya.example.test', '+910000001047', 1, 0, 106, '2014-08-09', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1048, 2, 1048, 'junior_kids', 'AYA-S1-KG-02', 1, 3, 3, 0.0, 0.0, 0, 'female', 'AME', 'Anvi', '', 'More', 1, 'student.1048@aya.example.test', '+910000001048', 1, 0, 106, '2020-02-18', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1049, 3, 1049, 'junior_kids', 'AYA-S1-KG-03', 1, 3, 3, 0.0, 0.0, 0, 'male', 'KDA', 'Kian', '', 'D''Souza', 1, 'student.1049@aya.example.test', '+910000001049', 1, 0, 106, '2020-06-24', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1050, 4, 1050, 'junior_kids', 'AYA-S1-KG-04', 1, 3, 3, 0.0, 0.0, 0, 'female', 'NBT', 'Navya', '', 'Bhat', 1, 'student.1050@aya.example.test', '+910000001050', 1, 0, 106, '2020-01-13', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1051, 5, 1051, 'junior_kids', 'AYA-S1-KG-05', 1, 3, 3, 0.0, 0.0, 0, 'male', 'ASI', 'Ayaan', '', 'Siddiqui', 1, 'student.1051@aya.example.test', '+910000001051', 1, 0, 106, '2020-09-06', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1052, 6, 1052, 'junior_kids', 'AYA-S1-KG-06', 1, 3, 3, 0.0, 0.0, 0, 'female', 'KTI', 'Kiara', '', 'Tiwari', 1, 'student.1052@aya.example.test', '+910000001052', 1, 0, 106, '2020-03-29', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1053, 7, 1053, 'junior_kids', 'AYA-S1-KG-07', 1, 3, 3, 0.0, 0.0, 0, 'male', 'RNK', 'Rudra', '', 'Naik', 1, 'student.1053@aya.example.test', '+910000001053', 1, 0, 106, '2020-07-15', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1054, 8, 1054, 'junior_kids', 'AYA-S1-KG-08', 1, 3, 3, 0.0, 0.0, 0, 'female', 'PAL', 'Pihu', '', 'Agrawal', 1, 'student.1054@aya.example.test', '+910000001054', 1, 0, 106, '2020-05-08', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1055, 9, 1055, 'junior_kids', 'AYA-S1-KG-09', 1, 3, 3, 0.0, 0.0, 0, 'male', 'DFS', 'Dhruv', '', 'Fernandes', 1, 'student.1055@aya.example.test', '+910000001055', 1, 0, 106, '2020-11-21', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1056, 10, 1056, 'junior_kids', 'AYA-S1-KG-10', 1, 3, 3, 0.0, 0.0, 0, 'female', 'VHE', 'Vanya', '', 'Hegde', 1, 'student.1056@aya.example.test', '+910000001056', 1, 0, 106, '2020-04-04', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000'),
+  (1057, 11, 1057, 'junior_kids', 'AYA-S1-KG-11', 1, 3, 3, 0.0, 0.0, 0, 'male', 'SCN', 'Samar', '', 'Chauhan', 1, 'student.1057@aya.example.test', '+910000001057', 1, 0, 106, '2020-08-27', '2026-01-01 00:00:00.000000', '2026-01-01 00:00:00.000000')
+ON DUPLICATE KEY UPDATE
+  `school_div_id` = VALUES(`school_div_id`),
+  `school_class_id` = VALUES(`school_class_id`),
+  `student_first_name` = VALUES(`student_first_name`),
+  `student_last_name` = VALUES(`student_last_name`),
+  `is_junior` = VALUES(`is_junior`),
+  `is_deleted` = 0,
+  `date_modified` = VALUES(`date_modified`);
+
+-- Today IST Timetable headers for 5-B, 6-A, KG-A (FK required by attendance_daily)
+INSERT INTO `timetable` (
+  `timetable_id`, `school_id`, `school_div_id`, `is_set_by_user`, `number_of_lectures`,
+  `timetable_date`, `start_time`, `end_time`, `has_started`, `is_holiday`,
+  `date_created`, `date_modified`
+) VALUES
+  (201, 1, 4, 1, 4, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '08:30:00'), TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '13:30:00'), 1, 0, '2026-01-01 00:00:00.000000', NOW(6)),
+  (202, 1, 5, 1, 4, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '08:30:00'), TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '13:30:00'), 1, 0, '2026-01-01 00:00:00.000000', NOW(6)),
+  (203, 1, 3, 1, 3, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '09:00:00'), TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '12:00:00'), 1, 0, '2026-01-01 00:00:00.000000', NOW(6))
+ON DUPLICATE KEY UPDATE
+  `timetable_date` = VALUES(`timetable_date`),
+  `start_time` = VALUES(`start_time`),
+  `end_time` = VALUES(`end_time`),
+  `is_holiday` = 0,
+  `date_modified` = VALUES(`date_modified`);
+
+-- Today IST Attendance for 5-B (13/14), 6-A (13/14), KG-A (10/11) => Total 38/41 present (92.7%)
+INSERT INTO `attendance_daily` (
+  `attendance_daily_id`, `school_id`, `school_div_id`, `timetable_id`,
+  `attendance_title`, `attendance_time_start`, `attendance_time_end`,
+  `attendance_total`, `attendance_present`, `attendance_absent`,
+  `attendance_taken`, `attendance_notification_sent`, `is_deleted`,
+  `attendance_taken_by_user_prime_id`, `date_created`, `date_modified`
+) VALUES
+  (201, 1, 4, 201, 'Grade 5-B Morning Roll', TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '08:30:00'), TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '08:40:00'), 14, 13, 1, 1, 0, 0, 104, '2026-01-01 00:00:00.000000', NOW(6)),
+  (202, 1, 5, 202, 'Grade 6-A Morning Roll', TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '08:30:00'), TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '08:40:00'), 14, 13, 1, 1, 0, 0, 111, '2026-01-01 00:00:00.000000', NOW(6)),
+  (203, 1, 3, 203, 'KG-A Morning Roll', TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '09:00:00'), TIMESTAMP(DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), '09:10:00'), 11, 10, 1, 1, 0, 0, 111, '2026-01-01 00:00:00.000000', NOW(6))
+ON DUPLICATE KEY UPDATE
+  `attendance_time_start` = VALUES(`attendance_time_start`),
+  `attendance_time_end` = VALUES(`attendance_time_end`),
+  `attendance_total` = VALUES(`attendance_total`),
+  `attendance_present` = VALUES(`attendance_present`),
+  `attendance_absent` = VALUES(`attendance_absent`),
+  `attendance_taken` = 1,
+  `is_deleted` = 0,
+  `date_modified` = VALUES(`date_modified`);
+
+INSERT INTO `attendance_daily_student_list` (
+  `attendance_daily_student_list_id`, `school_id`, `attendance_daily_id`,
+  `school_class_id`, `school_div_id`, `class_teacher_id`, `student_id`,
+  `date`, `is_deleted`, `student_is_present`, `student_is_late`, `student_is_expected`,
+  `date_created`, `date_modified`
+) VALUES
+  (2001, 1, 201, 1, 4, 1, 1020, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2002, 1, 201, 1, 4, 1, 1021, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2003, 1, 201, 1, 4, 1, 1022, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2004, 1, 201, 1, 4, 1, 1023, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2005, 1, 201, 1, 4, 1, 1024, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2006, 1, 201, 1, 4, 1, 1025, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2007, 1, 201, 1, 4, 1, 1026, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2008, 1, 201, 1, 4, 1, 1027, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2009, 1, 201, 1, 4, 1, 1028, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2010, 1, 201, 1, 4, 1, 1029, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2011, 1, 201, 1, 4, 1, 1030, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2012, 1, 201, 1, 4, 1, 1031, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2013, 1, 201, 1, 4, 1, 1032, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2014, 1, 201, 1, 4, 1, 1033, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 0, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2015, 1, 202, 4, 5, 1, 1034, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2016, 1, 202, 4, 5, 1, 1035, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2017, 1, 202, 4, 5, 1, 1036, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2018, 1, 202, 4, 5, 1, 1037, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2019, 1, 202, 4, 5, 1, 1038, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2020, 1, 202, 4, 5, 1, 1039, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2021, 1, 202, 4, 5, 1, 1040, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2022, 1, 202, 4, 5, 1, 1041, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2023, 1, 202, 4, 5, 1, 1042, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2024, 1, 202, 4, 5, 1, 1043, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2025, 1, 202, 4, 5, 1, 1044, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2026, 1, 202, 4, 5, 1, 1045, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2027, 1, 202, 4, 5, 1, 1046, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2028, 1, 202, 4, 5, 1, 1047, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 0, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2029, 1, 203, 3, 3, 1, 1010, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2030, 1, 203, 3, 3, 1, 1048, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2031, 1, 203, 3, 3, 1, 1049, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2032, 1, 203, 3, 3, 1, 1050, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2033, 1, 203, 3, 3, 1, 1051, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2034, 1, 203, 3, 3, 1, 1052, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2035, 1, 203, 3, 3, 1, 1053, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2036, 1, 203, 3, 3, 1, 1054, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2037, 1, 203, 3, 3, 1, 1055, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2038, 1, 203, 3, 3, 1, 1056, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 1, 0, 1, '2026-01-01 00:00:00.000000', NOW(6)),
+  (2039, 1, 203, 3, 3, 1, 1057, DATE(CONVERT_TZ(UTC_TIMESTAMP(), '+00:00', '+05:30')), 0, 0, 0, 1, '2026-01-01 00:00:00.000000', NOW(6))
+ON DUPLICATE KEY UPDATE
+  `date` = VALUES(`date`),
+  `is_deleted` = 0,
+  `student_is_present` = VALUES(`student_is_present`),
+  `student_is_late` = VALUES(`student_is_late`),
+  `student_is_expected` = 1,
+  `date_modified` = VALUES(`date_modified`);
 
 COMMIT;
 SET SQL_MODE=@OLD_SQL_MODE;

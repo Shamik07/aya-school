@@ -163,6 +163,16 @@ git pull
 
 > **External DB & S3 backup note:** When using `--external-db` or `AYA_DMS_STORAGE_DRIVER=s3`, use `mysqldump -h "$AYA_DB_HOST"` (or cloud RDS/Cloud SQL snapshots) plus bucket versioning / `rclone` backups.
 
+## Bring-Your-Own Storage & NGO Profile
+
+Schools and NGOs can keep documents inside their own storage directly from **Settings -> Document Storage** (admin-only):
+
+- **Google Shared Drive** (service-account JSON) or **custom S3-compatible bucket** (Cloudflare R2, MinIO, Backblaze B2, Wasabi, AWS S3).
+- Credentials are encrypted at rest with `AYA_STORAGE_ENCRYPTION_KEY` (falls back to `AYA_AUTH_SECRET` if unset). Set a dedicated 32+ byte key in `.env` before connecting production storage.
+- Upload limits scale up to `AYA_DMS_MAX_UPLOAD_CEILING_BYTES` (default `104857600` = 100 MiB).
+- Run connection tests and integrity checks in-app (`POST /api/v1/dms/storage/test` and `POST /api/v1/dms/storage/verify-integrity`).
+- Optionally switch tenant terminology to an **NGO / Foundation** vocabulary profile and seed starter folders via `POST /api/v1/dms/org-profile/seed-ngo-starter`.
+
 ## Optional `aya` CLI
 
 For faster diagnostics, health checks, OpenAPI discovery, and an interactive status dashboard, install the optional single-binary `aya` CLI:

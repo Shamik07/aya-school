@@ -580,33 +580,25 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(GuestExplorerView), findsOneWidget);
 
-      // Return to Sign In and 1-tap multi-school School Admin (Dev) via sample picker.
+      // Return to Sign In and 1-tap multi-school School Admin (Dev Mehta) via sample picker.
       await tester.tap(find.text('Sign in').first);
       await tester.pumpAndSettle();
-      await signInWithPresetChip(tester, 'School Admin (Dev)');
+      await signInWithPresetChip(tester, 'School Admin (Dev Mehta)');
 
-      expect(find.text('Select a School to Continue'), findsOneWidget);
-
-      // Containment: unchosen-school user cannot bypass picker via /fees.
-      unawaited(nav.pushNamed(AppRoutes.fees));
-      await tester.pumpAndSettle();
-      expect(find.text('Select a School to Continue'), findsOneWidget);
-
-      // 1-tap campus card directly inside _SelectSchoolPrompt enters Aya Demo Academy.
-      await tester.tap(find.text('Enter Aya Demo Academy'));
-      await tester.pumpAndSettle();
+      // PR 2 P0 fix: School Admin lands directly in Aya Demo Academy (no school-picker dead-end).
+      expect(find.text('Select a School to Continue'), findsNothing);
       expect(find.text('Aya Demo Academy'), findsWidgets);
 
-      // Reactive switcher: switch to Riverbend Test School and close via 'Close' (X) instead of 'Done'.
+      // Reactive switcher: switch to Aya Vidyavihar Campus and close via 'Close' (X) instead of 'Done'.
       await tester.tap(find.byTooltip('Switch account'));
       await tester.pumpAndSettle();
       await tester.tap(
-        find.widgetWithText(ChoiceChip, 'Riverbend Test School'),
+        find.widgetWithText(ChoiceChip, 'Aya Vidyavihar Campus'),
       );
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Close'));
       await tester.pumpAndSettle();
-      expect(find.text('Riverbend Test School'), findsWidgets);
+      expect(find.text('Aya Vidyavihar Campus'), findsWidgets);
     },
   );
 }

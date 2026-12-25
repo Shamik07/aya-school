@@ -1,6 +1,6 @@
 ---
 title: Database & Migrations Reference (MySQL 8.4)
-description: Canonical MySQL 8.4 LTS 384-table schema, idempotent migrations 001..012, synthetic demo seeds, and multi-tenant safety rules.
+description: Canonical MySQL 8.4 LTS 386-table schema, idempotent migrations 001..013, synthetic demo seeds, and multi-tenant safety rules.
 ---
 
 Canonical relational database implementation for Aya's live production stack (`PHP 8.4 + MySQL 8.4 + Flutter`).
@@ -11,7 +11,7 @@ Canonical relational database implementation for Aya's live production stack (`P
 - **Charset / Collation:** `utf8mb4` / `utf8mb4_0900_ai_ci`
 - **SQL Mode:** Strict (`ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION`)
 - **Financial Precision:** Fixed-point `DECIMAL(15,2)` / `DECIMAL(6,4)` (all 44 legacy `DOUBLE` financial columns were converted in migration `010`)
-- **Total Tables:** **384 unique tables** (`330` baseline in `schema/00_baseline_structure.sql` + `54` added across migrations `001`..`012`, zero table drops)
+- **Total Tables:** **386 unique tables** (`330` baseline in `schema/00_baseline_structure.sql` + `56` added across migrations `001`..`013`, zero table drops)
 
 ---
 
@@ -24,17 +24,19 @@ stacks/db/mysql/
 │   └── 00_baseline_structure.sql    # 330 baseline tables (DDL only, zero PII)
 ├── migrations/
 │   ├── 001_aya_v1_reconcile.sql
-│   └── ... 012_aya_pairing_tokens.sql
+│   └── ... 013_aya_byo_storage_and_org_profiles.sql
 └── seeds/
     ├── 01_demo_school.sql           # Synthetic demo school (AYA_SEED_DEMO=true only)
-    └── ... 08_default_masters.sql
+    ├── ... 08_default_masters.sql
+    ├── assets/                      # 25 synthetic DMS demo files
+    └── sync_demo_dms_assets.sh      # Copies demo DMS files into local/R2 storage
 ```
 
 > **Safety rule:** Raw historical SQL dumps (`*data.sql`) and `legacy/` are strictly gitignored and never mounted or loaded by `init.sh`.
 
 ---
 
-## Schema Domains (384 Tables)
+## Schema Domains (386 Tables)
 
 | Domain | Representative Tables | Notes |
 |---|---|---|
@@ -45,14 +47,14 @@ stacks/db/mysql/
 | **Classroom & Learning** | `lesson_plan`, `assignment`, `aya_quizzes`, `aya_quiz_attempts`, `aya_video_lectures`, `aya_video_pop_quizzes`, `conversation_games`, `conversation_questions` | Interactive quizzes, timestamped pop-quizzes, flashcards, and conversation games (`003`, `005`). |
 | **Exams & Evaluations** | `exams`, `aya_exam_submissions`, `question_bank`, `result`, `evaluations` | 3-tier exam center, answer-sheet workflows, and 360 evaluations (`005`). |
 | **Fees, Cashflow & Payroll** | `fees`, `aya_school_finance_settings`, `aya_payment_webhook_events`, `cash_flow`, `cash_flow_monthly`, `cash_flow_fees`, `cash_flow_salaries`, `aya_salary_packages`, `bank_reconciliation_batches` | Direct `upi://` QR settings, 12-digit UTR verification, CSV bank matching, and payroll (`003`, `006`, `008`, `010`). |
-| **DMS 2.0 (Document Vault)** | `dms_folders`, `dms_documents`, `dms_document_versions`, `dms_entity_links`, `dms_audit_logs`, `dms_requirements`, `dms_physical_custody`, `dms_dispatch_register`, `dms_generated_records` | Unified document vault preserving legacy `student_documents` (`002`, `004`). |
+| **DMS 2.0 (Document Vault)** | `dms_folders`, `dms_documents`, `dms_document_versions`, `dms_entity_links`, `dms_audit_logs`, `dms_requirements`, `dms_physical_custody`, `dms_dispatch_register`, `dms_generated_records`, `dms_tenant_storage_configs`, `dms_storage_object_map` | Unified document vault preserving legacy `student_documents` (`002`, `004`) plus BYO Google Shared Drive / custom S3 tenant configs and object mapping (`013`). |
 | **Messaging, Social & News** | `aya_context_threads`, `aya_context_messages`, `aya_abuse_reports`, `clubs`, `events`, `discuss`, `news` | Unified 12-context thread engine and moderation tables (`007`, `011`). |
 | **Microsites, Transit & Leads** | `aya_google_school_leads`, `aya_school_bus_stops`, `school_div_images`, `defaulters_list`, `udise_import_batches` | Public microsites, bus stop tracking, and UDISE+ CSV import audit logs (`001`, `007`, `008`). |
 | **Migrations & Operations** | `schema_migrations`, `client_notes`, `subscription_*` | Applied migration tracking and SaaS subscription records (`001`, `006`). |
 
 ---
 
-## Ordered Migrations (`001`..`012`)
+## Ordered Migrations (`001`..`013`)
 
 Every migration is **idempotent** (safe to replay twice against the same database).
 
@@ -70,10 +72,11 @@ Every migration is **idempotent** (safe to replay twice against the same databas
 | `010` | `010_aya_wave15_hardening.sql` | 0 | Converts 44 financial `DOUBLE` columns to `DECIMAL(15,2)` / `DECIMAL(6,4)`, normalizes blank email/phone to `NULL`, adds `UNIQUE(email)` + `KEY(phone)` and composite `(school_id, ...)` indexes. |
 | `011` | `011_aya_wave1_daily_rhythm_receipts.sql` | 2 | Adds `aya_notice_receipts` (read/acknowledge receipts) and `aya_abuse_reports` (doubt/session moderation). |
 | `012` | `012_aya_pairing_tokens.sql` | 1 | Adds `aya_pairing_tokens` for short-lived, single-use self-host device pairing and onboarding tokens. |
+| `013` | `013_aya_byo_storage_and_org_profiles.sql` | 2 | Adds `dms_tenant_storage_configs` (encrypted BYO Google Shared Drive / custom S3 credentials + NGO org profile vocabulary) and `dms_storage_object_map` (provider object mapping). |
 
 ### Adding a New Migration
 
-1. Name the file `013_<short_description>.sql` (zero-padded 3 digits, strictly monotonic).
+1. Name the file `014_<short_description>.sql` (zero-padded 3 digits, strictly monotonic).
 2. Keep DDL **100% idempotent**: use `CREATE TABLE IF NOT EXISTS`, guarded `ALTER TABLE` checks via `INFORMATION_SCHEMA`, and `SET NAMES utf8mb4;`.
 3. Never use `DOUBLE` or `FLOAT` for currency — always use `DECIMAL(15,2)` (or `DECIMAL(6,4)` for rates).
 4. Add composite indexes starting with `school_id` for hot multi-tenant queries.

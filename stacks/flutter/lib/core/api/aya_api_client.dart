@@ -132,6 +132,19 @@ final class AyaApiClient {
     );
   }
 
+  Future<Map<String, dynamic>> putJson(
+    String path,
+    Map<String, dynamic> body, {
+    bool requireAuth = true,
+  }) async {
+    return _request(
+      method: 'PUT',
+      path: path,
+      body: body,
+      requireAuth: requireAuth,
+    );
+  }
+
   Future<Map<String, dynamic>> patchJson(
     String path,
     Map<String, dynamic> body, {

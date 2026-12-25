@@ -85,7 +85,9 @@ final class AppBootstrap
                     StorageFactory::create($config),
                     $config
                 ),
-                $auth
+                $auth,
+                $db,
+                $config
             );
         };
 
@@ -138,6 +140,9 @@ final class AppBootstrap
         });
         $app->get('/api/v1/dms/documents/{document_id}/preview', function (ServerRequestInterface $req, ResponseInterface $res, array $args) use ($dmsController): ResponseInterface {
             return $dmsController()->previewDocument($req, $res, $args);
+        });
+        $app->get('/api/v1/public/schools/{id}/gallery/{galleryId}/image', function (ServerRequestInterface $req, ResponseInterface $res, array $args) use ($dmsController): ResponseInterface {
+            return $dmsController()->publicGalleryImage($req, $res, $args);
         });
 
         // Public HMAC-verified Payment Gateway Webhook (S3.1)
@@ -400,6 +405,11 @@ final class AppBootstrap
 
             $group->post('/dms/generate', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $dmsController()->generateRecord($req, $res));
             $group->get('/dms/expiring', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $dmsController()->expiringDocuments($req, $res));
+            $group->get('/dms/storage/config', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $dmsController()->getStorageConfig($req, $res));
+            $group->put('/dms/storage/config', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $dmsController()->updateStorageConfig($req, $res));
+            $group->post('/dms/storage/test', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $dmsController()->testStorageConnection($req, $res));
+            $group->post('/dms/storage/verify-integrity', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $dmsController()->verifyStorageIntegrity($req, $res));
+            $group->post('/dms/org-profile/seed-ngo-starter', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $dmsController()->seedNgoStarterPack($req, $res));
 
             // Wave B & Stage 2 Parity Routes
             $opsController = static function () use ($dbProvider, $config): OpsController {

@@ -24,12 +24,13 @@
 - **Daily Rhythm:** 10-second Mark-Absentees-Only roll call, low-attendance alerts, Mon–Sat timetables, 1-click substitute finder, notices with read receipts, leave requests, and school holidays.
 - **Classroom & Exams:** Live classrooms, lesson plans, assignments with red-pen grading, question bank, paper builder, report cards, and 360 evaluations.
 - **Direct UPI Fees & Payroll:** Fee management with direct-to-school `upi://` QR intents (₹0 gateway cut), 1-click 12-digit UTR verification, sequential receipts, cashflow ledger, and monthly staff payroll.
-- **Admissions, Roles & Document Vault:** Multi-campus structure, role-based access control, admission checklists, physical transfer-certificate tracking, and 30-day compliance expiry alerts.
+- **Admissions, Roles & Document Vault:** Multi-campus structure, role-based access control, admission checklists, physical transfer-certificate tracking, 30-day compliance expiry alerts, **BYO Storage** (Google Shared Drive or custom S3/R2/MinIO/B2 with encrypted credentials and up to 100 MiB uploads), and an optional **NGO / Foundation** vocabulary profile with starter folders.
+- **Demo & Onboarding Polish:** Interactive 5-role showcase (`Teach`, `Learn / Student`, `Kids`, `Parents`, `Manage`), QR sign-in, Day-1 quick start, executive pulse strip, role-scoped KPIs, trustee read-only queue, live schedule, and 41-student synthetic demo seeds.
 - **Storybook Young Kids OS:** Warm, distraction-free launcher for younger students with a Grown-Up Gate, zero ads, zero behavioral tracking, and zero consumer AI on under-18 screens.
 
 ## Stack Status (Honest Snapshot)
 
-All clients talk to the same HTTP/JSON contract in [`spec/openapi/aya-v1.yaml`](spec/openapi/aya-v1.yaml) (231 paths / 407 operations; 419 Slim 4 route handlers). See [`docs/project/MATRIX.md`](docs/project/MATRIX.md) for full parity details.
+All clients talk to the same HTTP/JSON contract in [`spec/openapi/aya-v1.yaml`](spec/openapi/aya-v1.yaml) (235 paths / 412 operations; 424 Slim 4 route handlers). See [`docs/project/MATRIX.md`](docs/project/MATRIX.md) for full parity details.
 
 ### Running Live in Production Today
 

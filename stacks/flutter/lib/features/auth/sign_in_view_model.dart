@@ -2,6 +2,8 @@ import 'package:stacked/stacked.dart';
 
 import '../../core/auth/auth_api.dart';
 import '../../core/auth/auth_failure.dart';
+import '../../core/auth/http_auth_api.dart';
+import '../../core/auth/mock_auth_api.dart';
 import '../../core/diagnostics/diagnostics.dart';
 
 class SignInViewModel extends BaseViewModel {
@@ -23,7 +25,11 @@ class SignInViewModel extends BaseViewModel {
     notifyListeners();
   }
 
-  Future<bool> signIn(String identifier, String password) async {
+  Future<bool> signIn(
+    String identifier,
+    String password, {
+    bool viaSamplePicker = false,
+  }) async {
     errorMessage = null;
     isBlockedFailure = false;
     blockedMessage = null;
@@ -31,6 +37,12 @@ class SignInViewModel extends BaseViewModel {
     setBusy(true);
     try {
       await _authApi.signIn(identifier: identifier.trim(), password: password);
+      final api = _authApi;
+      if (api is HttpAuthApi) {
+        api.setSamplePersona(viaSamplePicker);
+      } else if (api is MockAuthApi) {
+        api.setSamplePersona(viaSamplePicker);
+      }
       _diagnostics.record(DiagnosticEvent.authSignInSucceeded);
       return true;
     } on AuthFailure catch (err) {
