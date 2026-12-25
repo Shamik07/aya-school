@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature
+        android:glEsVersion="0x00020000"
+        android:required="true" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Camera for document/answer photo capture -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+    <!--
+         The following two permissions are not required to use
+         Google Maps Android API v2, but are recommended.
+    -->
+    <uses-permission
+        android:name="android.permission.ACCESS_COARSE_LOCATION"
+        tools:node="merge" />
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        tools:node="merge" /> <!-- OpenGL ES Version 2 that required for Google Maps Android API -->
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="upi" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".tools.MyApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/MainTheme"
+        tools:replace="android:supportsRtl,android:allowBackup,icon,label"
+        tools:targetApi="n" >
+        <activity android:name=".ui.activity.VideoCallActivity" >
+        </activity>
+        <activity android:name=".ui.activity.VideoCallHandlerActivity" />
+        <activity android:name=".ui.activity.MeetActivity" />
+        <activity android:name=".ui.activity.single.AttendanceWandActivity" />
+        <activity android:name=".ui.activity.single.AnswerImageEditorActivity" />
+        <activity
+            android:name="com.google.firebase.auth.internal.FederatedSignInActivity"
+            android:launchMode="standard"
+            tools:replace="android:launchMode" />
+        <!--
+             The API key for Google Maps-based APIs is defined as a string resource.
+             (See the file "res/values/google_maps_api.xml").
+             Note that the API key is linked to the encryption key used to sign the APK.
+             You need a different API key for each encryption key, including the release key that is used to
+             sign the APK for publishing.
+             You can define the keys for the debug and release targets in src/debug/ and src/release/.
+        -->
+        <!--  -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="@string/google_maps_key" />
+
+        <activity
+            android:name=".tools.MapsActivity"
+            android:label="@string/title_activity_maps" />
+        <activity android:name=".ui.activity.YoutubeActivity" /> <!-- Firebase Notification Defaults -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/aayaa_notification_logo_white" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/MainColorPrimary" /> <!-- Configuration for Google Maps Android API -->
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+        <activity
+            android:name=".MainActivity"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".ui.activity.start.LoginActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.activity.start.AccountLoadingActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:label="@string/title_activity_account_loading"
+            android:screenOrientation="portrait"
+            android:theme="@style/FullscreenTheme" />
+
+        <service
+            android:name=".service.MyFirebaseMessagingService"
+            android:exported="false" >
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <service android:name=".tools.GpsService" />
+
+        <activity android:name=".ui.activity.start.AccountSelectionActivity" />
+        <activity
+            android:name=".ui.activity.start.UserBlockedActivity"
+            android:label="@string/title_activity_user_blocked"
+            android:parentActivityName=".ui.activity.start.LoginActivity"
+            android:theme="@style/MainTheme" />
+        <activity
+            android:name=".ui.activity.start.SystemDownActivity"
+            android:label="@string/title_activity_system_down"
+            android:parentActivityName=".ui.activity.start.LoginActivity"
+            android:theme="@style/MainTheme" />
+        <activity android:name=".ui.activity.viewpager.LibraryActivity" />
+        <activity android:name=".ui.activity.NewsReadActivity" />
+        <activity
+            android:name=".ui.activity.start.SplashActivity"
+            android:noHistory="true"
+            android:exported="true"
+            android:screenOrientation="portrait" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.activity.start.AayaaSplashActivity"
+            android:screenOrientation="portrait" />
+        <activity android:name=".ui.activity.WebActivity" />
+        <activity
+            android:name=".ui.activity.start.SettingsActivity"
+            android:label="@string/title_activity_settings"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ui.activity.viewpager.SchoolActivity"
+            android:label="@string/title_activity_school"
+            android:theme="@style/MainTheme" />
+        <activity
+            android:name=".ui.activity.viewpager.ClubActivity"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ui.activity.list.StudentParentsListActivity"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ui.activity.single.MedicalEmergencyDetailsActivity"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ui.activity.CouncilorActivity"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ui.activity.list.HelpActivity"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ui.activity.viewpager.NoticeActivity"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ui.activity.SupervisorActivity"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ui.activity.StudentActivity"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ui.activity.LocateMyChildActivity"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ui.activity.LocateStudentActivity"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ui.activity.list.EnquiriesMyActivity"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ui.activity.single.FeedbackGiveActivity"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ui.activity.single.FilterActivity"
+            android:parentActivityName=".MainActivity" />
+        <activity android:name=".ui.activity.UserProfileViewActivity" />
+        <activity android:name=".ui.activity.GuestResultActivity" />
+        <activity android:name=".ui.activity.chat.DiscussCommentsChatActivity" />
+        <activity android:name=".ui.activity.chat.VacanciesChatActivity" />
+        <activity android:name=".ui.activity.chat.NewsChatActivity" />
+        <activity android:name=".ui.activity.chat.ChatActivity" />
+        <activity android:name=".ui.activity.chat.FeedbackChatActivity" />
+        <activity android:name=".ui.activity.chat.ClientShamikChatActivity" />
+        <activity android:name=".ui.activity.chat.PlanChatActivity" />
+        <activity android:name=".ui.activity.chat.AssignChatActivity" />
+        <activity android:name=".ui.activity.chat.EnquiryChatActivity" />
+        <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+        <activity android:name=".ui.activity.ImageCropResultActivity" />
+        <activity android:name=".ui.activity.SelfUserProfileActivity" />
+        <activity android:name=".ui.activity.list.FeedbackReceiveDoubtsActivity" />
+        <activity android:name=".ui.activity.list.social.discuss.DiscussListActivity" />
+        <activity android:name=".ui.activity.viewpager.MedicalEmergencyListActivity" />
+        <activity android:name=".ui.activity.list.social.ChatUsersListActivity" />
+        <activity android:name=".ui.activity.viewpager.LocateStudentListActivity" />
+        <activity android:name=".ui.activity.list.social.NewsYourArticlesActivity" />
+        <activity android:name=".ui.activity.desk.AssignmentViewStudentSubmissionActivity" />
+        <activity
+            android:name=".ui.activity.YoutubeVideoActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:label="@string/title_activity_youtube_player"
+            android:screenOrientation="landscape"
+            android:theme="@style/FullscreenTheme" />
+        <activity android:name=".ui.activity.list.attendance.AttendanceDailyStudentsListActivity" />
+        <activity android:name=".ui.activity.list.lessonPlanReview.LessonPlanListActivity" />
+        <activity android:name=".ui.activity.list.lessonPlanReview.LessonPlanReviewChapterListActivity" />
+        <activity
+            android:name=".ui.activity.start.UpdateCheckActivity"
+            android:label="@string/title_activity_update_check" />
+        <activity android:name=".ui.activity.DashboardActivity" />
+        <activity android:name=".ui.activity.viewpager.TimetableActivity" />
+        <activity android:name=".ui.activity.viewpager.HolidaysActivity" />
+        <activity android:name=".ui.activity.ContributeActivity" />
+        <activity android:name=".ui.activity.list.ClientShamikActivity" />
+        <activity android:name=".ui.activity.viewpager.ExamSectionActivity" />
+        <activity android:name=".ui.activity.viewpager.FeesActivity" />
+        <activity android:name=".ui.activity.list.SelectActivity" />
+        <activity android:name=".ui.activity.viewpager.VacanciesActivity" />
+        <activity android:name=".ui.activity.createEditView.timetable.CreateEditViewTimetableDailyActivity" />
+        <activity android:name=".ui.activity.createEditView.CreateEditViewHolidayActivity" />
+        <activity android:name=".ui.activity.createEditView.schoolStructure.CreateEditViewClassActivity" />
+        <activity android:name=".ui.activity.createEditView.schoolStructure.CreateEditViewDivisionActivity" />
+        <activity android:name=".ui.activity.createEditView.CreateEditViewNoticeActivity" />
+        <activity android:name=".ui.activity.createEditView.CreateEditViewJobPostingActivity" />
+        <activity android:name=".ui.activity.createEditView.fees.CreateEditViewFeeActivity" />
+        <activity android:name=".ui.activity.viewpager.TimetableUpcomingTemplateActivity" />
+        <activity android:name=".ui.activity.createEditView.CreateEditViewEnquiryActivity" />
+        <activity android:name=".ui.activity.CollectFeeActivity" />
+        <activity android:name=".ui.activity.createEditView.examSection.exam.CreateEditViewExamActivity" />
+        <activity android:name=".ui.activity.createEditView.examSection.result.CreateEditViewExamResultStudentActivity" />
+        <activity android:name=".ui.activity.createEditView.CreateEditClientShamikActivity" />
+        <activity android:name=".ui.activity.viewpager.SocialActivity" />
+        <activity
+            android:name=".ui.activity.start.OtpActivity"
+            android:label="@string/title_activity_otp"
+            android:theme="@style/MainTheme" />
+        <activity android:name=".ui.activity.createEditView.social.news.CreateEditViewNewsActivity" />
+        <activity android:name=".ui.activity.start.OtpUserApprovalActivity" />
+        <activity android:name=".ui.activity.QuizActivity" />
+        <activity
+            android:name=".ui.activity.start.AccountSchoolSelectionActivity"
+            android:label="@string/title_activity_account_school_selection"
+            android:parentActivityName=".ui.activity.start.LoginActivity"
+            android:theme="@style/MainTheme" />
+        <activity
+            android:name=".ui.activity.start.AccountStudentSelectionActivity"
+            android:label="@string/title_activity_account_student_selection"
+            android:parentActivityName=".ui.activity.start.AccountSelectionActivity"
+            android:theme="@style/MainTheme" />
+        <activity android:name=".ui.activity.viewpager.ManageUsers" />
+        <activity android:name=".ui.activity.viewpager.AppStructureActivity" />
+        <activity android:name=".ui.activity.viewpager.ManageContentActivity" />
+        <activity android:name=".ui.activity.viewpager.ManageSubscriptions" />
+        <activity android:name=".ui.activity.viewpager.ClientRequests" />
+        <activity android:name=".ui.activity.viewpager.ManageSchools" />
+        <activity android:name=".ui.activity.viewpager.ManageVacancies" />
+        <activity android:name=".ui.activity.viewpager.ReviewDiscuss" />
+        <activity android:name=".ui.activity.createEditView.manageUsers.CreateEditViewManageUsersUsersActivity" />
+        <activity android:name=".ui.activity.createEditView.manageUsers.CreateEditViewManageUsersPrimeUserActivity" />
+        <activity android:name=".ui.activity.createEditView.manageUsers.CreateEditViewManageUsersStudentActivity" />
+        <activity android:name=".ui.activity.createEditView.manageUsers.CreateEditViewManageUsersTeacherActivity" />
+        <activity android:name=".ui.activity.createEditView.manageUsers.CreateEditViewManageUsersGuardianActivity" />
+        <activity android:name=".ui.activity.createEditView.manageUsers.CreateEditViewManageUsersStaffActivity" />
+        <activity android:name=".ui.activity.createEditView.manageUsers.CreateEditViewManageUsersPrincipalActivity" />
+        <activity android:name=".ui.activity.createEditView.manageUsers.CreateEditViewManageUsersExStudentActivity" />
+        <activity android:name=".ui.activity.createEditView.manageUsers.CreateEditViewManageUsersSchoolAdminActivity" />
+        <activity android:name=".ui.activity.createEditView.manageUsers.CreateEditViewManageUsersTrusteeActivity" />
+        <activity android:name=".ui.activity.createEditView.manageUsers.CreateEditViewManageUsersMainActivity" />
+        <activity android:name=".ui.activity.createEditView.appStructure.CreateEditAppStructureStreamActivity" />
+        <activity android:name=".ui.activity.createEditView.appStructure.CreateEditAppStructureCoursesActivity" />
+        <activity android:name=".ui.activity.createEditView.appStructure.CreateEditAppStructureCourseYearActivity" />
+        <activity android:name=".ui.activity.createEditView.appStructure.CreateEditAppStructureCourseSemActivity" />
+        <activity android:name=".ui.activity.createEditView.appStructure.CreateEditAppStructureCourseUnitActivity" />
+        <activity android:name=".ui.activity.createEditView.appStructure.CreateEditAppStructureSubjectActivity" />
+        <activity android:name=".ui.activity.createEditView.appStructure.CreateEditAppStructureChaptersActivity" />
+        <activity android:name=".ui.activity.createEditView.manageContent.CreateEditViewManageContentVideosActivity" />
+        <activity android:name=".ui.activity.createEditView.manageContent.CreateEditViewManageContentAppsActivity" />
+        <activity android:name=".ui.activity.createEditView.manageContent.CreateEditViewManageContentGamesActivity" />
+        <activity android:name=".ui.activity.createEditView.manageContent.CreateEditViewManageContentBooksActivity" />
+        <activity android:name=".ui.activity.createEditView.manageContent.CreateEditViewManageContentQuizActivity" />
+        <activity android:name=".ui.activity.createEditView.manageContent.CreateEditViewManageContentGifCategoriesActivity" />
+        <activity android:name=".ui.activity.createEditView.manageContent.CreateEditViewManageContentGifActivity" />
+        <activity android:name=".ui.activity.createEditView.manageSubscriptions.CreateEditManageSubscriptionsClientActivity" />
+        <activity android:name=".ui.activity.createEditView.manageSubscriptions.CreateEditManageSubscriptionsBillActivity" />
+        <activity android:name=".ui.activity.createEditView.manageSubscriptions.CreateEditManageSubscriptionsPlanActivity" />
+        <activity android:name=".ui.activity.createEditView.manageSchools.CreateEditViewManageSchoolsGuestSchoolActivity" />
+        <activity android:name=".ui.activity.createEditView.manageSchools.CreateEditViewManageSchoolsPrimeSchoolActivity" />
+        <activity android:name=".ui.activity.ApiLogViewActivity" />
+        <activity android:name=".ui.activity.viewpager.DeskActivity" />
+        <activity android:name=".ui.activity.list.quiz.QuizLeaderBoardActivity" />
+        <activity android:name=".ui.activity.list.quiz.QuizChapterListActivity" />
+        <activity android:name=".ui.activity.ReviewActivity" />
+        <activity android:name=".ui.activity.ReviewSubjectFavoritesActivity" />
+        <activity android:name=".ui.activity.createEditView.desk.CreateEditViewAchievementActivity" />
+        <activity android:name=".ui.activity.viewpager.EventActivity" />
+        <activity android:name=".ui.activity.MakeFeePaymentActivity" />
+        <activity android:name=".ui.activity.viewpager.ApplicationsActivity" />
+        <activity android:name=".ui.activity.createEditView.applications.CreateEditApplicationBioActivity" />
+        <activity android:name=".ui.activity.createEditView.applications.CreateEditApplicationResumeActivity" />
+        <activity android:name=".ui.activity.createEditView.applications.CreateEditApplicationSubject" />
+        <activity android:name=".ui.activity.createEditView.CreateEditGuestTeacherReviewActivity" />
+        <activity android:name=".tools.xintro.activities.XintroActivity" />
+        <activity android:name=".ui.activity.createEditView.guestSchool.CreateEditViewGuestSchoolHomeActivity" />
+        <activity android:name=".ui.activity.createEditView.guestSchool.CreateEditViewGuestSchoolFounderActivity" />
+        <activity android:name=".ui.activity.createEditView.guestSchool.CreateEditViewGuestSchoolPrincipalActivity" />
+        <activity android:name=".ui.activity.createEditView.guestSchool.CreateEditViewGuestSchoolTeacherActivity" />
+        <activity android:name=".ui.activity.createEditView.guestSchool.CreateEditViewGuestSchoolStaffActivity" />
+        <activity android:name=".ui.activity.createEditView.guestSchool.CreateEditViewGuestSchoolAlumniActivity" />
+        <activity android:name=".ui.activity.createEditView.guestSchool.CreateEditViewGuestSchoolCoursesOfferedActivity" />
+        <activity android:name=".ui.activity.createEditView.guestSchool.CreateEditViewGuestSchoolContactPageActivity" />
+        <activity android:name=".ui.activity.viewpager.CandidateProfileActivity" />
+        <activity android:name=".ui.activity.createEditView.schoolStructure.CreateEditViewSchoolBusActivity" />
+        <activity android:name=".ui.activity.createEditView.schoolStructure.CreateEditViewSchoolBusDriverActivity" />
+        <activity android:name=".ui.activity.createEditView.timetable.CreateEditViewTimetableTemplateActivity" />
+        <activity android:name=".ui.activity.createEditView.examSection.exam.CreateEditViewExamMainActivity" />
+        <activity android:name=".ui.activity.createEditView.examSection.exam.CreateEditViewExamPractice" />
+        <activity android:name=".ui.activity.createEditView.social.club.CreateEditViewClubActivity" />
+        <activity android:name=".ui.activity.createEditView.social.event.CreateEditViewEventActivity" />
+        <activity android:name=".ui.activity.createEditView.social.club.CreateEditViewClubImageActivity" />
+        <activity android:name=".ui.activity.createEditView.social.event.CreateEditViewEventImageActivity" />
+        <activity android:name=".ui.activity.createEditView.social.event.CreateEditViewEventItineraryActivity" />
+        <activity android:name=".ui.activity.createEditView.guestSchool.CreateEditViewGuestSchoolGalleryImageActivity" />
+        <activity android:name=".ui.activity.createEditView.desk.CreateEditViewAssignmentActivity" />
+        <activity android:name=".ui.activity.createEditView.desk.CreateEditViewSessionActivity" />
+        <activity android:name=".ui.activity.createEditView.lessonPlan.CreateEditViewLessonPlanActivity" />
+        <activity android:name=".ui.activity.createEditView.schoolStructure.CreateEditViewClassroomActivity" />
+        <activity android:name=".ui.activity.createEditView.manageContent.CreateEditViewManageContentReview" />
+        <activity android:name=".ui.activity.viewpager.SchoolStructureActivity" />
+        <activity android:name=".ui.activity.viewpager.SchoolUsersActivity" />
+        <activity android:name=".ui.activity.list.DivisionMonitorsListActivity" />
+        <activity android:name=".ui.activity.list.StudentSubjectsListActivity" />
+        <activity android:name=".ui.activity.list.teacher.TeacherClassesListActivity" />
+        <activity android:name=".ui.activity.list.teacher.TeacherDivisionSubjectsListActivity" />
+        <activity android:name=".ui.activity.list.teacher.TeacherSubjectsListActivity" />
+        <activity android:name=".ui.activity.list.EmployeeSubordinatesListActivity" />
+        <activity android:name=".ui.activity.list.examSection.ExamPracticeListOfChaptersActivity" />
+        <activity android:name=".ui.activity.createEditView.examSection.CreateEditViewExamCoachNotificationActivity" />
+        <activity android:name=".ui.activity.viewpager.AttendanceActivity" />
+        <activity android:name=".ui.activity.list.attendance.AttendanceDailyEmployeesListActivity" />
+        <activity android:name=".ui.activity.list.attendance.AttendancePeriodStudentsListActivity" />
+        <activity android:name=".ui.activity.list.attendance.AttendanceHourlyEmployeesListActivity" />
+        <activity android:name=".ui.activity.list.examSection.ExamResultListOfStudentsActivity" />
+        <activity android:name=".ui.activity.list.examSection.ExamMainResultListOfStudentsActivity" />
+        <activity android:name=".ui.activity.viewpager.EnquiriesActivity" />
+        <activity android:name=".ui.activity.createEditView.fees.CreateEditViewFeeCourseYearlyActivity" />
+        <activity android:name=".ui.activity.viewpager.BillingActivity" />
+        <activity android:name=".ui.activity.viewpager.FinancesActivity" />
+        <activity android:name=".ui.activity.viewpager.EvaluateActivity" />
+        <activity android:name=".ui.activity.viewpager.WorkflowActivity" />
+        <activity android:name=".ui.activity.createEditView.teacher.CreateTeacherClassActivity" />
+        <activity android:name=".ui.activity.createEditView.teacher.CreateTeacherDivisionSubjectActivity" />
+        <activity android:name=".ui.activity.createEditView.teacher.CreateTeacherSubjectActivity" />
+        <activity android:name=".ui.activity.createEditView.CreateEmployeeSubordinateActivity" />
+        <activity android:name=".ui.activity.createEditView.social.CreateEditViewChatActivity" />
+        <activity android:name=".ui.activity.start.CouldNotReachServerErrorActivity" />
+        <activity android:name=".ui.activity.list.AssignmentListOfStudentsActivity" />
+        <activity android:name=".ui.activity.list.examSection.ExamPracticeResultListOfStudentsActivity" />
+        <activity android:name=".ui.activity.list.examSection.ExamPracticeListOfStudentAnswersActivity" />
+        <activity android:name=".ui.activity.list.RequestsMyListActivity" />
+        <activity android:name=".ui.activity.createEditView.CreateEditViewRequestActivity" />
+        <activity android:name=".ui.activity.createEditView.social.news.CreateEditViewNewsPageActivity" />
+        <activity android:name=".ui.activity.createEditView.work.CreateEditViewAssignActivity" />
+        <activity android:name=".ui.activity.createEditView.work.CreateEditViewPlanActivity" />
+        <activity
+            android:name=".ui.activity.list.work.AssignPlanPeopleListActivity"
+            android:label="@string/title_activity_plan_people_list"
+            android:theme="@style/MainTheme" />
+        <activity android:name=".ui.activity.list.work.AssignPlanStepsListActivity" />
+        <activity android:name=".ui.activity.createEditView.work.CreateEditViewAssignStepActivity" />
+        <activity android:name=".ui.activity.createEditView.work.CreateEditViewPlanStepActivity" />
+        <activity android:name=".ui.activity.createEditView.social.CreateEditViewDiscussActivity" />
+        <activity android:name=".ui.activity.createEditView.examSection.result.CreateEditViewMainExamResultStudentActivity" />
+        <activity android:name=".ui.activity.list.examSection.ExamCoachEvaluateListOfStudentsActivity" />
+        <activity android:name=".ui.activity.list.examSection.ExamCoachExamListOfNotificationsActivity" />
+        <activity android:name=".ui.activity.chat.ClubChatActivity" />
+        <activity android:name=".ui.activity.chat.EventChatActivity" />
+        <activity android:name=".ui.activity.list.lessonPlanReview.LessonPlanPagesListActivity" />
+        <activity android:name=".ui.activity.createEditView.lessonPlan.CreateEditViewLessonPlanPageActivity" />
+        <activity android:name=".ui.activity.single.AssignmentViewActivity" />
+        <activity android:name=".ui.activity.createEditView.examSection.result.CreateEditViewExamPracticeResultStudentActivity" />
+        <activity android:name=".ui.activity.viewpager.EvaluateDetailsActivity" />
+        <activity android:name=".ui.activity.list.social.NewsPagesListActivity" />
+        <activity android:name=".ui.activity.list.social.NewsReviewArticlesActivity" />
+        <activity android:name=".ui.activity.list.social.NewsFavArticlesActivity" />
+        <activity android:name=".ui.activity.single.MedicalEmergencyStudentDetailsActivity" />
+        <activity android:name=".ui.activity.list.FeeListOfStudentsActivity" />
+        <activity android:name=".ui.activity.list.examSection.ExamMainListOfExamsActivity" />
+        <activity android:name=".ui.activity.createEditView.schoolStructure.CreateDivisionMonitorStudentActivity" />
+        <activity android:name=".ui.activity.viewpager.AssignmentSubmissionActivity" />
+        <activity android:name=".ui.activity.MakePaymentActivity" />
+        <activity android:name=".ui.activity.createEditView.guestSchool.CreateEditViewGuestSchoolReviewActivity" />
+        <activity android:name=".ui.activity.list.social.discuss.DiscussFavActivity" />
+        <activity android:name=".ui.activity.list.social.discuss.DiscussMyActivity" />
+        <activity android:name=".ui.activity.list.SchoolBusStudentsListActivity" />
+        <activity android:name=".ui.activity.list.EmployeePerformanceReviewsListActivity" />
+        <activity android:name=".ui.activity.createEditView.CreateEditViewEmployeePerformanceReviewActivity" />
+        <activity android:name=".ui.activity.viewpager.ApiActivity" />
+        <activity android:name=".ui.activity.list.NoticesMyActivity" />
+        <activity android:name=".ui.activity.createEditView.CreateEditViewHelpActivity" />
+        <activity android:name=".ui.activity.chat.SessionChatActivity" />
+        <activity android:name=".ui.activity.createEditView.conversation.CreateEditViewConversationGameActivity" />
+        <activity android:name=".ui.activity.viewpager.ConversationGameActivity" />
+        <activity android:name=".ui.activity.list.ConversationMyGamesActivity" />
+        <activity android:name=".ui.activity.createEditView.conversation.CreateEditViewConversationGameQuestionActivity" />
+        <activity android:name=".ui.activity.list.TeacherListOfMyVideosActivity" />
+        <activity android:name=".ui.activity.createEditView.alumniManagement.CreateEditViewExStudentDivisionActivity" />
+        <activity android:name=".ui.activity.createEditView.alumniManagement.CreateEditViewExStudentClassActivity" />
+        <activity android:name=".ui.activity.viewpager.AlumniManagementActivity" />
+        <activity android:name=".ui.activity.createEditView.alumniManagement.CreateEditViewExStudentApplicationActivity" />
+        <activity android:name=".ui.activity.single.BaseActivity" />
+        <activity android:name=".ui.activity.desk.ExamPracticeQuestionSolutionPaperActivity" />
+        <activity android:name=".ui.activity.list.examSection.ExamPracticeListOfMyExamsActivity" />
+        <activity android:name=".ui.activity.list.attendance.AttendanceDefaulterStudentsListActivity" />
+        <activity android:name=".ui.activity.viewpager.SessionPlannerActivity" />
+        <activity android:name=".ui.activity.list.SetStudentSubjectEvaluationActivity" />
+        <activity android:name=".ui.activity.list.quiz.PopQuizLeaderBoardActivity" />
+        <activity android:name=".ui.activity.list.finances.SalaryListActivity" />
+        <activity android:name=".ui.activity.createEditView.finances.CreateEditViewSalaryActivity" />
+        <activity android:name=".ui.activity.list.finances.CashFlowMonthlyListActivity" />
+        <activity android:name=".ui.activity.createEditView.finances.CreateEditViewCashFlowActivity" />
+        <activity android:name=".ui.activity.createEditView.UpdateEditViewSchoolActivity" />
+        <activity android:name=".ui.activity.MainKidsActivity" />
+        <activity android:name=".ui.activity.list.kids.KidsLibraryActivity" />
+        <activity android:name=".ui.activity.list.kids.KidsFriendsTeachersActivity" />
+        <activity android:name=".ui.activity.list.kids.KidsAchievementsActivity" />
+        <activity android:name=".ui.activity.list.kids.KidsPhotosActivity" />
+        <activity android:name=".ui.activity.createEditView.schoolStructure.CreateEditViewDivisionImageActivity" />
+        <activity android:name=".ui.activity.createEditView.manageSubscriptions.CreateEditViewClientNoteActivity" />
+        <activity android:name=".ui.activity.list.ClientNotesActivity" />
+        <activity android:name=".ui.activity.list.CoursesListOfferedBySchoolActivity" />
+        <activity android:name=".ui.activity.list.examSection.QuestionBankListActivity" />
+        <activity android:name=".ui.activity.createEditView.examSection.questionBank.CreateEditViewQuestionBankQuestionActivity" />
+        <activity android:name=".ui.activity.createEditView.examSection.questionBank.CreateEditViewQuestionPaperSectionActivity" />
+        <activity android:name=".ui.activity.createEditView.examSection.questionBank.CreateEditViewQuestionPaperActivity" />
+        <activity android:name=".ui.activity.viewpager.QuestionPaperGenerateActivity" />
+        <activity android:name=".ui.activity.createEditView.UpdateViewStudentGoalActivity" />
+        <activity android:name=".ui.activity.createEditView.manageUsers.CreateEditViewStudentEmployeeDocumentActivity" />
+        <activity android:name=".ui.activity.list.EmployeeStudentDocumentsListActivity" />
+    </application>
+
+</manifest>

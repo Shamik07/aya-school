@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single"
+        android:id="@+id/group_quick_features_1">
+
+        <item
+            android:id="@+id/home"
+            android:checked="false"
+            android:icon="@drawable/ic_home_grey_800_24dp"
+            android:title="@string/navigation_drawer_home" />
+
+        <item
+            android:id="@+id/social"
+            android:checked="false"
+            android:icon="@drawable/ic_group_grey_800_24dp"
+            android:title="@string/navigation_drawer_social" />
+
+        <item
+            android:id="@+id/work"
+            android:checked="false"
+            android:icon="@drawable/ic_work_grey_800_24dp"
+            android:title="@string/navigation_drawer_work" />
+
+        <item
+            android:id="@+id/notifications"
+            android:checked="false"
+            android:icon="@drawable/ic_notifications_grey_800_24dp"
+            android:title="@string/navigation_drawer_notifications" />
+
+        <item
+            android:id="@+id/manage_hr"
+            android:checked="false"
+            android:icon="@drawable/ic_chrome_reader_mode_grey_800_24dp"
+            android:title="@string/navigation_drawer_manage_hr" />
+
+    </group>
+
+    <group android:checkableBehavior="all"
+        android:id="@+id/group_quick_features_2">
+
+        <item
+            android:id="@+id/assign"
+            android:checked="false"
+            android:icon="@drawable/ic_assign_grey_800_24dp"
+            android:title="@string/navigation_drawer_assign" />
+
+        <item
+            android:id="@+id/contacts"
+            android:checked="false"
+            android:icon="@drawable/ic_contacts_grey_800_24dp"
+            android:title="@string/navigation_drawer_contacts" />
+
+        <item
+            android:id="@+id/news"
+            android:checked="false"
+            android:icon="@drawable/ic_news_grey_800_24dp"
+            android:title="@string/navigation_drawer_news" />
+
+        <item
+            android:id="@+id/chat"
+            android:checked="false"
+            android:icon="@drawable/ic_chat_grey_800_24dp"
+            android:title="@string/navigation_drawer_chat" />
+
+        <item
+            android:id="@+id/discuss"
+            android:checked="false"
+            android:icon="@drawable/ic_discuss_grey_800_24dp"
+            android:title="@string/navigation_drawer_discuss" />
+
+        <item
+            android:id="@+id/events"
+            android:checked="false"
+            android:icon="@drawable/ic_event_grey_800_24dp"
+            android:title="@string/navigation_drawer_events" />
+
+    </group>
+
+    <group android:checkableBehavior="all"
+        android:id="@+id/group_quick_access">
+
+        <item
+            android:id="@+id/school"
+            android:checked="false"
+            android:icon="@drawable/ic_school_grey_800_24dp"
+            android:title="@string/navigation_drawer_school" />
+
+        <item
+            android:id="@+id/principal"
+            android:checked="false"
+            android:icon="@drawable/ic_principal_grey_800_24dp"
+            android:title="@string/navigation_drawer_principal" />
+
+        <item
+            android:id="@+id/supervisor"
+            android:checked="false"
+            android:icon="@drawable/ic_parent_grey_800_24dp"
+            android:title="@string/navigation_drawer_supervisor" />
+
+        <item
+            android:id="@+id/hr"
+            android:checked="false"
+            android:icon="@drawable/ic_hr_grey_800_24dp"
+            android:title="@string/navigation_drawer_hr" />
+
+        <item
+            android:id="@+id/settings"
+            android:checked="false"
+            android:icon="@drawable/ic_settings_grey_800_24dp"
+            android:title="@string/navigation_drawer_settings" />
+
+    </group>
+
+    <group android:checkableBehavior="all"
+        android:id="@+id/group_info">
+
+        <item
+            android:id="@+id/aayaa"
+            android:checked="false"
+            android:icon="@drawable/aayaa_notification_logo_grey"
+            android:title="@string/navigation_drawer_aayaa" />
+
+        <item
+            android:id="@+id/thinktek"
+            android:checked="false"
+            android:icon="@drawable/ic_nav_thinktek"
+            android:title="@string/navigation_drawer_thinktek" />
+
+        <item
+            android:id="@+id/help"
+            android:checked="false"
+            android:icon="@drawable/ic_help_grey_800_24dp"
+            android:title="@string/navigation_drawer_help" />
+
+        <item
+            android:id="@+id/switch_accounts"
+            android:checked="false"
+            android:icon="@drawable/ic_switch_account_grey_800_24dp"
+            android:title="@string/navigation_drawer_switch_account" />
+
+        <item
+            android:id="@+id/logout"
+            android:checked="false"
+            android:icon="@drawable/ic_logout_grey_800_24dp"
+            android:title="@string/navigation_drawer_logout" />
+
+        <item
+            android:id="@+id/exit"
+            android:checked="false"
+            android:icon="@drawable/ic_exit_to_app_grey_800_24dp"
+            android:title="@string/navigation_drawer_exit" />
+
+    </group>
+</menu>

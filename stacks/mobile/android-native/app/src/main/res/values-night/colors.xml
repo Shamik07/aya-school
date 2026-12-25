@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="colorDivide">#121212</color>
+
+    <!-- Aayaa School Blue EEFF41  C6DAFC  FFC107-->
+    <color name="MainColorPrimary">#4285F4</color>
+    <color name="MainColorPrimaryDark">#3264B7</color>
+    <color name="MainColorPrimaryLight">#C6DAFC</color>
+    <color name="MainColorAccent">#FFC107</color>
+    <color name="MainColorPrimaryTransparent">#DD4285F4</color>
+    <color name="MainColorTabsScroll">#4285F4</color>
+
+    <!-- Common Colors-->
+    <color name="ColorText">#FFFFFF</color>
+    <color name="ColorTextUnSelected">#f3f3f3</color>
+    <color name="ColorCardBackground">#424242</color>
+    <color name="ColorPrimaryText">#212121</color>
+    <color name="ColorSecondaryText">#727272</color>
+    <color name="ColorDivider">#B6B6B6</color>
+
+    <color name="ColorGreen">#00e676</color>
+    <color name="ColorRed">#ff5252</color>
+    <color name="ColorBlockedRed">#D32F2F</color>
+    <color name="ColorBackground">#303030</color>
+    <color name="ColorAltText">#f3f3f3</color>
+
+    <color name="ColorReverseText">#f3f3f3</color>
+
+    <!-- Student Male Cool Blue-->
+    <color name="StudentMaleColorPrimary">#1b2737</color>
+    <color name="StudentMaleColorPrimaryDark">#121a22</color>
+    <color name="StudentMaleColorPrimaryLight">#BBDEFB</color>
+    <color name="StudentMaleColorAccent">#FF5722</color>
+    <color name="StudentMaleColorPrimaryTransparent">#DD1b2737</color>
+    <color name="StudentMaleColorTabsScroll">#03A9F4</color>
+
+    <!-- Student Female Vanilla Pink-->
+    <color name="StudentFemaleColorPrimary">#C2185B</color>
+    <color name="StudentFemaleColorPrimaryDark">#880E4F</color>
+    <color name="StudentFemaleColorPrimaryLight">#F48FB1</color>
+    <color name="StudentFemaleColorAccent">#673AB7</color>
+    <color name="StudentFemaleColorPrimaryTransparent">#DDC2185B</color>
+    <color name="StudentFemaleColorTabsScroll">#e14d87</color>
+
+    <!-- Teacher Mystic Purple-->
+    <color name="TeacherColorPrimary">#512DA8</color>
+    <color name="TeacherColorPrimaryDark">#311B92</color>
+    <color name="TeacherColorPrimaryLight">#B39DDB</color>
+    <color name="TeacherColorAccent">#E040FB</color>
+    <color name="TeacherColorPrimaryTransparent">#DD512DA8</color>
+    <color name="TeacherColorTabsScroll">#673AB7</color>
+
+    <!-- Ex-Student Male Brown-->
+    <color name="ExStudentMaleColorPrimary">#5D4037</color>
+    <color name="ExStudentMaleColorPrimaryDark">#3E2723</color>
+    <color name="ExStudentMaleColorPrimaryLight">#BCAAA4</color>
+    <color name="ExStudentMaleColorAccent">#448AFF</color>
+    <color name="ExStudentMaleColorPrimaryTransparent">#DD5D4037</color>
+    <color name="ExStudentMaleColorTabsScroll">#795548</color>
+
+    <!-- Ex-Student Female Brown-->
+    <color name="ExStudentFemaleColorPrimary">#5D4037</color>
+    <color name="ExStudentFemaleColorPrimaryDark">#3E2723</color>
+    <color name="ExStudentFemaleColorPrimaryLight">#BCAAA4</color>
+    <color name="ExStudentFemaleColorAccent">#C2185B</color>
+    <color name="ExStudentFemaleColorPrimaryTransparent">#DD5D4037</color>
+    <color name="ExStudentFemaleColorTabsScroll">#795548</color>
+
+    <!-- Guest Grey-->
+    <color name="GuestColorPrimary">#607D8B</color>
+    <color name="GuestColorPrimaryDark">#455A64</color>
+    <color name="GuestColorPrimaryLight">#CFD8DC</color>
+    <color name="GuestColorAccent">#8BC34A</color>
+    <color name="GuestColorPrimaryTransparent">#DD607D8B</color>
+    <color name="GuestColorTabsScroll">#607D8B</color>
+
+    <!-- Staff Cyan-->
+    <color name="StaffColorPrimary">#00796B</color>
+    <color name="StaffColorPrimaryDark">#004D40</color>
+    <color name="StaffColorPrimaryLight">#80CBC4</color>
+    <color name="StaffColorAccent">#ffc107</color>
+    <color name="StaffColorPrimaryTransparent">#DD00796B</color>
+    <color name="StaffColorTabsScroll">#009688</color>
+
+    <!-- Parent Indigo-->
+    <color name="GuardianColorPrimary">#303F9F</color>
+    <color name="GuardianColorPrimaryDark">#1A237E</color>
+    <color name="GuardianColorPrimaryLight">#9FA8DA</color>
+    <color name="GuardianColorAccent">#448AFF</color>
+    <color name="GuardianColorPrimaryTransparent">#DD303F9F</color>
+    <color name="GuardianColorTabsScroll">#3F51B5</color>
+
+    <!-- Principal Elegant Black -->
+    <color name="PrincipalColorPrimary">#34495e</color>
+    <color name="PrincipalColorPrimaryDark">#2c3e50</color>
+    <color name="PrincipalColorPrimaryLight">#95a5a6</color>
+    <color name="PrincipalColorAccent">#43A047</color>
+    <color name="PrincipalColorPrimaryTransparent">#DD34495e</color>
+    <color name="PrincipalColorTabsScroll">#4CAF50</color>
+
+    <!-- SchoolAdmin Elegant Black -->
+    <color name="SchoolAdminColorPrimary">#231F20</color>
+    <color name="SchoolAdminColorPrimaryDark">#000000</color>
+    <color name="SchoolAdminColorPrimaryLight">#9E9E9E</color>
+    <color name="SchoolAdminColorAccent">#AD974F</color>
+    <color name="SchoolAdminColorPrimaryTransparent">#66000000</color>
+    <color name="SchoolAdminColorTabsScroll">#AD974F</color>
+
+    <color name="ColorMessageCountBackground">#7CB342</color>
+    <color name="ColorUserAvailable">#8BC34A</color>
+    <color name="ColorUserNotAvailable">#FFEB3B</color>
+
+    <color name="colorAverageMarks">#ffb74d</color>
+    <color name="colorLowestMarks">#f36c60</color>
+    <color name="colorHighestMarks">#42bd41</color>
+    <color name="colorPassingMarks">#a4b5b2</color>
+
+
+    <color name="ColorBasic">#ba68c8</color>
+    <color name="ColorConveyance">#6889ff</color>
+    <color name="ColorEducationalAllowance">#41bdaa</color>
+    <color name="ColorMedicalAllowance">#ff68e4</color>
+    <color name="ColorHouseRentAllowance">#42bd41</color>
+    <color name="ColorLTA">#f36c60</color>
+    <color name="ColorIncentives">#ffb74d</color>
+    <color name="ColorSpecialAllowance">#a4b5b2</color>
+
+    <color name="ColorProvidentFund">#2d374c</color>
+    <color name="ColorProfessionTax">#c54d57</color>
+    <color name="ColorIncomeTax">#5C6BC0</color>
+    <color name="ColorLeavesDeductions">#FF9900</color>
+    <color name="ColorBankLoan">#1A237E</color>
+
+    <color name="ColorAttendancePresent">#42bd41</color>
+    <color name="ColorAttendanceAbsent">#c54d57</color>
+
+    <color name="ColorAttendanceTransparentPresent">#dd42bd41</color>
+    <color name="ColorAttendanceTransparentAbsent">#ddc54d57</color>
+    <color name="ColorAttendanceTransparentNA">#dd000000</color>
+    <color name="ColorAttendanceTransparentLate">#ddf1c40f</color>
+    <color name="ColorAttendanceTransparentFuture">#dd424242</color>
+    <color name="ColorAttendanceTransparentPending">#dd673AB7</color>
+
+</resources>

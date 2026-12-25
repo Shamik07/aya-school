@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<in.thinktek.aayaa.tools.SquareLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ColorCardBackground"
+    android:id="@+id/square_layout_gif_emotions"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/image_view_gif_emotions"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:adjustViewBounds="true"
+        android:scaleType="centerCrop" />
+
+</in.thinktek.aayaa.tools.SquareLayout>

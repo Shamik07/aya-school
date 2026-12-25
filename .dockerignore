@@ -1,0 +1,116 @@
+# Root Docker build context exclusions (used by `docker build -f deploy/self-host/Dockerfile.gateway .`).
+# Keeps legacy archives, secrets, PII dumps, and unrelated stacks out of the Docker daemon context.
+# Note: BuildKit applies `.dockerignore` top-to-bottom (last match wins). Keep `legacy/`,
+# `Aya photos/`, and `.git/` near the bottom after all negations so BuildKit skips walking them.
+
+# Environment files, secrets, keys, signing & Firebase configs (anywhere in tree)
+**/.env
+**/.env.*
+!.env.example
+!deploy/self-host/.env.example
+*.pem
+**/*.pem
+*.ppk
+**/*.ppk
+*.jks
+**/*.jks
+*.keystore
+**/*.keystore
+*.cer
+**/*.cer
+*.key
+**/*.key
+*.p12
+**/*.p12
+*.pfx
+**/*.pfx
+**/keystore.properties
+**/local.properties
+**/google-services.json
+**/GoogleService-Info.plist
+**/*service-account*.json
+**/*firebase*export*.json
+**/*credentials*.json
+
+# Raw database exports, backups, certs & CSV rosters (anywhere in tree)
+**/*.dump
+**/*.sql.gz
+**/*.sql.bz2
+**/*.sql.zip
+**/Dump*.sql
+**/backup*.sql
+**/*backup*.sql
+**/*data.sql
+**/*Data.sql
+**/*student_list*.csv
+**/*guest_schools*.csv
+deploy/self-host/exports/
+deploy/self-host/certs/
+**/*.tar.gz
+**/*.sha256
+
+# PHP backend source/tests/vendor (gateway only copies stacks/backend/php/public)
+stacks/backend/php/src/
+stacks/backend/php/app/
+stacks/backend/php/tests/
+stacks/backend/php/vendor/
+stacks/backend/php/public/files/images/school/
+
+# Flutter source/tooling/native runners; keep stacks/flutter/build/web without parent-dir negation quirks
+stacks/flutter/.dart_tool/
+stacks/flutter/.fvm/
+stacks/flutter/lib/
+stacks/flutter/test/
+stacks/flutter/integration_test/
+stacks/flutter/android/
+stacks/flutter/ios/
+stacks/flutter/linux/
+stacks/flutter/macos/
+stacks/flutter/windows/
+stacks/flutter/web/
+stacks/flutter/packages/
+stacks/flutter/build/*
+!stacks/flutter/build/web
+
+# Generic caches, dependencies, IDE & mobile artifacts
+**/node_modules/
+**/.dart_tool/
+**/.fvm/
+**/.gradle/
+**/vendor/
+**/target/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.mypy_cache/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.DS_Store
+**/Thumbs.db
+**/.idea/
+**/.vscode/
+**/*.iml
+**/*.apk
+**/*.aab
+**/*.ipa
+**/*.tsbuildinfo
+/.dev/
+
+# Unrelated polyglot stacks, docs, marketing, CI, VCS, and read-only historical archives
+# (Placed AFTER all negations so BuildKit never walks these subtrees.)
+stacks/web/
+stacks/mobile/
+stacks/backend/rust/
+stacks/backend/fastapi/
+stacks/backend/go/
+stacks/db/
+docs/
+marketing/
+site/
+scripts/
+spec/
+.github/
+.githooks/
+.git/
+legacy/
+Aya photos/

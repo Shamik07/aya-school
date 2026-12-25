@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:layout_marginStart="12sp"
+    android:layout_marginLeft="12sp"
+    android:layout_marginTop="6sp"
+    android:layout_marginEnd="12sp"
+    android:layout_marginRight="12sp"
+    android:layout_marginBottom="6sp"
+    android:background="@color/ColorCardBackground"
+    app:cardCornerRadius="@dimen/card_radius"
+    app:cardElevation="2sp">
+
+    <LinearLayout
+        android:id="@+id/linear_layout_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/text_view_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="8dp"
+            android:ellipsize="marquee"
+            android:singleLine="true"
+            android:text="Subject title"
+            android:textAlignment="center"
+            android:textColor="@color/MainColorPrimary"
+            android:textSize="@dimen/list_item_main_title_text_size"
+            android:textStyle="bold" />
+
+        <RelativeLayout
+            android:id="@+id/relative_layout_image_main_teacher"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp">
+
+            <RelativeLayout
+                android:id="@+id/relative_layout_outer_circle_image_view_teacher"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_centerInParent="true"
+                android:visibility="gone">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/circle_image_view_pic_teacher"
+                    android:layout_width="@dimen/list_item_profile_image_circle_large"
+                    android:layout_height="@dimen/list_item_profile_image_circle_large"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:src="@mipmap/ic_app_main" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/relative_layout_inner_text_view_teacher"
+                android:layout_width="@dimen/list_item_text_view_circle_large_stroke"
+                android:layout_height="@dimen/list_item_text_view_circle_large_stroke"
+                android:layout_centerInParent="true"
+                android:layout_gravity="center"
+                android:background="@drawable/circle_primary_dark_color_teacher"
+                android:gravity="center"
+                android:visibility="visible">
+
+                <TextView
+                    android:id="@+id/text_view_abb_teacher"
+                    android:layout_width="@dimen/list_item_text_view_circle_large"
+                    android:layout_height="@dimen/list_item_text_view_circle_large"
+                    android:background="@drawable/circle_primary_color_teacher"
+                    android:gravity="center"
+                    android:text="SSC"
+                    android:textColor="@color/ColorText"
+                    android:textSize="@dimen/text_size_large"
+                    android:textStyle="bold"
+                    android:visibility="visible" />
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/text_view_object_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="4dp"
+            android:ellipsize="marquee"
+            android:singleLine="true"
+            android:text="Teacher name"
+            android:textAlignment="center"
+            android:textColor="@color/TeacherColorPrimary"
+            android:textSize="@dimen/list_item_title_text_size"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/linear_layout_number_of_lectures_attended"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:visibility="visible"
+            android:weightSum="5">
+
+            <TextView
+                android:id="@+id/text_view_number_of_lectures_attended_tag"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="3"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="Number of lectures attended"
+                android:textAlignment="center"
+                android:textColor="@color/ColorPrimaryText"
+                android:textSize="@dimen/list_item_heading_text_size" />
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2">
+
+                <TextView
+                    android:id="@+id/text_view_number_of_lectures_attended"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:background="@drawable/bg_bubble_chat_teacher"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="256"
+                    android:textAlignment="center"
+                    android:textColor="@color/ColorWhite"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/linear_layout_number_of_lectures_understood"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:visibility="visible"
+            android:weightSum="5">
+
+            <TextView
+                android:id="@+id/text_view_number_of_lectures_understood_tag"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="3"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="Number of lectures understood"
+                android:textAlignment="center"
+                android:textColor="@color/ColorPrimaryText"
+                android:textSize="@dimen/list_item_heading_text_size" />
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2">
+
+                <TextView
+                    android:id="@+id/text_view_number_of_lectures_understood"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:background="@drawable/bg_bubble_chat_male_student"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="192"
+                    android:textAlignment="center"
+                    android:textColor="@color/ColorWhite"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/linear_layout_student_doubts_asked"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:visibility="visible"
+            android:weightSum="5">
+
+            <TextView
+                android:id="@+id/text_view_student_doubts_asked_tag"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="2"
+                android:text="Number of doubts asked by student"
+                android:textAlignment="center"
+                android:textColor="@color/ColorPrimaryText"
+                android:textSize="@dimen/list_item_heading_text_size" />
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2">
+
+                <TextView
+                    android:id="@+id/text_view_student_doubts_asked"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_bubble_chat_male_student"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="92"
+                    android:textAlignment="center"
+                    android:textColor="@color/ColorWhite"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/linear_layout_division_doubts_asked"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:visibility="visible"
+            android:weightSum="5">
+
+            <TextView
+                android:id="@+id/text_view_division_doubts_asked_tag"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="3"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="2"
+                android:text="Number of doubts asked by division"
+                android:textAlignment="center"
+                android:textColor="@color/ColorPrimaryText"
+                android:textSize="@dimen/list_item_heading_text_size" />
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2">
+
+                <TextView
+                    android:id="@+id/text_view_division_doubts_asked"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_bubble_chat_school_admin"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="874"
+                    android:textAlignment="center"
+                    android:textColor="@color/ColorWhite"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/text_view_feedback_doubt_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="2"
+            android:text="Student has asked 84% of division's doubts"
+            android:textAlignment="center"
+            android:textColor="@color/ColorPrimaryText"
+            android:textSize="@dimen/list_item_heading_text_size" />
+
+        <RelativeLayout
+            android:id="@+id/relative_layout_result_charts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/frame_main"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_gravity="center_vertical"
+                android:gravity="center">
+
+                <com.txusballesteros.widgets.FitChart
+                    android:id="@+id/chart_lowest"
+                    style="@style/chart_style_2"
+                    android:layout_gravity="center"
+
+                    app:strokeSize="10dp" />
+
+                <com.txusballesteros.widgets.FitChart
+                    android:id="@+id/chart_student"
+                    style="@style/chart_style_3"
+                    android:layout_gravity="center"
+
+                    app:strokeSize="10dp" />
+
+                <com.txusballesteros.widgets.FitChart
+                    android:id="@+id/chart_average"
+                    style="@style/chart_style_4"
+                    android:layout_gravity="center"
+
+                    app:strokeSize="10dp" />
+
+                <com.txusballesteros.widgets.FitChart
+                    android:id="@+id/chart_highest"
+                    style="@style/chart_style_5"
+                    android:layout_gravity="center"
+
+                    app:strokeSize="10dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_view_highest"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxWidth="200dp"
+                        android:text="Highest - 95 %"
+                        android:textColor="@color/colorHighestMarks"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/text_view_average"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxWidth="200dp"
+                        android:text="Average -  85 %"
+                        android:textColor="@color/colorAverageMarks"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/text_view_student"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxWidth="200dp"
+                        android:text="Student - 55 %"
+                        android:textColor="@color/StudentMaleColorPrimary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/text_view_lowest"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:maxWidth="200dp"
+                        android:text="Lowest - 35 %"
+                        android:textColor="@color/colorLowestMarks"
+                        android:textSize="14sp" />
+
+                </LinearLayout>
+            </FrameLayout>
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/linear_layout_result_toppers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="67dp"
+                android:layout_gravity="center"
+                android:layout_marginStart="8dp"
+                android:layout_marginLeft="8dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="0dp">
+
+                    <View
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/circle_highest_marks" />
+
+                    <TextView
+                        android:id="@+id/text_view_highest_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:gravity="center_horizontal"
+                        android:padding="4dp"
+                        android:text="1st - Deepika Kapadia"
+                        android:textAlignment="center"
+                        android:textColor="@color/colorHighestMarks"
+                        android:textSize="12dp"
+                        android:textStyle="normal" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linearLayoutLegendAverage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="0dp">
+
+                    <View
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/circle_average_marks" />
+
+                    <TextView
+                        android:id="@+id/text_view_average_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:gravity="center_horizontal"
+                        android:padding="4dp"
+                        android:text="2nd - Urvi Bose"
+                        android:textAlignment="center"
+                        android:textColor="@color/colorAverageMarks"
+                        android:textSize="12dp"
+                        android:textStyle="normal" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="67dp"
+                android:layout_gravity="center"
+                android:layout_marginStart="8dp"
+                android:layout_marginLeft="8dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/circle_student_male" />
+
+                    <TextView
+                        android:id="@+id/text_view_teacher_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:gravity="center_horizontal"
+                        android:padding="4dp"
+                        android:text="3rd - Jiya Seth"
+                        android:textAlignment="center"
+                        android:textColor="@color/StudentMaleColorPrimary"
+                        android:textSize="12dp"
+                        android:textStyle="normal" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="0dp">
+
+                    <View
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/circle_lowest_marks" />
+
+                    <TextView
+                        android:id="@+id/text_view_lowest_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:gravity="center_horizontal"
+                        android:padding="4dp"
+                        android:text="Average"
+                        android:textAlignment="center"
+                        android:textColor="@color/colorLowestMarks"
+                        android:textSize="12dp"
+                        android:textStyle="normal" />
+
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

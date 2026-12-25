@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout_vacancy_message"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ColorBackground"
+    android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:minHeight="72dp"
+            android:orientation="horizontal"
+            android:weightSum="4">
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="72dp"
+                android:layout_marginLeft="4dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="0.8">
+
+            <RelativeLayout
+                android:id="@+id/relative_layout_image_view_user_pic"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_centerInParent="true"
+                android:visibility="visible">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/circle_image_view_user_pic_vacancy_message"
+                    android:layout_width="@dimen/list_item_profile_image_circle_medium"
+                    android:layout_height="@dimen/list_item_profile_image_circle_medium"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:src="@mipmap/ic_launcher" />
+
+                <TextView
+                    android:id="@+id/text_view_user_message_online_vacancy_message"
+                    android:layout_width="20sp"
+                    android:layout_height="20sp"
+                    android:textAlignment="center"
+                    android:textColor="@color/ColorText"
+                    android:gravity="center"
+                    android:text="5"
+                    android:textSize="@dimen/list_item_sub_heading_text_size"
+                    android:layout_margin="2dp"
+                    android:layout_alignEnd="@+id/circle_image_view_user_pic_vacancy_message"
+                    android:layout_alignBottom="@+id/circle_image_view_user_pic_vacancy_message"
+                    android:layout_alignRight="@+id/circle_image_view_user_pic_vacancy_message"
+                    android:background="@drawable/circle_user_available"
+                    />
+            </RelativeLayout>
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="4dp"
+                android:layout_marginLeft="4dp"
+                android:layout_marginBottom="4dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="2.65"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_user_name_vacancy_message"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:text="Naval Rana"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/MainColorPrimary"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textSize="@dimen/list_item_heading_text_size"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/text_view_title_vacancy_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:text="Vacancy Title"
+                    android:textColor="@color/ColorSecondaryText"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                <TextView
+                    android:id="@+id/text_view_last_message_vacancy_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:text="Message"
+                    android:textColor="@color/ColorSecondaryText"
+                    android:textSize="@dimen/list_item_small_text_size" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:layout_marginEnd="2dp"
+                android:layout_marginRight="2dp"
+                android:layout_weight="0.55"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_last_seen"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="2dp"
+                    android:gravity="center"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:text="15 mins ago"
+                    android:textColor="@color/ColorSecondaryText"
+                    android:textSize="@dimen/list_item_small_text_size"/>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/image_view_is_mute"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:scaleY="0.75"
+                    android:scaleX="0.75"
+                    app:srcCompat="@drawable/ic_volume_off_grey_800_24dp" />
+
+                </RelativeLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    <View
+        android:id="@+id/view_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="bottom"
+        android:background="@color/colorDivide" />
+</LinearLayout>

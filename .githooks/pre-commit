@@ -1,0 +1,69 @@
+#!/usr/bin/env sh
+set -eu
+
+export PATH="$HOME/.bun/bin:$HOME/fvm/default/bin:$HOME/.cargo/bin:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+STAGED="$(git diff --cached --name-only --diff-filter=ACMRD)"
+if [ -z "$STAGED" ]; then
+  exit 0
+fi
+
+# Block accidental staging of raw SQL dumps, keystores, .env files, or real Firebase configs
+NON_EXAMPLE_STAGED="$(printf '%s\n' "$STAGED" | grep -vE '(^|/)\.env\.example$' || true)"
+if printf '%s\n' "$NON_EXAMPLE_STAGED" | grep -qiE '(^legacy/|^Aya photos/|(^|/)\.env(\.|$)|\.(pem|ppk|jks|keystore|cer|key|p12|pfx|apk|aab|ipa|dump)$|google-services\.json$|GoogleService-Info\.plist$|keystore\.properties$|data\.sql$|service-account.*\.json$)'; then
+  echo "Blocked forbidden secret, binary, or historical dump file in staged changes." >&2
+  exit 1
+fi
+
+TMP_STAGE="$(mktemp -d "${TMPDIR:-/tmp}/aya-precommit.XXXXXX")"
+cleanup() {
+  rm -rf "$TMP_STAGE"
+}
+trap cleanup EXIT
+
+git checkout-index --all --prefix="$TMP_STAGE/"
+
+bun "$TMP_STAGE/scripts/check-guardrails.ts"
+
+if printf '%s\n' "$STAGED" | grep -qE '^(stacks/backend/rust/proto/|stacks/web/react/src/api/gen/)'; then
+  if [ -d "$TMP_STAGE/stacks/backend/rust/proto" ] && [ -d "$TMP_STAGE/stacks/web/react" ] && [ -x "$REPO_ROOT/stacks/web/react/node_modules/.bin/protoc-gen-es" ]; then
+    ln -s "$REPO_ROOT/stacks/web/react/node_modules" "$TMP_STAGE/stacks/web/react/node_modules"
+    bun "$TMP_STAGE/scripts/proto-gen.ts" --check
+  fi
+fi
+
+if printf '%s\n' "$STAGED" | grep -q '^stacks/web/react/'; then
+  if [ -x "$REPO_ROOT/stacks/web/react/node_modules/.bin/oxlint" ]; then
+    "$REPO_ROOT/stacks/web/react/node_modules/.bin/oxlint" --deny-warnings "$TMP_STAGE/stacks/web/react/src"
+  fi
+fi
+
+if printf '%s\n' "$STAGED" | grep -q '^site/'; then
+  if [ -x "$REPO_ROOT/site/node_modules/.bin/oxlint" ]; then
+    "$REPO_ROOT/site/node_modules/.bin/oxlint" --deny-warnings "$TMP_STAGE/site/src"
+  fi
+fi
+
+if printf '%s\n' "$STAGED" | grep -q '^stacks/backend/go/' && [ -d "$TMP_STAGE/stacks/backend/go" ]; then
+  gofmt_out="$(cd "$TMP_STAGE/stacks/backend/go" && gofmt -l .)"
+  if [ -n "$gofmt_out" ]; then
+    echo "gofmt required on staged Go files: $gofmt_out" >&2
+    exit 1
+  fi
+fi
+
+if printf '%s\n' "$STAGED" | grep -q '^stacks/backend/rust/.*\.rs$'; then
+  printf '%s\n' "$STAGED" | grep '^stacks/backend/rust/.*\.rs$' | while IFS= read -r rel_rs; do
+    if [ -f "$TMP_STAGE/$rel_rs" ]; then
+      rustfmt --edition 2024 --check "$TMP_STAGE/$rel_rs"
+    fi
+  done
+fi
+
+if printf '%s\n' "$STAGED" | grep -q '^stacks/backend/fastapi/' && [ -d "$TMP_STAGE/stacks/backend/fastapi" ]; then
+  (cd "$TMP_STAGE/stacks/backend/fastapi" && uv run --project "$REPO_ROOT/stacks/backend/fastapi" --locked ruff format --config "$TMP_STAGE/stacks/backend/fastapi/pyproject.toml" --check src tests)
+  (cd "$TMP_STAGE/stacks/backend/fastapi" && uv run --project "$REPO_ROOT/stacks/backend/fastapi" --locked ruff check --config "$TMP_STAGE/stacks/backend/fastapi/pyproject.toml" src tests)
+fi

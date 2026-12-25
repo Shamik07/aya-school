@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ColorBackground"
+    android:orientation="vertical">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:minHeight="72dp"
+    android:orientation="horizontal"
+    android:visibility="visible"
+    android:weightSum="4">
+
+    <RelativeLayout
+        android:layout_width="92dp"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="4dp"
+        android:layout_marginStart="4dp"
+        android:gravity="center">
+
+        <RelativeLayout
+            android:id="@+id/relative_layout_main_division"
+            android:layout_width="wrap_content"
+            android:layout_height="108dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentLeft="true"
+            android:layout_centerInParent="true"
+            android:gravity="center">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/circle_image_view_division"
+                android:layout_width="@dimen/list_item_profile_image_circle_medium"
+                android:layout_height="@dimen/list_item_profile_image_circle_medium"
+                android:layout_centerInParent="true"
+                android:src="@mipmap/ic_launcher"
+                android:visibility="visible" />
+
+            <RelativeLayout
+                android:id="@+id/relative_layout_inner_text_view_division"
+                android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+                android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                android:layout_gravity="center"
+                android:background="@drawable/circle_primary_dark_color_male_student"
+                android:layout_centerInParent="true"
+                android:gravity="center"
+                android:visibility="visible">
+
+                <TextView
+                    android:id="@+id/text_view_abb_division"
+                    android:layout_width="@dimen/list_item_text_view_circle_medium"
+                    android:layout_height="@dimen/list_item_text_view_circle_medium"
+                    android:background="@drawable/circle_primary_color_male_student"
+                    android:gravity="center"
+                    android:text="ABC"
+                    android:textColor="@color/ColorText"
+                    android:textSize="@dimen/list_item_abb_text_size"
+                    android:textStyle="bold"
+                    android:visibility="visible" />
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/relative_layout_main_subject"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBottom="@+id/relative_layout_main_division"
+            android:layout_alignLeft="@+id/relative_layout_main_division"
+            android:layout_alignStart="@+id/relative_layout_main_division">
+
+            <RelativeLayout
+                android:id="@+id/relative_layout_image_main_subject"
+                android:layout_width="@dimen/timetable_lecture_circle_item_size"
+                android:layout_height="@dimen/timetable_lecture_circle_item_size"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:gravity="center">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/circle_image_view_subject"
+                    android:layout_width="@dimen/timetable_lecture_circle_item_size"
+                    android:layout_height="@dimen/timetable_lecture_circle_item_size"
+                    android:layout_centerInParent="true"
+                    android:src="@drawable/img_dp_teacher_aarti_sachdeva"
+                    android:visibility="visible" />
+
+                <RelativeLayout
+                    android:id="@+id/relative_layout_inner_text_view_subject"
+                    android:layout_width="@dimen/timetable_lecture_circle_item_size"
+                    android:layout_height="@dimen/timetable_lecture_circle_item_size"
+                    android:layout_centerInParent="true"
+                    android:layout_gravity="center"
+                    android:background="@drawable/circle_primary_dark_color_teacher"
+                    android:gravity="center"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:id="@+id/text_view_abb_subject"
+                        android:layout_width="@dimen/timetable_lecture_circle_item_small_size"
+                        android:layout_height="@dimen/timetable_lecture_circle_item_small_size"
+                        android:layout_centerInParent="true"
+                        android:background="@drawable/circle_primary_color_teacher"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="ABC"
+                        android:textAlignment="center"
+                        android:textAllCaps="true"
+                        android:textColor="@color/ColorText"
+                        android:textSize="@dimen/list_item_title_text_size"
+                        android:textStyle="bold"
+                        android:visibility="visible" />
+                </RelativeLayout>
+
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginBottom="6dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginLeft="6dp"
+        android:layout_marginStart="6dp"
+        android:layout_weight="3.2"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/text_view_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="marquee"
+            android:gravity="start"
+            android:maxLines="2"
+            android:text="Session title"
+            android:textAlignment="viewStart"
+            android:textColor="@color/MainColorPrimary"
+            android:textSize="@dimen/list_item_title_text_size"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/text_view_subject"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Subject"
+            android:textColor="@color/ColorSecondaryText"
+            android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+        <TextView
+            android:id="@+id/text_view_chapter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Chapter"
+            android:textColor="@color/ColorSecondaryText"
+            android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+        <TextView
+            android:id="@+id/text_view_division"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Division"
+            android:textColor="@color/ColorSecondaryText"
+            android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+        <TextView
+            android:id="@+id/text_view_number_of_doubts"
+            android:visibility="visible"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Number of doubts - 2"
+            android:textColor="@color/ColorSecondaryText"
+            android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+        <TextView
+            android:id="@+id/text_view_number_of_active_doubts"
+            android:visibility="visible"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Number of active doubts - 1"
+            android:textColor="@color/ColorSecondaryText"
+            android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+        <LinearLayout
+            android:id="@+id/linear_layout_feedback_results"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:visibility="visible"
+            android:weightSum="2">
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <TextView
+                    android:id="@+id/text_view_yes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentLeft="true"
+                    android:ellipsize="end"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:text="Yes - 12"
+                    android:background="@drawable/bg_bubble_attendance_present"
+                    android:textColor="@color/ColorWhite"
+                    android:textSize="@dimen/list_item_sub_heading_text_size"/>
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+                <TextView
+                    android:id="@+id/text_view_no"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentLeft="true"
+                    android:ellipsize="end"
+                    android:gravity="start"
+                    android:maxLines="1"
+                    android:text="No - 8"
+                    android:background="@drawable/bg_bubble_attendance_absent"
+                    android:textColor="@color/ColorWhite"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+            </RelativeLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <RelativeLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:minHeight="72dp"
+        android:layout_weight="0.8"
+        android:orientation="horizontal"
+        android:layout_marginEnd="2dp"
+        android:layout_marginRight="2dp"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/text_view_expiry_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:ellipsize="end"
+            android:maxLines="4"
+            android:text="Expiring in 15 mins"
+            android:textColor="@color/ColorSecondaryText"
+            android:textSize="@dimen/list_item_small_text_size" />
+
+    </RelativeLayout>
+</LinearLayout>
+
+    <TextView
+        android:id="@+id/text_view_session_description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:paddingEnd="8dp"
+        android:paddingStart="8dp"
+        android:ellipsize="end"
+        android:maxLines="5"
+        android:text="@string/lorem_ipsum"
+        android:textColor="@color/ColorSecondaryText"
+        android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+    <com.daasuu.ahp.AnimateHorizontalProgressBar
+        android:id="@+id/animate_horizontal_progress_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="2dp"
+        android:paddingEnd="4dp"
+        android:paddingStart="4dp"
+        android:paddingTop="4dp"
+        app:ahp_backgroundColor="@color/ColorAttendanceAbsent"
+        app:ahp_progressColor="@color/ColorAttendancePresent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:paddingEnd="4dp"
+        android:paddingStart="4dp"
+        android:paddingTop="2dp"
+        android:weightSum="2">
+
+        <TextView
+            android:id="@+id/text_view_0"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="start"
+            android:text="0%"
+            android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+        <TextView
+            android:id="@+id/text_view_100"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:text="100%"
+            android:textSize="@dimen/list_item_sub_heading_text_size" />
+    </LinearLayout>
+
+<View
+    android:id="@+id/view_divider"
+    android:layout_width="match_parent"
+    android:layout_height="1dp"
+    android:layout_gravity="bottom"
+    android:background="@color/colorDivide" />
+</LinearLayout>
+

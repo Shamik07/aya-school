@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout_new_notice"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ColorBackground"
+    android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:baselineAligned="false"
+            android:minHeight="72dp"
+            android:orientation="horizontal"
+            android:weightSum="4">
+
+            <RelativeLayout
+                android:id="@+id/relative_layout_image_view_new_notice"
+                android:layout_width="0dp"
+                android:layout_height="72dp"
+                android:layout_marginLeft="8dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="0.75"
+                android:visibility="visible">
+
+                <eu.davidea.flipview.FlipView
+                    android:id="@+id/flipview_layout_new_notice_user_pic"
+                    android:layout_width="@dimen/list_item_profile_image_circle_medium"
+                    android:layout_height="@dimen/list_item_profile_image_circle_medium"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:clickable="true"
+                    app:animationDuration="170"
+                    app:checked="false"
+                    app:enableInitialAnimation="true"
+                    android:autoStart="true"
+                    app:frontLayout="@layout/flipview_new_notice_front"
+                    app:rearLayout="@layout/flipview_new_notice_rear"
+                    app:animateDesignLayoutOnly="true"/>
+
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_margin="8dp"
+                android:layout_weight="3.25"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_new_notice_user_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:text="Science"
+                    android:ellipsize="marquee"
+                    android:maxLines="1"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/MainColorPrimary"
+                    android:textSize="@dimen/list_item_main_title_text_size"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+            
+        </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="bottom"
+        android:background="@color/colorDivide" />
+</LinearLayout>

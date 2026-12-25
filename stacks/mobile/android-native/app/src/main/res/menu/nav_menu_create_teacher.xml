@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="in.thinktek.aayaa.ui.activity.createEditView.manageUsers.CreateEditViewManageUsersTeacherActivity">
+
+    <item
+        android:id="@+id/connection_classes"
+        android:checked="false"
+        android:icon="@drawable/ic_grid_on_grey_800_24dp"
+        android:title="@string/navigation_drawer_connection_classes" />
+
+    <item
+        android:id="@+id/connection_divisions"
+        android:checked="false"
+        android:icon="@drawable/ic_gradient_grey_800_24dp"
+        android:title="@string/navigation_drawer_connection_division" />
+
+    <item
+        android:id="@+id/connection_subjects"
+        android:checked="false"
+        android:icon="@drawable/ic_format_list_numbered_grey_800_24dp"
+        android:title="@string/navigation_drawer_connection_subjects" />
+
+    <item
+        android:id="@+id/connection_subordinates"
+        android:checked="false"
+        android:icon="@drawable/ic_assign_grey_800_24dp"
+        android:title="@string/navigation_drawer_connection_subordinates" />
+
+    <item
+        android:id="@+id/connection_salaries"
+        android:checked="false"
+        android:icon="@drawable/ic_account_balance_grey_800_24dp"
+        android:title="@string/navigation_drawer_connection_salaries" />
+
+    <item
+        android:id="@+id/connection_documents"
+        android:checked="false"
+        android:icon="@drawable/ic_attach_email_grey_800_24dp"
+        android:title="@string/navigation_drawer_connection_documents" />
+
+</menu>

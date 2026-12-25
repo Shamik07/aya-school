@@ -1,0 +1,25 @@
+# Aya School — Teach. Learn. Manage.
+
+> Open-source school platform connecting principals, teachers, parents, students, and school office staff. Built for Indian schools, free to self-host forever (`AGPL-3.0-only`), and available hosted at cost.
+
+## Live Links
+- Product site: https://aya.shamik.app
+- Documentation portal: https://docs.aya.shamik.app
+- Docs llms.txt: https://docs.aya.shamik.app/llms.txt
+- Interactive API reference: https://docs.aya.shamik.app/api-reference/
+- Live demo (synthetic data, resets nightly at 03:30 IST): https://aya.shamik.app/app/?demo=principal
+- Source repository: https://github.com/Shamik07/aya-school
+
+## Deploy Aya School (For Humans & AI Agents)
+- Agent deployment runbook (AWS, GCP, Azure, Oracle Cloud, DigitalOcean, Hetzner): https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/DEPLOY_AGENT.md
+- Cloud provider CLI cheatsheet (`aws`, `gcloud`, `az`, `oci`, `doctl`): https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/CLOUD_PROVIDERS.md
+- Self-host & BYO-cloud guide: https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/README.md
+- Cloud-init VM bootstrap: https://raw.githubusercontent.com/Shamik07/aya-school/main/deploy/self-host/cloud-init.yaml
+- Aya CLI installer (macOS/Linux): `curl -fsSL https://aya.shamik.app/install.sh | sh` (Windows: `irm https://aya.shamik.app/install.ps1 | iex`)
+- Docker Compose (single 1-2 GB RAM Ubuntu VM, 768 MiB cap): `deploy/self-host/compose.yaml` (`./setup.sh --ghcr` for fast pre-built multi-arch images, `--external-db` for RDS / Cloud SQL / Azure MySQL)
+
+## Core Specs & Policies
+- OpenAPI 3.1 contract: https://raw.githubusercontent.com/Shamik07/aya-school/main/spec/openapi/aya-v1.yaml
+- Hosting, free seats, and open books: https://raw.githubusercontent.com/Shamik07/aya-school/main/docs/project/SERVICES.md
+- Licensing (`AGPL-3.0-only` apps/deploy, `Apache-2.0` spec): https://raw.githubusercontent.com/Shamik07/aya-school/main/docs/legal/LICENSING.md
+- DPDP Act 2023 School DPA & privacy: https://raw.githubusercontent.com/Shamik07/aya-school/main/docs/legal/SCHOOL_DPA_AND_PRIVACY.md

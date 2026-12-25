@@ -1,0 +1,155 @@
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/root_layout"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/ColorBackground"
+    tools:context="in.thinktek.aayaa.ui.activity.start.AccountLoadingActivity">
+
+    <!-- The primary full-screen view. This can be replaced with whatever view
+         is needed to present your content, e.g. VideoView, SurfaceView,
+         TextureView, etc. -->
+
+    <LinearLayout
+        android:id="@+id/fullscreen_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <com.mikhaellopez.circularfillableloaders.CircularFillableLoaders
+            android:id="@+id/circular_fillable_loader_male_student"
+            android:layout_width="150sp"
+            android:layout_height="150sp"
+            android:visibility="gone"
+            android:src="@mipmap/ic_app_male_student"
+            app:cfl_border="true"
+            app:cfl_border_width="6dp"
+            app:cfl_progress="80"
+            app:cfl_wave_amplitude="0.06"
+            app:cfl_wave_color="@color/StudentMaleColorPrimary" />
+
+        <com.mikhaellopez.circularfillableloaders.CircularFillableLoaders
+            android:id="@+id/circular_fillable_loader_female_student"
+            android:layout_width="150sp"
+            android:layout_height="150sp"
+            android:visibility="gone"
+            android:src="@mipmap/ic_app_female_student"
+            app:cfl_border="true"
+            app:cfl_border_width="6dp"
+            app:cfl_progress="80"
+            app:cfl_wave_amplitude="0.06"
+            app:cfl_wave_color="@color/StudentFemaleColorPrimary" />
+
+        <com.mikhaellopez.circularfillableloaders.CircularFillableLoaders
+            android:id="@+id/circular_fillable_loader_teacher"
+            android:layout_width="150sp"
+            android:layout_height="150sp"
+            android:visibility="gone"
+            android:src="@mipmap/ic_app_teacher"
+            app:cfl_border="true"
+            app:cfl_border_width="6dp"
+            app:cfl_progress="80"
+            app:cfl_wave_amplitude="0.06"
+            app:cfl_wave_color="@color/TeacherColorPrimary" />
+
+        <com.mikhaellopez.circularfillableloaders.CircularFillableLoaders
+            android:id="@+id/circular_fillable_loader_guardian"
+            android:layout_width="150sp"
+            android:layout_height="150sp"
+            android:visibility="gone"
+            android:src="@mipmap/ic_app_parent"
+            app:cfl_border="true"
+            app:cfl_border_width="6dp"
+            app:cfl_progress="80"
+            app:cfl_wave_amplitude="0.06"
+            app:cfl_wave_color="@color/GuardianColorPrimary" />
+
+        <com.mikhaellopez.circularfillableloaders.CircularFillableLoaders
+            android:id="@+id/circular_fillable_loader_ex_student"
+            android:layout_width="150sp"
+            android:layout_height="150sp"
+            android:visibility="gone"
+            android:src="@mipmap/ic_app_parent"
+            app:cfl_border="true"
+            app:cfl_border_width="6dp"
+            app:cfl_progress="80"
+            app:cfl_wave_amplitude="0.06"
+            app:cfl_wave_color="@color/ExStudentMaleColorPrimary" />
+
+        <com.mikhaellopez.circularfillableloaders.CircularFillableLoaders
+            android:id="@+id/circular_fillable_loader_staff"
+            android:layout_width="150sp"
+            android:layout_height="150sp"
+            android:visibility="gone"
+            android:src="@mipmap/ic_app_staff"
+            app:cfl_border="true"
+            app:cfl_border_width="6dp"
+            app:cfl_progress="80"
+            app:cfl_wave_amplitude="0.06"
+            app:cfl_wave_color="@color/StaffColorPrimary" />
+
+        <com.mikhaellopez.circularfillableloaders.CircularFillableLoaders
+            android:id="@+id/circular_fillable_loader_principal"
+            android:layout_width="150sp"
+            android:layout_height="150sp"
+            android:visibility="gone"
+            android:src="@mipmap/ic_app_principal"
+            app:cfl_border="true"
+            app:cfl_border_width="6dp"
+            app:cfl_progress="80"
+            app:cfl_wave_amplitude="0.06"
+            app:cfl_wave_color="@color/PrincipalColorPrimary" />
+
+        <com.mikhaellopez.circularfillableloaders.CircularFillableLoaders
+            android:id="@+id/circular_fillable_loader_school_admin"
+            android:layout_width="150sp"
+            android:layout_height="150sp"
+            android:visibility="gone"
+            android:src="@mipmap/ic_app_school_admin"
+            app:cfl_border="true"
+            app:cfl_border_width="6dp"
+            app:cfl_progress="80"
+            app:cfl_wave_amplitude="0.06"
+            app:cfl_wave_color="@color/SchoolAdminColorPrimary" />
+
+        <com.mikhaellopez.circularfillableloaders.CircularFillableLoaders
+            android:id="@+id/circular_fillable_loader_guest"
+            android:layout_width="150sp"
+            android:layout_height="150sp"
+            android:visibility="gone"
+            android:src="@mipmap/ic_app_guest"
+            app:cfl_border="true"
+            app:cfl_border_width="6dp"
+            app:cfl_progress="80"
+            app:cfl_wave_amplitude="0.06"
+            app:cfl_wave_color="@color/GuestColorPrimary" />
+
+        <com.mikhaellopez.circularfillableloaders.CircularFillableLoaders
+            android:id="@+id/circular_fillable_loader_main"
+            android:layout_width="150sp"
+            android:layout_height="150sp"
+            android:visibility="gone"
+            android:src="@mipmap/ic_app_main_alt"
+            app:cfl_border="true"
+            app:cfl_border_width="6dp"
+            app:cfl_progress="80"
+            app:cfl_wave_amplitude="0.06"
+            app:cfl_wave_color="@color/MainColorPrimary" />
+
+        <com.mikhaellopez.circularfillableloaders.CircularFillableLoaders
+            android:id="@+id/circular_fillable_loader_trustee"
+            android:layout_width="150sp"
+            android:layout_height="150sp"
+            android:visibility="gone"
+            android:src="@mipmap/ic_app_trustee"
+            app:cfl_border="true"
+            app:cfl_border_width="6dp"
+            app:cfl_progress="80"
+            app:cfl_wave_amplitude="0.06"
+            app:cfl_wave_color="@color/TrusteeColorPrimary" />
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

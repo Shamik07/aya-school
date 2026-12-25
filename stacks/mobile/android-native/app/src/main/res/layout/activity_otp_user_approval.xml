@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context="in.thinktek.aayaa.ui.activity.start.OtpUserApprovalActivity">
+
+    <ImageView
+        android:id="@+id/image_view_update_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/linear_layout_buttons"
+        android:scaleType="centerCrop"
+        android:src="@drawable/img_login_background" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/linear_layout_buttons"
+        android:layout_marginBottom="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/text_view_otp_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:layout_marginBottom="12dp"
+            android:ellipsize="marquee"
+            android:maxLines="2"
+            android:text="@string/activity_otp_user_approval_text_view_otp_title"
+            android:gravity="center_horizontal"
+            android:textColor="@color/ColorWhite"
+            android:textSize="@dimen/list_item_abb_text_size"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/text_view_otp_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:ellipsize="marquee"
+            android:text="@string/activity_otp_user_approval_text_view_otp_description"
+            android:gravity="center_horizontal"
+            android:textColor="@color/ColorWhite"
+            android:textSize="@dimen/list_item_main_title_text_size" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linear_layout_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:weightSum="2">
+
+        <Button
+            android:id="@+id/button_update_now"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@color/GuestColorAccent"
+            android:text="Verify Now"
+            android:textColor="@color/ColorText" />
+
+        <Button
+            android:id="@+id/button_update_later"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@color/MainColorPrimary"
+            android:text="Verify Later"
+            android:textColor="@color/ColorText" />
+
+    </LinearLayout>
+
+</RelativeLayout>

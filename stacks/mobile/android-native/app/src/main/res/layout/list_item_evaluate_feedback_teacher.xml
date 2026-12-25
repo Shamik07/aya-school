@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout_evaluate_feedback_teacher"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ColorBackground"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:minHeight="72dp"
+        android:orientation="horizontal"
+        android:weightSum="4">
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginStart="8dp"
+            android:layout_gravity="center"
+            android:layout_weight="0.75">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/circle_image_view_evaluate_feedback_teacher_subject_pic"
+                android:layout_width="@dimen/list_item_profile_image_circle_medium"
+                android:layout_height="@dimen/list_item_profile_image_circle_medium"
+                android:visibility="gone"
+                android:layout_centerInParent="true"
+                android:layout_centerHorizontal="true"
+                android:layout_centerVertical="true"
+                android:src="@mipmap/ic_launcher" />
+
+            <LinearLayout
+                android:id="@+id/linear_layout_evaluate_feedback_teacher_subject_abb"
+                android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+                android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                android:background="@drawable/circle_primary_dark_color_male_student"
+                android:layout_centerInParent="true"
+                android:visibility="visible"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_evaluate_feedback_teacher_subject_abb"
+                    android:layout_width="@dimen/list_item_text_view_circle_medium"
+                    android:layout_height="@dimen/list_item_text_view_circle_medium"
+                    android:gravity="center"
+                    android:textSize="20sp"
+                    android:text="ABC"
+                    android:textColor="@color/ColorText"
+                    android:visibility="visible"
+                    android:background="@drawable/circle_primary_color_male_student"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="8dp"
+
+            android:layout_weight="2.8"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_view_evaluate_feedback_teacher_user_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Naval Rana"
+                android:layout_gravity="start"
+                android:textAlignment="viewStart"
+                android:textColor="@color/MainColorPrimary"
+                android:textSize="@dimen/list_item_title_text_size"
+                android:textStyle="bold" />
+
+            <com.daasuu.ahp.AnimateHorizontalProgressBar
+                android:id="@+id/animate_horizontal_progress_bar_evaluate_feedback_teacher_feedback_progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="2dp"
+                android:paddingEnd="0dp"
+                android:paddingStart="0dp"
+                android:paddingTop="4dp"
+                app:ahp_backgroundColor="@color/ColorRed"
+                app:ahp_progressColor="@color/ColorGreen" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="4dp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:paddingEnd="0dp"
+                android:paddingStart="0dp"
+                android:paddingTop="2dp"
+                android:weightSum="2">
+
+                <TextView
+                    android:id="@+id/text_view_evaluate_feedback_teacher_feedback_progress_bar_0"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="start"
+                    android:text="0%"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                <TextView
+                    android:id="@+id/text_view_evaluate_feedback_teacher_feedback_progress_bar_100"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:text="100%"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:layout_weight="0.4">
+            <TextView
+                android:id="@+id/text_view_evaluate_feedback_teacher_feedback_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:layout_centerInParent="true"
+                android:textSize="@dimen/list_item_time_stamp_text_size"
+                android:maxLines="2"
+                android:text="5 mins"
+                android:textAlignment="center"
+                android:textColor="@color/ColorSecondaryText" />
+        </RelativeLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="bottom"
+        android:background="@color/colorDivide" />
+</LinearLayout>

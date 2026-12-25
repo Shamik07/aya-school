@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:layout_marginStart="12sp"
+    android:layout_marginLeft="12sp"
+    android:layout_marginEnd="12sp"
+    android:layout_marginRight="12sp"
+    android:layout_marginBottom="12sp"
+    android:background="@color/ColorCardBackground"
+    app:cardCornerRadius="@dimen/card_radius"
+    app:cardElevation="@dimen/card_elevation">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/linear_layout_question"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:weightSum="10">
+
+            <in.thinktek.aayaa.tools.SquareLayout
+                android:id="@+id/square_layout_pic"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="4"
+                android:background="@color/ColorCardBackground"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/image_view_pic"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:adjustViewBounds="true"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:scaleType="centerCrop"
+                    android:src="@mipmap/ic_app_school_admin" />
+
+            </in.thinktek.aayaa.tools.SquareLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginLeft="4dp"
+                android:layout_weight="6"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_word"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:textAlignment="center"
+                    android:ellipsize="marquee"
+                    android:maxLines="3"
+                    android:padding="2dp"
+                    android:text="@string/lorem_ipsum_shorter"
+                    android:textColor="@color/ColorPrimaryText"
+                    android:textSize="@dimen/list_item_heading_text_size"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/text_view_used_count"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:textAlignment="viewStart"
+                    android:ellipsize="marquee"
+                    android:maxLines="3"
+                    android:padding="2dp"
+                    android:text="Used count - "
+                    android:textColor="@color/ColorSecondaryText"
+                    android:textSize="@dimen/list_item_sub_heading_text_size"
+                    android:textStyle="bold"
+                    android:gravity="start" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>
+

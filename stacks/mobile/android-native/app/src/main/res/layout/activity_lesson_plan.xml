@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_layout_lesson_plan_activity"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context="in.thinktek.aayaa.ui.activity.list.lessonPlanReview.LessonPlanListActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="6sp">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/app_bar_layout_lesson_plan_activity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar_lesson_plan_activity"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:layout_gravity="start"
+                android:background="?attr/colorPrimary"
+                app:layout_scrollFlags="scroll|enterAlways"
+                app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal"
+                    android:weightSum="4">
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_outer_image_view_pic_lesson_plan_activity"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:visibility="visible">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/circle_image_view_pic_lesson_plan_activity"
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            android:layout_centerHorizontal="true"
+                            android:layout_centerVertical="true"
+                            android:layout_margin="6sp"
+                            android:layout_marginEnd="16sp"
+                            android:layout_marginRight="16sp"
+                            android:src="@mipmap/ic_app_main" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_outer_text_view_abb_lesson_plan_activity"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:visibility="gone">
+
+                        <RelativeLayout
+                            android:id="@+id/relative_layout_inner_text_view_abb_lesson_plan_activity"
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="6dp"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/circle_primary_dark_color_male_student"
+                            android:gravity="center"
+                            android:visibility="visible">
+
+                            <TextView
+                                android:id="@+id/text_view_abb_lesson_plan_activity"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/circle_primary_color_male_student"
+                                android:gravity="center"
+                                android:text="ABC"
+                                android:textColor="@color/ColorText"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:visibility="visible" />
+                        </RelativeLayout>
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_weight="3"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/text_view_title_lesson_plan_activity"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="Chapter"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/ColorText"
+                            android:textSize="@dimen/list_item_heading_text_size" />
+
+                        <TextView
+                            android:id="@+id/text_view_sub_title_lesson_plan_activity"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="Subject"
+                            android:textAlignment="center"
+                            android:textColor="@color/ColorText"
+                            android:textSize="@dimen/list_item_time_stamp_text_size" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </androidx.appcompat.widget.Toolbar>
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_view_lesson_plan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/app_bar_layout_lesson_plan_activity"
+            android:layout_gravity="center"
+            android:layout_marginEnd="4sp"
+            android:layout_marginLeft="4sp"
+            android:layout_marginRight="4sp"
+            android:layout_marginStart="4sp"
+            android:background="@color/ColorCardBackground"
+            app:cardElevation="2sp"
+            card_view:cardCornerRadius="@dimen/card_album_radius">
+
+            <org.sufficientlysecure.htmltextview.HtmlTextView
+                android:id="@+id/html_text_view_lesson_plan_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="@dimen/line_spacing_body"
+                android:paddingBottom="5dp"
+                android:paddingLeft="5dp"
+                android:paddingRight="5dp"
+                android:paddingTop="5dp"
+                android:text="@string/lorem_ipsum_long"
+                android:textColor="@color/ColorPrimaryText"
+                android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+        </androidx.cardview.widget.CardView>
+
+    </RelativeLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_done"
+        android:layout_width="@dimen/component_floating_action_button_size"
+        android:layout_height="@dimen/component_floating_action_button_size"
+        android:layout_gravity="end|bottom"
+        android:layout_margin="@dimen/component_floating_action_button_margin"
+        android:clickable="true"
+        app:borderWidth="0dp"
+        app:layout_behavior="in.thinktek.aayaa.tools.ScrollAwareFABBehavior"
+        app:srcCompat="@drawable/ic_check_white_24dp" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,38 @@
+[package]
+name = "aya-cli"
+version = "0.3.1"
+edition = "2024"
+rust-version = "1.95"
+license = "AGPL-3.0-only"
+description = "Operator and AI-agent CLI for Aya self-hosting and OpenAPI discovery"
+
+[[bin]]
+name = "aya"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+crossterm = "0.28"
+ratatui = { version = "0.29", default-features = false, features = ["crossterm"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "logging", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots", "gzip"] }
+
+[build-dependencies]
+saphyr = "0.0.6"
+serde_json = "1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unwrap_used = "deny"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

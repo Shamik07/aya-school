@@ -1,0 +1,47 @@
+{
+  // Aya Single-Domain Edge Router ($0 Free Tier · Same-Origin /app & /api + Legacy 301 Redirect)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aya-api-edge",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-20",
+  "workers_dev": false,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "vars": {
+    "CANONICAL_ORIGIN": "https://aya.shamik.app",
+    "API_TUNNEL_ORIGIN": "https://aya-api.shamik.app",
+    "WEB_APP_PAGES_ORIGIN": "https://aya-app-27e.pages.dev"
+  },
+  "routes": [
+    {
+      "pattern": "api.aya.shamik.app",
+      "custom_domain": true
+    },
+    {
+      "pattern": "aya.shamik.app/api/*",
+      "zone_name": "shamik.app"
+    },
+    {
+      "pattern": "aya.shamik.app/app",
+      "zone_name": "shamik.app"
+    },
+    {
+      "pattern": "aya.shamik.app/app/*",
+      "zone_name": "shamik.app"
+    },
+    {
+      "pattern": "app.aya.shamik.app/*",
+      "zone_name": "shamik.app"
+    }
+  ]
+}

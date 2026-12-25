@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:map="http://schemas.android.com/tools"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ColorBackground"
+    android:orientation="vertical">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_view_location"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_gravity="center"
+        android:layout_marginStart="12sp"
+        android:layout_marginLeft="12sp"
+        android:layout_marginTop="12sp"
+        android:layout_marginEnd="12sp"
+        android:layout_marginRight="12sp"
+        android:layout_marginBottom="12sp"
+        android:background="@color/ColorCardBackground"
+        app:cardCornerRadius="@dimen/card_radius"
+        app:cardElevation="2sp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <Button
+            android:id="@+id/button_school_bus"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/MainColorPrimary"
+            android:text="School bus"
+            android:textColor="@color/ColorText" />
+
+            <in.thinktek.aayaa.tools.SquareLayout
+                android:id="@+id/square_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+               >
+
+                <com.google.android.gms.maps.MapView
+                    android:id="@+id/map_view_map"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    map:liteMode="true"
+                    map:mapType="none"
+                    />
+
+            </in.thinktek.aayaa.tools.SquareLayout>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_directions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginBottom="144dp"
+        android:layout_marginEnd="@dimen/standard_margin"
+        android:layout_marginRight="@dimen/standard_margin"
+        android:clickable="true"
+        app:fabSize="mini"
+        app:srcCompat="@drawable/ic_directions_white_24dp"
+        app:borderWidth="0dp"
+        android:focusable="true"
+        />
+</RelativeLayout>

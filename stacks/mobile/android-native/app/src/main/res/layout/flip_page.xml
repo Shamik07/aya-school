@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ColorBackground">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:weightSum="2">
+
+        <in.thinktek.aayaa.tools.SquareLayout
+            android:layout_weight="1"
+            android:id="@+id/square_layout_news_pic"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@color/ColorCardBackground"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/image_view_news_pic"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@mipmap/ic_app_school_admin"
+                android:clickable="true"
+                android:adjustViewBounds="true"
+                android:scaleType="centerCrop" />
+
+        </in.thinktek.aayaa.tools.SquareLayout>
+
+        <TextView
+            android:id="@+id/text_view_news_content"
+            android:layout_margin="8dp"
+            android:text="@string/lorem_ipsum_500"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ColorPrimaryText"
+            android:textSize="@dimen/list_item_title_text_size"
+            android:layout_gravity="center"/>
+
+    </LinearLayout>
+
+    </RelativeLayout>
+
+</FrameLayout>

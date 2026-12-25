@@ -1,0 +1,1227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    xmlns:fab="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context="in.thinktek.aayaa.ui.activity.createEditView.examSection.result.CreateEditViewExamResultStudentActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/app_bar_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?android:attr/actionBarSize"
+                android:background="?android:attr/colorPrimary"
+                app:layout_scrollFlags="scroll|enterAlways"
+                app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+                tools:ignore="NewApi">
+
+                <TextView
+                    android:id="@+id/text_view_activity_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:textAlignment="center"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Title" />
+            </androidx.appcompat.widget.Toolbar>
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <ScrollView
+            android:id="@+id/scroll_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/app_bar_layout">
+
+            <LinearLayout
+                android:id="@+id/linear_layout"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_view_result"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="12sp"
+                    android:layout_marginLeft="12sp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="12sp"
+                    android:layout_marginRight="12sp"
+                    android:background="@color/ColorCardBackground"
+                    android:visibility="visible"
+                    app:cardCornerRadius="@dimen/card_radius"
+                    app:cardElevation="2sp">
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_main"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/text_view_student_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="2dp"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginRight="2dp"
+                            android:layout_marginBottom="2dp"
+                            android:ellipsize="marquee"
+                            android:singleLine="true"
+                            android:text="Student name"
+                            android:textAlignment="center"
+                            android:textColor="@color/MainColorPrimary"
+                            android:textSize="@dimen/list_item_title_text_size"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_marks"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="@dimen/list_item_title_text_size"
+                            android:layout_marginTop="16dp"
+                            android:layout_marginBottom="8dp"
+                            app:errorTextAppearance="@style/MyAppTheme.TextInputLayout">
+                            <EditText
+                                android:id="@+id/edit_text_marks"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="1"
+                                android:hint="Enter marks ..."
+                                android:inputType="number"
+                                android:lines="1"
+                                android:maxLines="1"
+                                android:minLines="1"
+                                android:textSize="@dimen/list_item_large_size"
+                                android:textAlignment="center" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <TextView
+                            android:id="@+id/text_view_student_rank"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="2dp"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginRight="2dp"
+                            android:layout_marginBottom="10dp"
+                            android:ellipsize="marquee"
+                            android:singleLine="true"
+                            android:text="4th Rank"
+                            android:textAlignment="center"
+                            android:textColor="@color/MainColorPrimary"
+                            android:textSize="@dimen/list_item_main_title_text_size"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:id="@+id/linear_layout_main_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:baselineAligned="false"
+                            android:minHeight="96dp"
+                            android:orientation="horizontal"
+                            android:visibility="visible"
+                            android:weightSum="4">
+
+                            <RelativeLayout
+                                android:id="@+id/relative_layout_image_main"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="4dp"
+                                android:layout_marginLeft="4dp"
+                                android:layout_weight="0.85"
+                                android:gravity="center">
+
+                                <RelativeLayout
+                                    android:id="@+id/relative_layout_level_2_pic_main"
+                                    android:layout_width="76dp"
+                                    android:layout_height="76dp"
+                                    android:layout_centerInParent="true"
+                                    android:gravity="center">
+
+                                    <RelativeLayout
+                                        android:id="@+id/relative_layout_level_2_pic"
+                                        android:layout_width="72dp"
+                                        android:layout_height="72dp"
+                                        android:layout_centerInParent="true"
+                                        android:visibility="gone">
+
+                                        <de.hdodenhof.circleimageview.CircleImageView
+                                            android:id="@+id/circle_image_view_level_2_pic"
+                                            android:layout_width="@dimen/list_item_profile_image_circle_medium"
+                                            android:layout_height="@dimen/list_item_profile_image_circle_medium"
+                                            android:layout_centerHorizontal="true"
+                                            android:layout_centerVertical="true"
+                                            android:src="@mipmap/ic_launcher"
+                                            android:visibility="visible" />
+
+                                    </RelativeLayout>
+
+                                    <RelativeLayout
+                                        android:id="@+id/relative_layout_outer_text_view_level_2_abb"
+                                        android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+                                        android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                                        android:layout_centerInParent="true"
+                                        android:layout_gravity="center"
+                                        android:gravity="center"
+                                        android:visibility="visible">
+
+                                        <RelativeLayout
+                                            android:id="@+id/relative_layout_inner_text_view_level_2_abb"
+                                            android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+                                            android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                                            android:layout_gravity="center"
+                                            android:background="@drawable/circle_primary_dark_color_male_student"
+                                            android:gravity="center"
+                                            android:visibility="visible">
+
+                                            <TextView
+                                                android:id="@+id/text_view_level_2_abb"
+                                                android:layout_width="@dimen/list_item_text_view_circle_medium"
+                                                android:layout_height="@dimen/list_item_text_view_circle_medium"
+                                                android:background="@drawable/circle_primary_color_male_student"
+                                                android:gravity="center"
+                                                android:text="ABC"
+                                                android:textColor="@color/ColorText"
+                                                android:textSize="@dimen/list_item_abb_text_size"
+                                                android:textStyle="bold"
+                                                android:visibility="visible" />
+                                        </RelativeLayout>
+
+                                    </RelativeLayout>
+
+                                </RelativeLayout>
+
+                                <TextView
+                                    android:id="@+id/text_view_level_1_abb"
+                                    android:layout_width="20sp"
+                                    android:layout_height="20sp"
+                                    android:layout_alignBottom="@+id/relative_layout_level_2_pic_main"
+                                    android:layout_alignLeft="@+id/relative_layout_level_2_pic_main"
+                                    android:layout_alignStart="@+id/relative_layout_level_2_pic_main"
+                                    android:background="@drawable/circle_user_available"
+                                    android:gravity="center"
+                                    android:text="12"
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorText"
+                                    android:textSize="@dimen/list_item_sub_heading_text_size"
+                                    android:visibility="visible" />
+
+                            </RelativeLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="top"
+                                android:layout_marginStart="2dp"
+                                android:layout_marginLeft="2dp"
+                                android:layout_marginTop="4dp"
+                                android:layout_marginEnd="2dp"
+                                android:layout_marginRight="2dp"
+                                android:layout_marginBottom="4dp"
+                                android:layout_weight="3.15"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:weightSum="2">
+
+                                    <TextView
+                                        android:id="@+id/text_view_passing_marks"
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1"
+                                        android:ellipsize="end"
+                                        android:maxLines="1"
+                                        android:text="Passing marks : 40"
+                                        android:textColor="@color/ColorSecondaryText"
+                                        android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                                    <TextView
+                                        android:id="@+id/text_view_maximum_marks"
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1"
+                                        android:ellipsize="end"
+                                        android:maxLines="1"
+                                        android:text="Maximum marks : 100"
+                                        android:textColor="@color/ColorSecondaryText"
+                                        android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/text_view_result_is_final"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="Result is final : Yes"
+                                    android:textColor="@color/ColorSecondaryText"
+                                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+
+                                <TextView
+                                    android:id="@+id/text_view_paper_link_attached"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="Paper link attached - Yes"
+                                    android:textColor="@color/ColorSecondaryText"
+                                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_teacher_has_commented"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="Teacher has commented - Yes"
+                                    android:textColor="@color/ColorSecondaryText"
+                                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/linear_layout_result_uploaded"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:visibility="visible"
+                            android:orientation="vertical">
+
+                            <RelativeLayout
+                                android:id="@+id/relative_layout_result_charts"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/text_view_result"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerHorizontal="true"
+                                    android:layout_marginBottom="8dp"
+                                    android:ellipsize="end"
+                                    android:gravity="center"
+                                    android:maxLines="1"
+                                    android:text="Result : Student has PASSED"
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorPrimaryText"
+                                    android:textSize="@dimen/list_item_heading_text_size"
+                                    android:textStyle="bold" />
+
+                                <FrameLayout
+                                    android:id="@+id/frame_layout_result_charts"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/text_view_result"
+                                    android:layout_centerInParent="true"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center">
+
+                                    <com.txusballesteros.widgets.FitChart
+                                        android:id="@+id/chart_first"
+                                        style="@style/chart_style"
+                                        android:layout_gravity="center"
+                                        app:strokeSize="@dimen/fit_chart_result_stroke_size"
+                                        app:valueStrokeColor="@color/colorHighestMarks" />
+
+                                    <com.txusballesteros.widgets.FitChart
+                                        android:id="@+id/chart_average"
+                                        style="@style/chart_style_1"
+                                        android:layout_gravity="center"
+                                        app:strokeSize="@dimen/fit_chart_result_stroke_size"
+                                        app:valueStrokeColor="@color/colorAverageMarks" />
+
+                                    <com.txusballesteros.widgets.FitChart
+                                        android:id="@+id/chart_student"
+                                        style="@style/chart_style_2"
+                                        android:layout_gravity="center"
+
+                                        app:strokeSize="@dimen/fit_chart_result_stroke_size"
+                                        app:valueStrokeColor="@color/StudentMaleColorPrimary" />
+
+                                    <com.txusballesteros.widgets.FitChart
+                                        android:id="@+id/chart_expected"
+                                        style="@style/chart_style_3"
+                                        android:layout_gravity="center"
+
+                                        app:strokeSize="@dimen/fit_chart_result_stroke_size"
+                                        app:valueStrokeColor="@color/TeacherColorPrimary" />
+
+                                    <com.txusballesteros.widgets.FitChart
+                                        android:id="@+id/chart_passing"
+                                        style="@style/chart_style_4"
+                                        android:layout_gravity="center"
+
+                                        app:strokeSize="@dimen/fit_chart_result_stroke_size"
+                                        app:valueStrokeColor="@color/colorPassingMarks" />
+
+                                    <com.txusballesteros.widgets.FitChart
+                                        android:id="@+id/chart_lowest"
+                                        style="@style/chart_style_5"
+                                        android:layout_gravity="center"
+
+                                        app:strokeSize="@dimen/fit_chart_result_stroke_size"
+                                        app:valueStrokeColor="@color/colorLowestMarks" />
+
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        android:gravity="center"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:id="@+id/text_view_chart_highest"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="center"
+                                            android:maxWidth="200dp"
+                                            android:text="Highest -  95 %"
+                                            android:textColor="@color/colorHighestMarks"
+                                            android:textSize="@dimen/list_item_heading_text_size"
+                                            android:textStyle="bold" />
+
+                                        <TextView
+                                            android:id="@+id/text_view_chart_average"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="center"
+                                            android:maxWidth="200dp"
+                                            android:text="Average -  65 %"
+                                            android:textColor="@color/colorAverageMarks"
+                                            android:textSize="@dimen/list_item_heading_text_size"
+                                            android:textStyle="bold" />
+
+                                        <TextView
+                                            android:id="@+id/text_view_chart_student"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="center"
+                                            android:maxWidth="200dp"
+                                            android:text="Urvi - 75 %"
+                                            android:textColor="@color/StudentMaleColorPrimary"
+                                            android:textSize="@dimen/list_item_title_text_size"
+                                            android:textStyle="bold" />
+
+                                        <TextView
+                                            android:id="@+id/text_view_chart_expected"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="center"
+                                            android:maxWidth="200dp"
+                                            android:text="Expected - 75 %"
+                                            android:textColor="@color/TeacherColorPrimary"
+                                            android:textSize="@dimen/list_item_heading_text_size"
+                                            android:textStyle="bold" />
+
+                                        <TextView
+                                            android:id="@+id/text_view_chart_passing"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="center"
+                                            android:maxWidth="200dp"
+                                            android:text="Passing - 45 %"
+                                            android:textColor="@color/colorPassingMarks"
+                                            android:textSize="@dimen/list_item_heading_text_size"
+                                            android:textStyle="bold" />
+
+                                        <TextView
+                                            android:id="@+id/text_view_chart_lowest"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="center"
+                                            android:maxWidth="200dp"
+                                            android:text="Lowest - 35 %"
+                                            android:textColor="@color/colorLowestMarks"
+                                            android:textSize="@dimen/list_item_heading_text_size"
+                                            android:textStyle="bold" />
+
+                                    </LinearLayout>
+                                </FrameLayout>
+
+                            </RelativeLayout>
+
+                            <TextView
+                                android:id="@+id/text_view_chart_footer"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="2dp"
+                                android:layout_marginTop="8dp"
+                                android:ellipsize="end"
+                                android:maxLines="3"
+                                android:text="Student has scored more than expected. Performance has been exceptional."
+                                android:textAlignment="center"
+                                android:textColor="@color/ColorSecondaryText"
+                                android:textSize="@dimen/list_item_heading_text_size" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_legend_head"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12sp"
+                    android:layout_marginLeft="12sp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginEnd="12sp"
+                    android:layout_marginRight="12sp"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/card_view_legend_left"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="8sp"
+                        android:layout_marginRight="8sp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="@color/ColorCardBackground"
+                        app:cardCornerRadius="@dimen/card_radius"
+                        app:cardElevation="2sp"
+                        app:cardPreventCornerOverlap="false"
+                        app:contentPadding="0dp">
+
+                        <LinearLayout
+                            android:id="@+id/linear_layout_legend_left"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:id="@+id/linear_layout_legend_user"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:id="@+id/view_legend_user"
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_primary_color_male_student" />
+
+                                <TextView
+                                    android:id="@+id/text_view_legend_user"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Pratap Nayar"
+                                    android:textAlignment="center"
+                                    android:textColor="@color/StudentMaleColorPrimary"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/linear_layout_legend_average"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:id="@+id/view_legend_average"
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_average_marks" />
+
+                                <TextView
+                                    android:id="@+id/text_view_legend_average"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Average"
+                                    android:textAlignment="center"
+                                    android:textColor="@color/colorAverageMarks"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/linear_layout_legend_passing"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:id="@+id/view_legend_passing"
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_passing_marks" />
+
+                                <TextView
+                                    android:id="@+id/text_view_legend_passing"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Passing"
+                                    android:textAlignment="center"
+                                    android:textColor="@color/colorPassingMarks"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/card_view_legend_right"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        app:cardBackgroundColor="@color/ColorCardBackground"
+                        app:cardCornerRadius="@dimen/card_radius"
+                        app:cardElevation="2sp"
+                        app:cardPreventCornerOverlap="false"
+                        app:contentPadding="0dp">
+
+                        <LinearLayout
+                            android:id="@+id/linear_layout_legend_right"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:id="@+id/linear_layout_legend_highest"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:id="@+id/view_legend_highest"
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_highest_marks" />
+
+                                <TextView
+                                    android:id="@+id/text_view_legend_highest"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Highest"
+                                    android:textAlignment="center"
+                                    android:textColor="@color/colorHighestMarks"
+                                    android:textSize="@dimen/list_item_sub_heading_text_size"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/linear_layout_legend_lowest"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:id="@+id/view_legend_lowest"
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_lowest_marks" />
+
+                                <TextView
+                                    android:id="@+id/text_view_legend_lowest"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Lowest"
+                                    android:textAlignment="center"
+                                    android:textColor="@color/colorLowestMarks"
+                                    android:textSize="@dimen/list_item_sub_heading_text_size"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/linear_layout_legend_expected"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:id="@+id/view_legend_expected"
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_expected_marks" />
+
+                                <TextView
+                                    android:id="@+id/text_view_legend_expected"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Expected"
+                                    android:textAlignment="center"
+                                    android:textColor="@color/TeacherColorPrimary"
+                                    android:textSize="@dimen/list_item_sub_heading_text_size"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                </LinearLayout>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_view_details"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="12sp"
+                    android:layout_marginLeft="12sp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="12sp"
+                    android:layout_marginRight="12sp"
+                    android:background="@color/ColorCardBackground"
+                    android:visibility="visible"
+                    app:cardElevation="2sp"
+                    card_view:cardCornerRadius="@dimen/card_radius">
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_main_teacher_comment"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginTop="16dp"
+                        android:baselineAligned="false"
+                        android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_view_teacher_comment_tag"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginBottom="12dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Teacher's comment"
+                        android:textAlignment="center"
+                        android:textColor="@color/ColorSecondaryText"
+                        android:textSize="@dimen/list_item_time_stamp_text_size" />
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_teacher"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_marginRight="8dp"
+                        android:baselineAligned="false"
+                        android:minHeight="72dp"
+                        android:orientation="horizontal"
+                        android:weightSum="4">
+
+                        <RelativeLayout
+                            android:id="@+id/relative_layout_circle_main_teacher"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.8"
+                            android:gravity="center">
+
+                            <RelativeLayout
+                                android:id="@+id/relative_layout_circle_sub_main_teacher"
+                                android:layout_width="72dp"
+                                android:layout_height="72dp"
+                                android:layout_centerInParent="true"
+                                android:gravity="center">
+
+                                <RelativeLayout
+                                    android:id="@+id/relative_layout_circle_image_view_pic_teacher"
+                                    android:layout_width="72dp"
+                                    android:layout_height="72dp"
+                                    android:layout_centerInParent="true"
+                                    android:visibility="gone">
+
+                                    <de.hdodenhof.circleimageview.CircleImageView
+                                        android:id="@+id/circle_image_view_pic_teacher"
+                                        android:layout_width="@dimen/list_item_profile_image_circle_medium"
+                                        android:layout_height="@dimen/list_item_profile_image_circle_medium"
+                                        android:layout_centerHorizontal="true"
+                                        android:layout_centerVertical="true"
+                                        android:src="@mipmap/ic_launcher"
+                                        android:visibility="visible" />
+
+                                </RelativeLayout>
+
+                                <RelativeLayout
+                                    android:id="@+id/relative_layout_text_view_abb_teacher"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerInParent="true"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:visibility="visible">
+
+                                    <RelativeLayout
+                                        android:id="@+id/relative_layout_inner_text_view_abb_teacher"
+                                        android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+                                        android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                                        android:layout_centerInParent="true"
+                                        android:layout_gravity="center"
+                                        android:background="@drawable/circle_primary_dark_color_male_student"
+                                        android:gravity="center"
+                                        android:visibility="visible">
+
+                                        <TextView
+                                            android:id="@+id/text_view_abb_teacher"
+                                            android:layout_width="@dimen/list_item_text_view_circle_medium"
+                                            android:layout_height="@dimen/list_item_text_view_circle_medium"
+                                            android:background="@drawable/circle_primary_color_male_student"
+                                            android:gravity="center"
+                                            android:text="ABC"
+                                            android:textColor="@color/ColorText"
+                                            android:textSize="20sp"
+                                            android:textStyle="bold"
+                                            android:visibility="visible" />
+                                    </RelativeLayout>
+                                </RelativeLayout>
+
+                            </RelativeLayout>
+
+                        </RelativeLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginLeft="2dp"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginBottom="4dp"
+                            android:layout_weight="3.2"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/text_view_teacher_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="start"
+                                android:layout_marginBottom="4dp"
+                                android:text="Student name"
+                                android:textAlignment="viewStart"
+                                android:textColor="@color/MainColorPrimary"
+                                android:textSize="@dimen/list_item_title_text_size"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/text_view_teacher_description"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:ellipsize="end"
+                                android:maxLines="3"
+                                android:text="Subject teacher"
+                                android:textColor="@color/ColorSecondaryText"
+                                android:textSize="@dimen/list_item_time_stamp_text_size" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_teacher_comment"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_comment_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:layout_marginBottom="4dp"
+                            app:errorTextAppearance="@style/MyAppTheme.TextInputLayout">
+
+                            <EditText
+                                android:id="@+id/edit_text_comment_title"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="2"
+                                android:hint="Enter title ..."
+                                android:inputType="textMultiLine|textCapSentences"
+                                android:lines="2"
+                                android:maxLines="3"
+                                android:minLines="1"
+                                android:textAlignment="center" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_comment_description"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginBottom="4dp"
+                            app:errorTextAppearance="@style/MyAppTheme.TextInputLayout">
+
+                            <EditText
+                                android:id="@+id/edit_text_comment_description"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="10"
+                                android:gravity="top|center_horizontal"
+                                android:hint="Enter description ..."
+                                android:inputType="textMultiLine|textCapSentences"
+                                android:lines="5"
+                                android:maxLines="10"
+                                android:minLines="3"
+                                android:scrollbars="none"
+                                android:textAlignment="center" />
+
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                    </LinearLayout>
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_view_answer_paper_link"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginEnd="12sp"
+                    android:layout_marginLeft="12sp"
+                    android:layout_marginRight="12sp"
+                    android:layout_marginStart="12sp"
+                    android:layout_marginTop="16dp"
+                    android:background="@color/ColorCardBackground"
+                    android:visibility="visible"
+                    app:cardElevation="2sp"
+                    card_view:cardCornerRadius="@dimen/card_radius">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <CheckBox
+                            android:id="@+id/check_box_answer_uploaded"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="8dp"
+                            android:layout_marginTop="4dp"
+                            android:text="Student answer paper uploaded"
+                            android:textColor="@color/ColorSecondaryText"
+                            android:textSize="@dimen/list_item_heading_text_size"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:id="@+id/linear_layout_answer_paper_link"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/text_view_answer_paper_link"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="start"
+                                    android:layout_margin="2dp"
+                                    android:text="Student answer paper link - "
+                                    android:textSize="@dimen/list_item_time_stamp_text_size" />
+
+                                <in.thinktek.aayaa.tools.SquareLayout
+                                    android:id="@+id/square_layout_answer_paper"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginTop="8dp">
+
+                                    <WebView
+                                        android:id="@+id/web_view_answer_paper"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent" />
+
+                                </in.thinktek.aayaa.tools.SquareLayout>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/linear_layout_answer_paper_buttons"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:weightSum="2">
+                                <Button
+                                    android:id="@+id/button_select_answer_paper_link"
+                                    style="?android:attr/borderlessButtonStyle"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:layout_marginTop="8dp"
+                                    android:background="@color/MainColorPrimary"
+                                    android:text="Select answer paper"
+                                    android:textColor="@color/ColorText" />
+
+                                <Button
+                                    android:id="@+id/button_view_answer_paper_link"
+                                    style="?android:attr/borderlessButtonStyle"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:layout_marginTop="8dp"
+                                    android:background="@color/GuestColorAccent"
+                                    android:text="View answer paper"
+                                    android:textColor="@color/ColorText" />
+
+                            </LinearLayout>
+
+
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_view_solution_paper_link"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginEnd="12sp"
+                    android:layout_marginLeft="12sp"
+                    android:layout_marginRight="12sp"
+                    android:layout_marginStart="12sp"
+                    android:layout_marginTop="16dp"
+                    android:background="@color/ColorCardBackground"
+                    android:visibility="visible"
+                    app:cardElevation="2sp"
+                    card_view:cardCornerRadius="@dimen/card_radius">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        
+                        <LinearLayout
+                            android:id="@+id/linear_layout_solution_paper_link"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/text_view_solution_paper_link"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="start"
+                                    android:layout_margin="2dp"
+                                    android:text="Solution paper link - "
+                                    android:textSize="@dimen/list_item_time_stamp_text_size" />
+
+                                <in.thinktek.aayaa.tools.SquareLayout
+                                    android:id="@+id/square_layout_solution_paper"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginTop="8dp">
+
+                                    <WebView
+                                        android:id="@+id/web_view_solution_paper"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent" />
+
+                                </in.thinktek.aayaa.tools.SquareLayout>
+                            </LinearLayout>
+
+                            <Button
+                                android:id="@+id/button_view_solution_paper_link"
+                                style="?android:attr/borderlessButtonStyle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:background="@color/MainColorPrimary"
+                                android:text="View solution paper link"
+                                android:textColor="@color/ColorText" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_view_question_paper_link"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginEnd="12sp"
+                    android:layout_marginLeft="12sp"
+                    android:layout_marginRight="12sp"
+                    android:layout_marginStart="12sp"
+                    android:layout_marginTop="16dp"
+                    android:background="@color/ColorCardBackground"
+                    android:visibility="visible"
+                    app:cardElevation="2sp"
+                    card_view:cardCornerRadius="@dimen/card_radius">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/linear_layout_question_paper_link"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/text_view_question_paper_link"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="start"
+                                    android:layout_margin="2dp"
+                                    android:text="Question paper link - "
+                                    android:textSize="@dimen/list_item_time_stamp_text_size" />
+
+                                <in.thinktek.aayaa.tools.SquareLayout
+                                    android:id="@+id/square_layout_question_paper"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginTop="8dp">
+
+                                    <WebView
+                                        android:id="@+id/web_view_question_paper"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent" />
+
+                                </in.thinktek.aayaa.tools.SquareLayout>
+                            </LinearLayout>
+
+                            <Button
+                                android:id="@+id/button_view_question_paper_link"
+                                style="?android:attr/borderlessButtonStyle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:background="@color/MainColorPrimary"
+                                android:text="View question paper link"
+                                android:textColor="@color/ColorText" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+                
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="128dp" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_send"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="@dimen/standard_margin"
+            android:layout_marginRight="@dimen/standard_margin"
+            android:layout_marginBottom="@dimen/standard_margin"
+            android:clickable="true"
+            android:focusable="true"
+            app:borderWidth="0dp"
+            app:fabSize="mini"
+            app:layout_behavior="in.thinktek.aayaa.tools.ScrollAwareFABBehavior"
+            app:srcCompat="@drawable/ic_send_white_24dp" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_edit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="@dimen/standard_margin"
+            android:layout_marginLeft="@dimen/standard_margin"
+            android:layout_marginBottom="@dimen/standard_margin"
+            android:clickable="true"
+            android:focusable="true"
+            app:borderWidth="0dp"
+            app:fabSize="mini"
+            app:layout_behavior="in.thinktek.aayaa.tools.ScrollAwareFABBehavior"
+            app:srcCompat="@drawable/ic_edit_white_24dp" />
+
+    </RelativeLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+

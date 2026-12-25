@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_layout_medical_emergency_list"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ColorBackground"
+    android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:baselineAligned="false"
+            android:minHeight="72dp"
+            android:orientation="horizontal"
+            android:weightSum="4">
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="16dp"
+                android:layout_marginStart="16dp"
+                android:layout_weight="0.75">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/circle_image_view_medical_emergency_list_user_pic"
+                    android:layout_width="@dimen/list_item_profile_image_circle_medium"
+                    android:layout_height="@dimen/list_item_profile_image_circle_medium"
+                    android:layout_centerInParent="true"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:src="@mipmap/ic_launcher" />
+
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_margin="16dp"
+                android:layout_weight="3.25"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_medical_emergency_list_user_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:text="Naval Rana"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/MainColorPrimary"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textSize="@dimen/list_item_main_title_text_size"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="visible"
+                    android:id="@+id/linear_layout_take_medical_emergency_class"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp"
+                    android:weightSum="8">
+
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/relative_layout_take_attendance_present"
+                        android:layout_weight="3"
+                        android:gravity="center_horizontal"
+                        android:layout_gravity="center_horizontal"
+                        >
+
+                        <TextView
+                            android:id="@+id/text_view_medical_emergency_class_tag"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentLeft="true"
+                            android:layout_centerInParent="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="Class -"
+                            android:textColor="@color/ColorSecondaryText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                        <TextView
+                            android:id="@+id/text_view_medical_emergency_class"
+                            android:layout_alignParentEnd="true"
+                            android:layout_alignParentRight="true"
+                            android:layout_marginEnd="36dp"
+                            android:layout_marginRight="36dp"
+                            android:gravity="center"
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textAlignment="center"
+                            android:text="6A"
+                            android:textColor="@color/ColorText"
+                            android:background="@drawable/circle_primary_color_teacher"
+                            android:textSize="@dimen/list_item_heading_text_size" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/relative_layout_medical_emergency_roll_number"
+                        android:layout_weight="3"
+                        android:gravity="center_horizontal"
+                        android:layout_gravity="center_horizontal"
+                        >
+
+                        <TextView
+                            android:id="@+id/text_view_medical_emergency_roll_number_tag"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentLeft="true"
+                            android:layout_centerInParent="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="Roll No -"
+                            android:textColor="@color/ColorSecondaryText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                        <TextView
+                            android:id="@+id/text_view_medical_emergency_roll_number"
+                            android:layout_alignParentEnd="true"
+                            android:layout_alignParentRight="true"
+                            android:layout_marginEnd="28dp"
+                            android:layout_marginRight="28dp"
+                            android:gravity="center"
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textAlignment="center"
+                            android:text="15"
+                            android:textColor="@color/ColorText"
+                            android:background="@drawable/circle_primary_color_teacher"
+                            android:textSize="@dimen/list_item_heading_text_size" />
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+            
+        </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="bottom"
+        android:background="@color/colorDivide" />
+</LinearLayout>

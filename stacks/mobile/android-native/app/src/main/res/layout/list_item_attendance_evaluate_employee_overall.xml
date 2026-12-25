@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:layout_marginStart="12sp"
+    android:layout_marginLeft="12sp"
+    android:layout_marginTop="6sp"
+    android:layout_marginEnd="12sp"
+    android:layout_marginRight="12sp"
+    android:layout_marginBottom="6sp"
+    app:cardBackgroundColor="@color/ColorCardBackground"
+    app:cardCornerRadius="@dimen/card_radius"
+    app:cardElevation="@dimen/card_elevation">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/frame_layout_attendance_charts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:gravity="center">
+
+            <com.txusballesteros.widgets.FitChart
+                android:id="@+id/chart_employee"
+                style="@style/chart_style"
+                android:layout_gravity="center"
+
+                app:strokeSize="@dimen/fit_chart_result_stroke_size"
+                app:valueStrokeColor="@color/StudentMaleColorPrimary" />
+
+            <com.txusballesteros.widgets.FitChart
+                android:id="@+id/chart_school"
+                style="@style/chart_style_1"
+                android:layout_gravity="center"
+
+                app:strokeSize="@dimen/fit_chart_result_stroke_size"
+                app:valueStrokeColor="@color/SchoolAdminColorPrimary" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_chart_employee"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxWidth="200dp"
+                    android:text="Student -  95 %"
+                    android:textColor="@color/StudentMaleColorPrimary"
+                    android:textSize="@dimen/list_item_heading_text_size"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/text_view_chart_school"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:maxWidth="200dp"
+                    android:text="School - 75 %"
+                    android:textColor="@color/SchoolAdminColorPrimary"
+                    android:textSize="@dimen/list_item_heading_text_size"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="8dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:layout_weight="4"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_view_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:ellipsize="marquee"
+                android:maxLines="2"
+                android:text="Overall attendance average is 85%"
+                android:textAlignment="center"
+                android:textColor="@color/MainColorPrimary"
+                android:textSize="@dimen/list_item_title_text_size"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/text_view_total"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="4dp"
+                android:ellipsize="marquee"
+                android:minLines="2"
+                android:text="Total number of school days - 254"
+                android:textAlignment="center"
+                android:textColor="@color/ColorSecondaryText"
+                android:textSize="@dimen/list_item_time_stamp_text_size" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

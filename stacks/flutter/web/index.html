@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Aya School — open-source school platform. Teach. Learn. Manage.">
+  <meta name="theme-color" content="#1F362B">
+  <meta name="referrer" content="no-referrer">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Aya School">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Aya School — Teach. Learn. Manage.</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <script>
+    (function () {
+      try {
+        var loc = window.location;
+        var server = null;
+        var pair = null;
+
+        var search = loc.search || '';
+        var nextSearch = search;
+        if (search.length > 1) {
+          var searchParams = new URLSearchParams(search.slice(1));
+          if (searchParams.has('server')) {
+            var rawServer = (searchParams.get('server') || '').trim();
+            if (rawServer) server = rawServer;
+          }
+          if (searchParams.has('server') || searchParams.has('pair')) {
+            searchParams.delete('server');
+            searchParams.delete('pair');
+            var remSearch = searchParams.toString();
+            nextSearch = remSearch ? '?' + remSearch : '';
+          }
+        }
+
+        var hash = loc.hash || '';
+        var nextHash = hash;
+        var qIdx = hash.indexOf('?');
+        if (qIdx >= 0) {
+          var hashPrefix = hash.slice(0, qIdx);
+          var hashParams = new URLSearchParams(hash.slice(qIdx + 1));
+          if (!server && hashParams.has('server')) {
+            var hs = (hashParams.get('server') || '').trim();
+            if (hs) server = hs;
+          }
+          if (!pair && hashParams.has('pair')) {
+            var hp = (hashParams.get('pair') || '').trim();
+            if (hp) pair = hp;
+          }
+          if (hashParams.has('server') || hashParams.has('pair')) {
+            hashParams.delete('server');
+            hashParams.delete('pair');
+            var remHash = hashParams.toString();
+            if (remHash) {
+              nextHash = hashPrefix + '?' + remHash;
+            } else {
+              nextHash = (hashPrefix === '#' || hashPrefix === '#/') ? '' : hashPrefix;
+            }
+          }
+        } else if (hash.length > 1 && hash.charAt(0) === '#') {
+          var fragBody = hash.slice(1);
+          if (fragBody.charAt(0) !== '/' && /(?:^|&)(?:server|pair)=/.test(fragBody)) {
+            var fragParams = new URLSearchParams(fragBody);
+            if (!server && fragParams.has('server')) {
+              var fs = (fragParams.get('server') || '').trim();
+              if (fs) server = fs;
+            }
+            if (!pair && fragParams.has('pair')) {
+              var fp = (fragParams.get('pair') || '').trim();
+              if (fp) pair = fp;
+            }
+            fragParams.delete('server');
+            fragParams.delete('pair');
+            var remFrag = fragParams.toString();
+            nextHash = remFrag ? '#' + remFrag : '';
+          }
+        }
+
+        if (server !== null || pair !== null) {
+          window.__ayaInitialConnect = { server: server, pair: pair };
+        }
+        if ((nextSearch !== search || nextHash !== hash) && window.history && window.history.replaceState) {
+          var nextUrl = (loc.pathname || '/') + nextSearch + nextHash;
+          window.history.replaceState(window.history.state, '', nextUrl);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

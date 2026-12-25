@@ -1,0 +1,318 @@
+<div class="aya-csv-app" id="aya-csv-app">
+  <div class="aya-privacy-strip" role="note">
+    <span class="aya-privacy-dot" aria-hidden="true"></span>
+    <span><strong>100% private &amp; offline:</strong> Your student list is checked right inside this browser tab. Zero bytes are ever uploaded or stored.</span>
+  </div>
+
+  <div class="aya-csv-dropzone" id="aya-csv-dropzone" role="region" aria-label="Upload CSV file">
+    <input type="file" id="aya-csv-file" accept=".csv,text/csv" hidden />
+    <div class="aya-drop-inner">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="17 8 12 3 7 8" />
+        <line x1="12" y1="3" x2="12" y2="15" />
+      </svg>
+      <p class="aya-drop-title">Drop your student CSV or UDISE+ export here</p>
+      <p class="aya-drop-sub">Accepts <code>.csv</code> files up to 5 MB (2,000 rows max). Excel users: <em>File → Save As → CSV</em>.</p>
+      <div class="aya-drop-actions">
+        <button type="button" class="aya-pdf-btn" id="aya-csv-browse">Choose CSV File</button>
+        <button type="button" class="aya-pdf-link" id="aya-csv-sample">Try Sample File</button>
+        <button type="button" class="aya-pdf-link" id="aya-csv-template">Download Blank Template</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="aya-csv-error-banner" class="aya-csv-banner aya-csv-banner-err" hidden role="alert"></div>
+
+  <section id="aya-csv-results" hidden aria-live="polite">
+    <div class="aya-csv-summary">
+      <div class="aya-stat-card">
+        <span>Total Students</span>
+        <strong id="stat-total">0</strong>
+      </div>
+      <div class="aya-stat-card aya-stat-ready">
+        <span>Ready</span>
+        <strong id="stat-ready">0</strong>
+      </div>
+      <div class="aya-stat-card aya-stat-warn">
+        <span>Warnings</span>
+        <strong id="stat-warn">0</strong>
+      </div>
+      <div class="aya-stat-card aya-stat-err">
+        <span>Errors (Must Fix)</span>
+        <strong id="stat-err">0</strong>
+      </div>
+    </div>
+
+    <div class="aya-csv-meta-row">
+      <div id="aya-csv-filename" class="aya-csv-filename"></div>
+      <div class="aya-csv-export-actions">
+        <button type="button" class="aya-pdf-btn" id="aya-csv-download-clean">Download Clean Aya CSV</button>
+        <button type="button" class="aya-pdf-link" id="aya-csv-clear">Clear</button>
+      </div>
+    </div>
+
+    <div id="aya-csv-truncated" class="aya-csv-banner aya-csv-banner-warn" hidden>
+      Only the first <strong>2,000 rows</strong> were checked (Aya imports up to 2,000 students per batch). Split larger files before importing.
+    </div>
+
+    <div class="aya-csv-mapping" id="aya-csv-mapping"></div>
+
+    <div class="aya-csv-filters" role="tablist" aria-label="Filter preview rows">
+      <button type="button" class="aya-filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button type="button" class="aya-filter-pill" data-filter="error" role="tab" aria-selected="false">Errors</button>
+      <button type="button" class="aya-filter-pill" data-filter="warning" role="tab" aria-selected="false">Warnings</button>
+      <button type="button" class="aya-filter-pill" data-filter="ready" role="tab" aria-selected="false">Ready</button>
+    </div>
+
+    <div class="aya-csv-table-wrap">
+      <table class="aya-csv-table">
+        <thead>
+          <tr>
+            <th>Row</th>
+            <th>Status</th>
+            <th>Student</th>
+            <th>Class</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="aya-csv-tbody"></tbody>
+      </table>
+    </div>
+    <p class="aya-csv-footnote" id="aya-csv-footnote"></p>
+  </section>
+</div>
+
+<script>
+  import {
+    BLANK_TEMPLATE_CSV,
+    buildCleanCsv,
+    MAX_FILE_BYTES,
+    SAMPLE_CSV,
+    validateCsv,
+    type ValidationResult,
+  } from '../lib/csv-validator';
+
+  const fileInput = document.getElementById('aya-csv-file') as HTMLInputElement | null;
+  const dropzone = document.getElementById('aya-csv-dropzone');
+  const browseBtn = document.getElementById('aya-csv-browse');
+  const sampleBtn = document.getElementById('aya-csv-sample');
+  const templateBtn = document.getElementById('aya-csv-template');
+  const clearBtn = document.getElementById('aya-csv-clear');
+  const downloadCleanBtn = document.getElementById('aya-csv-download-clean') as HTMLButtonElement | null;
+  const errorBanner = document.getElementById('aya-csv-error-banner');
+  const truncatedBanner = document.getElementById('aya-csv-truncated');
+  const resultsEl = document.getElementById('aya-csv-results');
+  const filenameEl = document.getElementById('aya-csv-filename');
+  const mappingEl = document.getElementById('aya-csv-mapping');
+  const tbody = document.getElementById('aya-csv-tbody');
+  const footnoteEl = document.getElementById('aya-csv-footnote');
+  const filterButtons = [...document.querySelectorAll<HTMLButtonElement>('.aya-filter-pill')];
+
+  let lastResult: ValidationResult | null = null;
+  let lastSourceName = 'aya-students';
+  let activeFilter: 'all' | 'error' | 'warning' | 'ready' = 'all';
+
+  const triggerDownload = (filename: string, content: string) => {
+    const blob = new Blob([content], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const showBanner = (msg: string) => {
+    if (!errorBanner) return;
+    errorBanner.textContent = msg;
+    errorBanner.hidden = false;
+  };
+
+  const hideBanner = () => {
+    if (!errorBanner) return;
+    errorBanner.hidden = true;
+    errorBanner.textContent = '';
+  };
+
+  const esc = (s: string) =>
+    s
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const renderRows = () => {
+    if (!lastResult || !tbody || !footnoteEl) return;
+    const filtered =
+      activeFilter === 'all'
+        ? lastResult.rows
+        : lastResult.rows.filter((r) => r.status === activeFilter);
+    const shown = filtered.slice(0, 50);
+
+    if (shown.length === 0) {
+      tbody.innerHTML =
+        '<tr><td colspan="5" style="text-align:center;color:var(--sl-color-gray-3);padding:1.25rem;">No rows match this filter.</td></tr>';
+      footnoteEl.textContent = '';
+      return;
+    }
+
+    tbody.innerHTML = shown
+      .map((r) => {
+        const badgeLabel = r.status === 'ready' ? 'Ready' : r.status === 'warning' ? 'Warning' : 'Error';
+        const badgeCls =
+          r.status === 'ready'
+            ? 'aya-badge-ready'
+            : r.status === 'warning'
+              ? 'aya-badge-warn'
+              : 'aya-badge-err';
+        const detailHtml =
+          r.issues.length === 0
+            ? '<span class="aya-detail-ok">Looks good</span>'
+            : `<ul class="aya-detail-list">${r.issues.map((i) => `<li>${esc(i.message)}</li>`).join('')}</ul>`;
+        const clsDiv = r.normalized.class_name
+          ? `${esc(r.normalized.class_name)}${r.normalized.div_name ? `-${esc(r.normalized.div_name)}` : ''}`
+          : '—';
+        const subMeta = [
+          r.normalized.roll_number ? `Roll ${esc(r.normalized.roll_number)}` : '',
+          r.normalized.date_of_birth ? esc(r.normalized.date_of_birth) : '',
+          r.normalized.guardian_phone ? esc(r.normalized.guardian_phone) : '',
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        return `<tr>
+          <td class="tabular">${r.rowNumber}</td>
+          <td><span class="aya-status-badge ${badgeCls}">${badgeLabel}</span></td>
+          <td><div>${r.normalized.student_name ? esc(r.normalized.student_name) : '<em class="aya-missing">Missing</em>'}</div>${subMeta ? `<div class="aya-row-meta tabular">${subMeta}</div>` : ''}</td>
+          <td>${clsDiv}</td>
+          <td>${detailHtml}</td>
+        </tr>`;
+      })
+      .join('');
+
+    footnoteEl.textContent =
+      filtered.length > shown.length
+        ? `Showing first ${shown.length} of ${filtered.length} matching rows. Download Clean Aya CSV exports all valid rows.`
+        : `Showing all ${filtered.length} matching row${filtered.length === 1 ? '' : 's'}.`;
+  };
+
+  const renderResult = (name: string, result: ValidationResult) => {
+    lastResult = result;
+    lastSourceName = name.replace(/\.csv$/i, '') || 'aya-students';
+
+    if (result.summaryErrors.length > 0 && result.rows.length === 0) {
+      if (resultsEl) resultsEl.hidden = true;
+      showBanner(result.summaryErrors.join(' '));
+      return;
+    }
+
+    hideBanner();
+    if (resultsEl) resultsEl.hidden = false;
+    if (truncatedBanner) truncatedBanner.hidden = !result.truncated;
+
+    const setStat = (id: string, val: number) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(val);
+    };
+    setStat('stat-total', result.totalRows);
+    setStat('stat-ready', result.readyCount);
+    setStat('stat-warn', result.warningCount);
+    setStat('stat-err', result.errorCount);
+
+    if (filenameEl) {
+      filenameEl.textContent = `Checked locally: ${name}`;
+    }
+    if (downloadCleanBtn) {
+      const exportable = result.readyCount + result.warningCount;
+      downloadCleanBtn.disabled = exportable === 0;
+      downloadCleanBtn.textContent =
+        exportable > 0 ? `Download Clean Aya CSV (${exportable} rows)` : 'No Valid Rows to Export';
+    }
+
+    if (mappingEl) {
+      const mappedChips = result.mappedColumns
+        .map((c) => `<span class="aya-map-chip"><strong>${esc(c.sourceHeader)}</strong> → ${esc(c.targetField)}</span>`)
+        .join('');
+      const unmappedNote =
+        result.unmappedHeaders.length > 0
+          ? `<div class="aya-unmapped-note">Ignored extra column(s): ${result.unmappedHeaders.map((h) => `<code>${esc(h)}</code>`).join(', ')}</div>`
+          : '';
+      mappingEl.innerHTML = `<div class="aya-map-label">Matched columns:</div><div class="aya-map-chips">${mappedChips}</div>${unmappedNote}`;
+    }
+
+    activeFilter = result.errorCount > 0 ? 'error' : 'all';
+    filterButtons.forEach((b) => {
+      const isActive = b.dataset.filter === activeFilter;
+      b.classList.toggle('is-active', isActive);
+      b.setAttribute('aria-selected', String(isActive));
+    });
+    renderRows();
+  };
+
+  const handleFile = (file: File) => {
+    if (file.size > MAX_FILE_BYTES) {
+      showBanner('File is larger than 5 MB. Save just one class or split it into smaller CSV files.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const content = typeof reader.result === 'string' ? reader.result : '';
+      renderResult(file.name, validateCsv(content));
+    };
+    reader.onerror = () => showBanner('Could not read that file. Please try exporting it again as UTF-8 CSV.');
+    reader.readAsText(file, 'utf-8');
+  };
+
+  browseBtn?.addEventListener('click', () => fileInput?.click());
+  fileInput?.addEventListener('change', () => {
+    const file = fileInput.files?.[0];
+    if (file) handleFile(file);
+  });
+
+  dropzone?.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzone.classList.add('is-dragover');
+  });
+  dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('is-dragover'));
+  dropzone?.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('is-dragover');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) handleFile(file);
+  });
+
+  sampleBtn?.addEventListener('click', () => {
+    renderResult('sample-grade-5a.csv', validateCsv(SAMPLE_CSV));
+  });
+
+  templateBtn?.addEventListener('click', () => {
+    triggerDownload('aya-students-template.csv', BLANK_TEMPLATE_CSV);
+  });
+
+  downloadCleanBtn?.addEventListener('click', () => {
+    if (!lastResult) return;
+    triggerDownload(`${lastSourceName}-aya-ready.csv`, buildCleanCsv(lastResult.rows));
+  });
+
+  clearBtn?.addEventListener('click', () => {
+    lastResult = null;
+    if (fileInput) fileInput.value = '';
+    if (resultsEl) resultsEl.hidden = true;
+    hideBanner();
+  });
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter as 'all' | 'error' | 'warning' | 'ready';
+      activeFilter = f || 'all';
+      filterButtons.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle('is-active', isActive);
+        b.setAttribute('aria-selected', String(isActive));
+      });
+      renderRows();
+    });
+  });
+</script>

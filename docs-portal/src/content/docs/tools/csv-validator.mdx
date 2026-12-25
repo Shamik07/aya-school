@@ -1,0 +1,35 @@
+---
+title: CSV / UDISE+ Student List Checker
+description: Check your school's Excel CSV or UDISE+ student list for typos, duplicate roll numbers, and phone format issues right inside your browser — zero bytes uploaded.
+---
+
+import CsvValidator from '../../../components/CsvValidator.astro';
+
+Test your student and parent spreadsheet **before** Day 2 onboarding. Catch missing names, duplicate roll numbers, awkward date formats, and incomplete mobile numbers, then download a clean, Aya-ready CSV.
+
+<CsvValidator />
+
+## Accepted Columns
+
+Your spreadsheet does **not** need exact header names — common Excel and UDISE+ headers are recognized automatically:
+
+| Aya Column | Required | Also Accepted | Example |
+|---|---|---|---|
+| `student_name` | **Yes** | `name`, `full_name`, `pupil_name`, `learner_name`, `name_of_student` | `Aarav Deshmukh` |
+| `class_name` | **Yes** | `class`, `grade`, `std`, `standard`, `class_std` | `Grade 5` |
+| `div_name` | No *(defaults to `A`)* | `division`, `div`, `section`, `sec` | `A` |
+| `roll_number` | No | `roll_no`, `roll`, `sr_no`, `serial_no` | `1` *(1–999)* |
+| `date_of_birth` | No | `dob`, `birth_date`, `birthdate` | `2016-04-12` or `12/04/2016` |
+| `sex` | No | `gender` | `M`, `F`, `Male`, `Female`, `Other` |
+| `udise_pen` | No | `pen`, `student_pen`, `permanent_education_number`, `udise_student_id` | `21456789012` |
+| `apaar_id` | No | `apaar`, `apaar_no`, `apaar_number`, `abc_id` | `123456789012` |
+| `guardian_name` | No | `parent_name`, `father_name`, `mother_name`, `guardian` | `Sneha Deshmukh` |
+| `guardian_phone` | No | `parent_phone`, `mobile`, `mobile_no`, `phone`, `contact_no`, `parent_mobile` | `9820100001` |
+| `guardian_email` | No | `parent_email`, `email`, `email_id` | `parent@example.com` |
+
+## What happens next?
+
+1. Fix any **Errors** (missing student name or class) in Excel or Google Sheets.
+2. Review any **Warnings** (duplicate roll numbers, invalid phone numbers, unrecognized dates).
+3. Click **Download Clean Aya CSV** to get a neatly formatted file with normalized dates (`YYYY-MM-DD`) and 10-digit Indian mobile numbers.
+4. Upload it inside Aya on **Day 2** of the [7-Day School Onboarding Checklist](/guides/school-onboarding/#day-2--upload-students--parents-csvudise), and click **Preview before saving**.

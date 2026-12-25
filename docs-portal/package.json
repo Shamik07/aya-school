@@ -1,0 +1,21 @@
+{
+  "name": "aya-docs-portal",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "sync": "bun scripts/sync-assets.ts",
+    "predev": "bun run sync",
+    "dev": "astro dev",
+    "prebuild": "bun run sync",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "bun run build && bun run verify",
+    "verify": "bun scripts/verify-dist.ts"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "@scalar/api-reference": "^1.89.0",
+    "astro": "^7.5.3"
+  }
+}

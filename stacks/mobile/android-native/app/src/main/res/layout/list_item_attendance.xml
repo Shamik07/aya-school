@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_layout_attendance"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ColorBackground"
+    android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:baselineAligned="false"
+            android:minHeight="72dp"
+            android:orientation="horizontal"
+            android:weightSum="4">
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.75"
+                android:gravity="center">
+
+                <RelativeLayout
+                    android:id="@+id/relative_layout_month_pic_main"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_attendance_month_pic"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:layout_marginLeft="4dp"
+                        android:layout_marginStart="4dp"
+                        android:visibility="gone">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/circle_image_view_attendance_month_pic"
+                            android:layout_width="@dimen/list_item_profile_image_circle_medium"
+                            android:layout_height="@dimen/list_item_profile_image_circle_medium"
+                            android:layout_centerHorizontal="true"
+                            android:layout_centerVertical="true"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="visible" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_outer_text_view_attendance_abb_month"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="4dp"
+                        android:layout_marginStart="4dp"
+                        android:gravity="center"
+                        android:visibility="visible">
+
+                        <RelativeLayout
+                            android:id="@+id/relative_layout_inner_text_view_attendance_abb_month"
+                            android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+                            android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                            android:layout_gravity="center"
+                            android:layout_marginLeft="6dp"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/circle_primary_dark_color_male_student"
+                            android:gravity="center"
+                            android:visibility="visible">
+
+                            <TextView
+                                android:id="@+id/text_view_attendance_abb_month"
+                                android:layout_width="@dimen/list_item_text_view_circle_medium"
+                                android:layout_height="@dimen/list_item_text_view_circle_medium"
+                                android:background="@drawable/circle_primary_color_male_student"
+                                android:gravity="center"
+                                android:text="JAN"
+                                android:textColor="@color/ColorText"
+                                android:textSize="@dimen/list_item_abb_text_size"
+                                android:textStyle="bold"
+                                android:visibility="visible" />
+                        </RelativeLayout>
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/text_view_attendance_day_number"
+                    android:layout_width="28sp"
+                    android:layout_height="28sp"
+                    android:layout_alignBottom="@+id/relative_layout_month_pic_main"
+                    android:layout_alignLeft="@+id/relative_layout_month_pic_main"
+                    android:layout_alignStart="@+id/relative_layout_month_pic_main"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/circle_primary_dark_color_male_student"
+                    android:gravity="center"
+                    android:text="23"
+                    android:textAlignment="center"
+                    android:textColor="@color/ColorText"
+                    android:textSize="@dimen/list_item_sub_heading_text_size"
+                    android:visibility="visible" />
+
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="2dp"
+                android:layout_marginLeft="2dp"
+                android:layout_marginEnd="2dp"
+                android:layout_marginStart="2dp"
+                android:layout_marginRight="2dp"
+                android:layout_weight="3.25"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_attendance_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginTop="2dp"
+                    android:maxLines="1"
+                    android:layout_gravity="start"
+                    android:text="User Name"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/MainColorPrimary"
+                    android:textSize="@dimen/list_item_title_text_size"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_attendance_overall"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/text_view_attendance_tag"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginLeft="2dp"
+                    android:gravity="center"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Attendance - "
+                    android:textColor="@color/ColorSecondaryText"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                    <TextView
+                        android:id="@+id/text_view_attendance_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textStyle="bold"
+                        android:background="@drawable/bg_bubble_attendance_present"
+                        android:text="Present"
+                        android:textColor="@color/ColorWhite"
+                        android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                </LinearLayout>
+
+                <!-- Row 3 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:baselineAligned="false"
+                    android:layout_marginTop="4dp"
+                    android:id="@+id/linear_layout_attendance_main"
+                    android:visibility="visible"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="4dp"
+                    android:weightSum="10">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:id="@+id/linear_layout_attendance_1"
+                        android:layout_weight="1"
+                        android:visibility="visible"
+                        android:gravity="center">
+                        <TextView
+                            android:id="@+id/text_view_lecture_hour_number_attendance_1"
+                            android:layout_width="@dimen/attendance_circle_item_small_size"
+                            android:layout_height="@dimen/attendance_circle_item_small_size"
+                            android:gravity="center"
+                            android:background="@drawable/circle_attendance_present"
+                            android:text="P"
+                            android:textAllCaps="true"
+                            android:maxLines="1"
+                            android:textStyle="bold"
+                            android:textAlignment="center"
+                            android:textColor="@color/ColorText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:id="@+id/linear_layout_attendance_2"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/text_view_lecture_hour_number_attendance_2"
+                            android:layout_width="@dimen/attendance_circle_item_small_size"
+                            android:layout_height="@dimen/attendance_circle_item_small_size"
+                            android:gravity="center"
+                            android:background="@drawable/circle_attendance_absent"
+                            android:text="A"
+                            android:textAllCaps="true"
+                            android:maxLines="1"
+                            android:textStyle="bold"
+                            android:textAlignment="center"
+                            android:textColor="@color/ColorText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:id="@+id/linear_layout_attendance_3"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/text_view_lecture_hour_number_attendance_3"
+                            android:layout_width="@dimen/attendance_circle_item_small_size"
+                            android:layout_height="@dimen/attendance_circle_item_small_size"
+                            android:gravity="center"
+                            android:background="@drawable/circle_attendance_present"
+                            android:text="P"
+                            android:textAllCaps="true"
+                            android:maxLines="1"
+                            android:textStyle="bold"
+                            android:textAlignment="center"
+                            android:textColor="@color/ColorText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:id="@+id/linear_layout_attendance_4"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/text_view_lecture_hour_number_attendance_4"
+                            android:layout_width="@dimen/attendance_circle_item_small_size"
+                            android:layout_height="@dimen/attendance_circle_item_small_size"
+                            android:gravity="center"
+                            android:background="@drawable/circle_attendance_present"
+                            android:text="P"
+                            android:textAllCaps="true"
+                            android:maxLines="1"
+                            android:textStyle="bold"
+                            android:textAlignment="center"
+                            android:textColor="@color/ColorText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:id="@+id/linear_layout_attendance_5"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/text_view_lecture_hour_number_attendance_5"
+                            android:layout_width="@dimen/attendance_circle_item_small_size"
+                            android:layout_height="@dimen/attendance_circle_item_small_size"
+                            android:gravity="center"
+                            android:background="@drawable/circle_attendance_present"
+                            android:text="P"
+                            android:textAllCaps="true"
+                            android:maxLines="1"
+                            android:textStyle="bold"
+                            android:textAlignment="center"
+                            android:textColor="@color/ColorText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:id="@+id/linear_layout_attendance_6"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/text_view_lecture_hour_number_attendance_6"
+                            android:layout_width="@dimen/attendance_circle_item_small_size"
+                            android:layout_height="@dimen/attendance_circle_item_small_size"
+                            android:gravity="center"
+                            android:background="@drawable/circle_attendance_present"
+                            android:text="P"
+                            android:textAllCaps="true"
+                            android:maxLines="1"
+                            android:textStyle="bold"
+                            android:textAlignment="center"
+                            android:textColor="@color/ColorText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:id="@+id/linear_layout_attendance_7"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/text_view_lecture_hour_number_attendance_7"
+                            android:layout_width="@dimen/attendance_circle_item_small_size"
+                            android:layout_height="@dimen/attendance_circle_item_small_size"
+                            android:gravity="center"
+                            android:background="@drawable/circle_attendance_present"
+                            android:text="P"
+                            android:textAllCaps="true"
+                            android:maxLines="1"
+                            android:textStyle="bold"
+                            android:textAlignment="center"
+                            android:textColor="@color/ColorText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:id="@+id/linear_layout_attendance_8"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/text_view_lecture_hour_number_attendance_8"
+                            android:layout_width="@dimen/attendance_circle_item_small_size"
+                            android:layout_height="@dimen/attendance_circle_item_small_size"
+                            android:gravity="center"
+                            android:background="@drawable/circle_attendance_present"
+                            android:text="P"
+                            android:textAllCaps="true"
+                            android:maxLines="1"
+                            android:textStyle="bold"
+                            android:textAlignment="center"
+                            android:textColor="@color/ColorText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:id="@+id/linear_layout_attendance_9"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/text_view_lecture_hour_number_attendance_9"
+                            android:layout_width="@dimen/attendance_circle_item_small_size"
+                            android:layout_height="@dimen/attendance_circle_item_small_size"
+                            android:gravity="center"
+                            android:background="@drawable/circle_attendance_present"
+                            android:text="P"
+                            android:textAllCaps="true"
+                            android:maxLines="1"
+                            android:textStyle="bold"
+                            android:textAlignment="center"
+                            android:textColor="@color/ColorText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:id="@+id/linear_layout_attendance_10"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/text_view_lecture_hour_number_attendance_10"
+                            android:layout_width="@dimen/attendance_circle_item_small_size"
+                            android:layout_height="@dimen/attendance_circle_item_small_size"
+                            android:gravity="center"
+                            android:background="@drawable/circle_attendance_present"
+                            android:text="P"
+                            android:textAllCaps="true"
+                            android:maxLines="1"
+                            android:textStyle="bold"
+                            android:textAlignment="center"
+                            android:textColor="@color/ColorText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_attendance_tag_main"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="visible"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:weightSum="10">
+
+                    <TextView
+                        android:layout_width="@dimen/global_item_avatar_small_size"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:id="@+id/text_view_lecture_hour_number_attendance_tag_1"
+                        android:text="1"
+                        android:textAlignment="center"
+                        android:textColor="@color/ColorReverseText"
+                        android:textSize="@dimen/list_item_small_text_size" />
+
+                    <TextView
+                        android:layout_width="@dimen/global_item_avatar_small_size"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:id="@+id/text_view_lecture_hour_number_attendance_tag_2"
+                        android:text="2"
+                        android:textAlignment="center"
+                        android:textColor="@color/ColorReverseText"
+                        android:textSize="@dimen/list_item_small_text_size" />
+
+                    <TextView
+                        android:layout_width="@dimen/global_item_avatar_small_size"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:id="@+id/text_view_lecture_hour_number_attendance_tag_3"
+                        android:text="3"
+                        android:textAlignment="center"
+                        android:textColor="@color/ColorReverseText"
+                        android:textSize="@dimen/list_item_small_text_size" />
+
+                    <TextView
+                        android:layout_width="@dimen/global_item_avatar_small_size"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:id="@+id/text_view_lecture_hour_number_attendance_tag_4"
+                        android:text="4"
+                        android:textAlignment="center"
+                        android:textColor="@color/ColorReverseText"
+                        android:textSize="@dimen/list_item_small_text_size" />
+
+                    <TextView
+                        android:layout_width="@dimen/global_item_avatar_small_size"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:id="@+id/text_view_lecture_hour_number_attendance_tag_5"
+                        android:text="5"
+                        android:textAlignment="center"
+                        android:textColor="@color/ColorReverseText"
+                        android:textSize="@dimen/list_item_small_text_size" />
+
+                    <TextView
+                        android:layout_width="@dimen/global_item_avatar_small_size"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:id="@+id/text_view_lecture_hour_number_attendance_tag_6"
+                        android:text="6"
+                        android:textAlignment="center"
+                        android:textColor="@color/ColorReverseText"
+                        android:textSize="@dimen/list_item_small_text_size" />
+
+                    <TextView
+                        android:layout_width="@dimen/global_item_avatar_small_size"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:id="@+id/text_view_lecture_hour_number_attendance_tag_7"
+                        android:text="7"
+                        android:textAlignment="center"
+                        android:textColor="@color/ColorReverseText"
+                        android:textSize="@dimen/list_item_small_text_size" />
+
+                    <TextView
+                        android:layout_width="@dimen/global_item_avatar_small_size"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:id="@+id/text_view_lecture_hour_number_attendance_tag_8"
+                        android:text="8"
+                        android:textAlignment="center"
+                        android:textColor="@color/ColorReverseText"
+                        android:textSize="@dimen/list_item_small_text_size" />
+
+                    <TextView
+                        android:layout_width="@dimen/global_item_avatar_small_size"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:id="@+id/text_view_lecture_hour_number_attendance_tag_9"
+                        android:text="9"
+                        android:textAlignment="center"
+                        android:textColor="@color/ColorReverseText"
+                        android:textSize="@dimen/list_item_small_text_size" />
+
+                    <TextView
+                        android:layout_width="@dimen/global_item_avatar_small_size"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="1dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:id="@+id/text_view_lecture_hour_number_attendance_tag_10"
+                        android:text="10"
+                        android:textAlignment="center"
+                        android:textColor="@color/ColorReverseText"
+                        android:textSize="@dimen/list_item_small_text_size" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    <View
+        android:id="@+id/view_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="bottom"
+        android:background="@color/colorDivide" />
+</LinearLayout>

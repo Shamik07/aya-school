@@ -1,0 +1,77 @@
+# Read-only local historical archives, raw 2019 PII SQL dumps, founder photos, and legacy root docker dir
+/legacy/
+/Aya photos/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Secrets, keys, signing, service accounts & Firebase configs (NEVER commit)
+.env
+.env.*
+!.env.example
+!deploy/**/.env.example
+*.pem
+*.ppk
+*.jks
+*.keystore
+*.cer
+*.key
+*.p12
+*.pfx
+keystore.properties
+local.properties
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*firebase*export*.json
+*credentials*.json
+
+# Raw database exports, backups & CSV rosters (only schema/migrations/synthetic seeds in stacks/db/ are allowed)
+*.dump
+*.sql.gz
+*.sql.bz2
+*.sql.zip
+Dump*.sql
+backup*.sql
+*backup*.sql
+*data.sql
+*Data.sql
+*student_list*.csv
+*guest_schools*.csv
+
+# Unverified school-specific uploaded assets (keep only UI chrome under app_elements/)
+stacks/backend/php/public/files/images/school/
+
+# Override machine-global *.jar ignore ONLY for verified Gradle wrapper JAR
+!stacks/mobile/android-native/gradle/wrapper/gradle-wrapper.jar
+
+# Dependencies, caches & build outputs across all polyglot stacks
+**/node_modules/
+**/dist/
+**/build/
+**/.gradle/
+**/.dart_tool/
+**/.fvm/flutter_sdk
+**/ephemeral/
+**/vendor/
+**/target/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.mypy_cache/
+**/.pytest_cache/
+**/.ruff_cache/
+*.apk
+*.aab
+*.ipa
+*.tsbuildinfo
+/.dev/
+pytest-results.xml
+**/test-results/
+**/playwright-report/
+**/storybook-static/
+**/.wrangler/

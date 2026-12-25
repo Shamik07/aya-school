@@ -1,0 +1,660 @@
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:fillViewport="true"
+    tools:context="in.thinktek.aayaa.ui.fragment.WorkFragment">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:textAlignment="center">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:weightSum="6"
+                            android:orientation="horizontal">
+                            <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+                                xmlns:app="http://schemas.android.com/apk/res-auto"
+                                android:id="@+id/cardViewDaysTillNextSalary"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_margin="2dp"
+                                android:layout_weight="1"
+                                app:cardCornerRadius="2dp"
+                                app:cardElevation="1dp"
+                                app:cardPreventCornerOverlap="false"
+                                app:contentPadding="0dp">
+
+                                <LinearLayout
+                                    android:id="@+id/linearLayoutDaysTillNextSalary"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="top|center_vertical"
+                                    android:orientation="vertical">
+
+                                    <FrameLayout
+                                        android:id="@+id/frameLayoutHeaderDaysTillNextSalary"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:background="@color/StaffColorPrimary"
+                                        android:padding="2dp">
+
+                                        <TextView
+                                            android:id="@+id/textViewHeaderDaysTillNextSalary"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center_horizontal"
+                                            android:gravity="center_horizontal"
+                                            android:text="Days till next salary"
+                                            android:textAlignment="center"
+                                            android:textColor="@color/ColorText"
+                                            android:textSize="12dp"
+                                            android:textStyle="normal" />
+                                    </FrameLayout>
+
+                                    <FrameLayout
+                                        android:id="@+id/frameLayoutDaysTillNextSalary"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_below="@+id/frameLayoutHeaderLeavesAvailable"
+                                        android:background="@color/ColorText"
+                                        android:padding="5dp"
+                                        android:layout_gravity="center">
+
+                                        <TextView
+                                            android:id="@+id/textViewDaysTillNextSalary"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:gravity="center_horizontal"
+                                            android:text="15"
+                                            android:textAlignment="center"
+                                            android:textColor="@color/ColorPrimaryText"
+                                            android:textSize="32dp"
+                                            android:textStyle="normal" />
+                                    </FrameLayout>
+                                </LinearLayout>
+                            </androidx.cardview.widget.CardView>
+
+                            <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+                                xmlns:app="http://schemas.android.com/apk/res-auto"
+                                android:id="@+id/cardViewUpComingHoliday"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="2dp"
+                                android:layout_weight="5"
+                                app:cardCornerRadius="2dp"
+                                app:cardElevation="1dp"
+                                app:cardPreventCornerOverlap="false"
+                                app:contentPadding="0dp">
+
+                                <LinearLayout
+                                    android:id="@+id/linearLayoutUpComingHoliday"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_vertical"
+                                    android:orientation="vertical">
+
+                                    <FrameLayout
+                                        android:id="@+id/frameLayoutHeaderUpComingHoliday"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:background="@color/StaffColorPrimary"
+                                        android:padding="2dp">
+
+                                        <TextView
+                                            android:id="@+id/textViewHeaderUpComingHoliday"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center_horizontal"
+                                            android:gravity="center_horizontal"
+                                            android:text="Up coming holiday"
+                                            android:textAlignment="center"
+                                            android:textColor="@color/ColorText"
+                                            android:textSize="12dp"
+                                            android:textStyle="normal" />
+                                    </FrameLayout>
+
+                                    <FrameLayout
+                                        android:id="@+id/frameLayoutUpComingHoliday"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_below="@+id/frameLayoutHeaderAttendanceThisWeek"
+                                        android:background="@color/ColorText"
+                                        android:padding="5dp">
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center"
+                                            android:layout_gravity="center"
+                                            android:weightSum="3">
+
+                                            <FrameLayout
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:gravity="center"
+                                                android:layout_weight="1"
+                                                android:layout_gravity="center">
+
+                                                <ImageView
+                                                    android:layout_width="56dp"
+                                                    android:layout_height="56dp"
+                                                    android:id="@+id/imageViewCircleUpComingHolidays"
+                                                    android:background="@drawable/circle_primary_dark_color_staff"
+                                                    android:layout_gravity="center" />
+                                                <TextView
+                                                    android:layout_width="48dp"
+                                                    android:layout_height="48dp"
+                                                    android:text="8"
+                                                    android:textSize="32dp"
+                                                    android:id="@+id/textViewCircleUpComingHoliday"
+                                                    android:textColor="@color/ColorText"
+                                                    android:background="@drawable/circle_primary_color_staff"
+                                                    android:layout_gravity="center"
+                                                    android:textAlignment="center"
+                                                    android:gravity="center" />
+                                            </FrameLayout>
+
+                                            <TextView
+                                                android:id="@+id/textViewUpComingHoliday"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_weight="2"
+                                                android:gravity="center_horizontal"
+                                                android:text="Independence Day \n 15th August"
+                                                android:textAlignment="center"
+                                                android:textColor="@color/ColorPrimaryText"
+                                                android:textSize="18dp"
+                                                android:textStyle="normal" />
+                                        </LinearLayout>
+                                    </FrameLayout>
+                                </LinearLayout>
+                            </androidx.cardview.widget.CardView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:weightSum="6"
+                            android:orientation="horizontal">
+                            <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+                                xmlns:app="http://schemas.android.com/apk/res-auto"
+                                android:id="@+id/cardViewLeavesAvailable"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_margin="2dp"
+                                android:layout_weight="1"
+                                app:cardCornerRadius="2dp"
+                                app:cardElevation="1dp"
+                                app:cardPreventCornerOverlap="false"
+                                app:contentPadding="0dp">
+
+                                <LinearLayout
+                                    android:id="@+id/linearLayoutLeavesAvailable"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="top|center_vertical"
+                                    android:orientation="vertical">
+
+                                    <FrameLayout
+                                        android:id="@+id/frameLayoutHeaderLeavesAvailable"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:background="@color/StaffColorPrimary"
+                                        android:padding="2dp">
+
+                                        <TextView
+                                            android:id="@+id/textViewHeaderLeavesAvailable"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center_horizontal"
+                                            android:gravity="center_horizontal"
+                                            android:text="Leaves available"
+                                            android:textAlignment="center"
+                                            android:textColor="@color/ColorText"
+                                            android:textSize="12dp"
+                                            android:textStyle="normal" />
+                                    </FrameLayout>
+
+                                    <FrameLayout
+                                        android:id="@+id/frameLayoutLeavesAvailable"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_below="@+id/frameLayoutHeaderLeavesAvailable"
+                                        android:background="@color/ColorText"
+                                        android:padding="5dp"
+                                        android:layout_gravity="center">
+
+                                        <TextView
+                                            android:id="@+id/textViewLeavesAvailable"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:gravity="center_horizontal"
+                                            android:text="3"
+                                            android:textAlignment="center"
+                                            android:textColor="@color/ColorPrimaryText"
+                                            android:textSize="32dp"
+                                            android:textStyle="normal" />
+                                    </FrameLayout>
+                                </LinearLayout>
+                            </androidx.cardview.widget.CardView>
+
+                            <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+                                xmlns:app="http://schemas.android.com/apk/res-auto"
+                                android:id="@+id/cardViewAttendanceThisWeek"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="2dp"
+                                android:layout_weight="5"
+                                app:cardCornerRadius="2dp"
+                                app:cardElevation="1dp"
+                                app:cardPreventCornerOverlap="false"
+                                app:contentPadding="0dp">
+
+                                <LinearLayout
+                                    android:id="@+id/linearLayoutAttendanceThisWeek"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center_vertical"
+                                    android:orientation="vertical">
+
+                                    <FrameLayout
+                                        android:id="@+id/frameLayoutHeaderAttendanceThisWeek"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:background="@color/StaffColorPrimary"
+                                        android:padding="2dp">
+
+                                        <TextView
+                                            android:id="@+id/textViewHeaderAttendanceThisWeek"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center_horizontal"
+                                            android:gravity="center_horizontal"
+                                            android:text="Attendance this week"
+                                            android:textAlignment="center"
+                                            android:textColor="@color/ColorText"
+                                            android:textSize="12dp"
+                                            android:textStyle="normal" />
+                                    </FrameLayout>
+
+                                    <FrameLayout
+                                        android:id="@+id/frameLayoutAttendanceThisWeek"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_below="@+id/frameLayoutHeaderAttendanceThisWeek"
+                                        android:background="@color/ColorText"
+                                        android:padding="5dp">
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center"
+                                            android:layout_gravity="center"
+                                            android:orientation="horizontal"
+                                            android:weightSum="7">
+                                            <LinearLayout
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="match_parent"
+                                                android:id="@+id/linearLayoutWorkAttendanceThisWeekRow1"
+                                                android:layout_gravity="center"
+                                                android:orientation="vertical"
+                                                android:layout_weight="1"
+                                                android:gravity="center_vertical|center_horizontal">
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:layout_margin="2dp"
+                                                    android:textColor="@color/ColorPrimaryText"
+                                                    android:textAlignment="center"
+                                                    android:text="S"
+                                                    android:textSize="14dp"/>
+                                                <TextView
+                                                    android:layout_width="20dp"
+                                                    android:layout_height="20dp"
+                                                    android:id="@+id/textViewWorkAttendanceThisWeekRow1"
+                                                    android:textColor="@color/ColorText"
+                                                    android:layout_margin="2dp"
+                                                    android:background="@drawable/circle_work_attendance_holiday"
+                                                    android:text="H"
+                                                    android:textSize="16dp"
+                                                    android:gravity="center" />
+                                            </LinearLayout>
+                                            <LinearLayout
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="match_parent"
+                                                android:id="@+id/linearLayoutWorkAttendanceThisWeekRow2"
+                                                android:layout_gravity="center"
+                                                android:orientation="vertical"
+                                                android:layout_weight="1"
+                                                android:gravity="center_vertical|center_horizontal">
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:layout_margin="2dp"
+                                                    android:textColor="@color/ColorPrimaryText"
+                                                    android:textAlignment="center"
+                                                    android:text="N"
+                                                    android:textSize="14dp"/>
+                                                <TextView
+                                                    android:layout_width="20dp"
+                                                    android:layout_height="20dp"
+                                                    android:id="@+id/textViewWorkAttendanceThisWeekRow2"
+                                                    android:textColor="@color/ColorText"
+                                                    android:layout_margin="2dp"
+                                                    android:background="@drawable/circle_work_attendance_present"
+                                                    android:textAlignment="center"
+                                                    android:text="P"
+                                                    android:textSize="16dp"/>
+                                            </LinearLayout>
+                                            <LinearLayout
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="match_parent"
+                                                android:id="@+id/linearLayoutWorkAttendanceThisWeekRow3"
+                                                android:layout_gravity="center"
+                                                android:orientation="vertical"
+                                                android:layout_weight="1"
+                                                android:gravity="center_vertical|center_horizontal">
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:layout_margin="2dp"
+                                                    android:textColor="@color/ColorPrimaryText"
+                                                    android:textAlignment="center"
+                                                    android:text="T"
+                                                    android:textSize="14dp"/>
+                                                <TextView
+                                                    android:layout_width="20dp"
+                                                    android:layout_height="20dp"
+                                                    android:id="@+id/textViewWorkAttendanceThisWeekRow3"
+                                                    android:textColor="@color/ColorText"
+                                                    android:layout_margin="2dp"
+                                                    android:background="@drawable/circle_work_attendance_present"
+                                                    android:textAlignment="center"
+                                                    android:text="P"
+                                                    android:textSize="16dp"/>
+                                            </LinearLayout>
+                                            <LinearLayout
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="match_parent"
+                                                android:id="@+id/linearLayoutWorkAttendanceThisWeekRow4"
+                                                android:layout_gravity="center"
+                                                android:orientation="vertical"
+                                                android:layout_weight="1"
+                                                android:gravity="center_vertical|center_horizontal">
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:layout_margin="2dp"
+                                                    android:textColor="@color/ColorPrimaryText"
+                                                    android:textAlignment="center"
+                                                    android:text="W"
+                                                    android:textSize="14dp"/>
+                                                <TextView
+                                                    android:layout_width="20dp"
+                                                    android:layout_height="20dp"
+                                                    android:id="@+id/textViewWorkAttendanceThisWeekRow4"
+                                                    android:textColor="@color/ColorText"
+                                                    android:layout_margin="2dp"
+                                                    android:background="@drawable/circle_work_attendance_present"
+                                                    android:textAlignment="center"
+                                                    android:text="P"
+                                                    android:textSize="16dp"/>
+                                            </LinearLayout>
+                                            <LinearLayout
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="match_parent"
+                                                android:id="@+id/linearLayoutWorkAttendanceThisWeekRow5"
+                                                android:layout_gravity="center"
+                                                android:orientation="vertical"
+                                                android:layout_weight="1"
+                                                android:gravity="center_vertical|center_horizontal">
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:layout_margin="2dp"
+                                                    android:textColor="@color/ColorPrimaryText"
+                                                    android:textAlignment="center"
+                                                    android:text="T"
+                                                    android:textSize="14dp"/>
+                                                <TextView
+                                                    android:layout_width="20dp"
+                                                    android:layout_height="20dp"
+                                                    android:id="@+id/textViewWorkAttendanceThisWeekRow5"
+                                                    android:textColor="@color/ColorText"
+                                                    android:layout_margin="2dp"
+                                                    android:background="@drawable/circle_work_attendance_absent"
+                                                    android:textAlignment="center"
+                                                    android:text="A"
+                                                    android:textSize="16dp"/>
+                                            </LinearLayout>
+                                            <LinearLayout
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="match_parent"
+                                                android:id="@+id/linearLayoutWorkAttendanceThisWeekRow6"
+                                                android:layout_gravity="center"
+                                                android:orientation="vertical"
+                                                android:layout_weight="1"
+                                                android:gravity="center_vertical|center_horizontal">
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:layout_margin="2dp"
+                                                    android:textColor="@color/ColorPrimaryText"
+                                                    android:textAlignment="center"
+                                                    android:text="F"
+                                                    android:textSize="14dp"/>
+                                                <TextView
+                                                    android:layout_width="20dp"
+                                                    android:layout_height="20dp"
+                                                    android:id="@+id/textViewWorkAttendanceThisWeekRow6"
+                                                    android:textColor="@color/ColorText"
+                                                    android:layout_margin="2dp"
+                                                    android:background="@drawable/circle_work_attendance_present"
+                                                    android:textAlignment="center"
+                                                    android:text="P"
+                                                    android:textSize="16dp"
+                                                    android:textIsSelectable="false" />
+                                            </LinearLayout>
+                                            <LinearLayout
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="match_parent"
+                                                android:id="@+id/linearLayoutWorkAttendanceThisWeekRow7"
+                                                android:layout_gravity="center"
+                                                android:orientation="vertical"
+                                                android:layout_weight="1"
+                                                android:gravity="center_vertical|center_horizontal">
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:layout_margin="2dp"
+                                                    android:textColor="@color/ColorPrimaryText"
+                                                    android:textAlignment="center"
+                                                    android:text="S"
+                                                    android:textSize="14dp"/>
+                                                <TextView
+                                                    android:layout_width="20dp"
+                                                    android:layout_height="20dp"
+                                                    android:id="@+id/textViewWorkAttendanceThisWeekRow7"
+                                                    android:textColor="@color/ColorText"
+                                                    android:layout_margin="2dp"
+                                                    android:background="@drawable/circle_work_attendance_present"
+                                                    android:textAlignment="center"
+                                                    android:text="P"
+                                                    android:textSize="16dp"/>
+                                            </LinearLayout>
+
+                                        </LinearLayout>
+                                    </FrameLayout>
+                                </LinearLayout>
+                            </androidx.cardview.widget.CardView>
+
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/buttonApplyForLeave"
+                            style="?android:attr/borderlessButtonStyle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="24dp"
+                            android:text="Apply for leave"
+                            android:background="@color/StaffColorPrimary"
+                            android:textColor="@color/ColorText"
+                            android:layout_margin="2dp" />
+
+                        <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+                            xmlns:app="http://schemas.android.com/apk/res-auto"
+                            android:id="@+id/cardViewWorkTask"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="2dp"
+                            android:layout_weight="5"
+                            app:cardCornerRadius="2dp"
+                            app:cardElevation="1dp"
+                            app:cardPreventCornerOverlap="false"
+                            app:contentPadding="0dp">
+                            <LinearLayout
+                                android:id="@+id/linearLayoutWorkTask"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="top|center_vertical"
+                                android:orientation="vertical">
+
+                                <FrameLayout
+                                    android:id="@+id/frameLayoutHeaderWorkTask"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@color/StaffColorPrimary"
+                                    android:padding="2dp">
+
+                                    <TextView
+                                        android:id="@+id/textViewHeaderWorkTask"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center_horizontal"
+                                        android:gravity="center_horizontal"
+                                        android:text="Task currently assigned"
+                                        android:textAlignment="center"
+                                        android:textColor="@color/ColorText"
+                                        android:textSize="12dp"
+                                        android:textStyle="normal" />
+                                </FrameLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/frameLayoutWorkTask"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:background="@color/ColorText"
+                                    android:orientation="vertical"
+                                    android:gravity="center"
+                                    android:layout_gravity="center">
+                                    <LinearLayout
+                                        android:id="@+id/frameLayoutWorkTaskOne"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:background="@color/ColorText"
+                                        android:padding="4dp"
+                                        android:orientation="vertical"
+                                        android:gravity="center"
+                                        android:layout_gravity="center">
+
+                                        <TextView
+                                            android:id="@+id/textViewWorkTask"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="left"
+                                            android:layout_margin="4dp"
+                                            android:gravity="center_horizontal"
+                                            android:text="Plan to repaint the school building"
+                                            android:textAlignment="center"
+                                            android:textColor="@color/ColorPrimaryText"
+                                            android:textSize="18dp"
+                                            android:textStyle="normal" />
+                                        <com.daasuu.ahp.AnimateHorizontalProgressBar
+                                            android:id="@+id/progress_bar"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="10dp"
+                                            android:paddingBottom="2dp"
+                                            android:paddingEnd="8dp"
+                                            android:paddingStart="8dp"
+                                            android:paddingTop="4dp"
+                                            app:ahp_backgroundColor="@color/ColorRed"
+                                            app:ahp_progressColor="@color/ColorGreen" />
+                                        <RelativeLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content">
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="match_parent"
+                                                android:layout_alignParentStart="true"
+                                                android:layout_margin="4dp"
+                                                android:text="0 %"
+                                                android:layout_alignParentLeft="true" />
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="match_parent"
+                                                android:layout_alignParentEnd="true"
+                                                android:layout_margin="4dp"
+                                                android:text="100 %"
+                                                android:layout_alignParentRight="true" />
+                                        </RelativeLayout>
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <FrameLayout
+                            android:id="@+id/container_work_1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
+                        <FrameLayout
+                            android:id="@+id/container_work_2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
+
+                    </LinearLayout>
+            </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|bottom"
+            android:layout_marginBottom="64dp"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentStart="true">
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_salary_list"
+                android:visibility="visible"
+                android:layout_width="@dimen/component_floating_action_button_size"
+                android:layout_height="@dimen/component_floating_action_button_size"
+                android:layout_margin="@dimen/component_floating_action_button_margin"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentEnd="true"
+                android:layout_gravity="end|bottom"
+                android:clickable="true"
+                app:srcCompat="@drawable/ic_currency_inr_white"
+                app:borderWidth="0dp"
+                app:layout_behavior="in.thinktek.aayaa.tools.ScrollAwareFABBehavior"/>
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+</androidx.core.widget.NestedScrollView>

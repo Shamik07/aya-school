@@ -1,0 +1,31 @@
+{
+  // Aya DMS Cloudflare R2 S3-SigV4 Streaming Gateway ($0 Free Tier · Zero Buffering)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aya-dms-r2-gateway",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "vars": {
+    "R2_BUCKET_NAME": "aya-dms",
+    "R2_REGION": "auto"
+  },
+  "r2_buckets": [
+    {
+      "binding": "DMS_BUCKET",
+      "bucket_name": "aya-dms"
+    }
+  ]
+}

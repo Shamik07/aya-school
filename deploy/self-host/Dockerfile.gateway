@@ -1,0 +1,17 @@
+# syntax=docker/dockerfile:1
+
+# All-in-one Aya Gateway image (Caddy 2.11 + PHP public entrypoint + same-origin Flutter Web bundle).
+# Build from repository root:
+#   docker build -f deploy/self-host/Dockerfile.gateway \
+#     --build-arg WEB_DIST=stacks/flutter/build/web \
+#     -t ghcr.io/shamik07/aya-gateway:latest .
+
+FROM caddy:2.11-alpine
+
+ARG WEB_DIST=stacks/flutter/build/web
+
+COPY deploy/self-host/Caddyfile /etc/caddy/Caddyfile
+COPY stacks/backend/php/public /var/www/html/public
+COPY ${WEB_DIST} /srv/aya-web
+
+EXPOSE 80 443

@@ -1,0 +1,9 @@
+parameters:
+    level: 5
+    paths:
+        - src
+        - public
+        - app/api/dbconnect.php
+        - app/api/tools/user.php
+    scanDirectories:
+        - app/api/tools

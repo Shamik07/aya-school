@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <script>
+      try {
+        var s = localStorage.getItem('aya-color-scheme');
+        var scheme = s === 'dark' ? 'dark' : 'light';
+        document.querySelector('meta[name="color-scheme"]').content = scheme;
+        document.documentElement.dataset.scheme = scheme;
+      } catch (e) {
+        document.documentElement.dataset.scheme = 'light';
+      }
+    </script>
+
+    <title>Aya School — Open-Source School Platform | Teach. Learn. Manage.</title>
+    <meta
+      name="description"
+      content="Aya School is an open-source school platform for schools in Bharat. Attendance, timetables, notices, direct UPI fees, exams, and parent updates. Free to self-host, or ₹3,000/year hosted at cost."
+    />
+    <link rel="canonical" href="https://aya.shamik.app/" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" />
+
+    <!-- Favicons & PWA -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#1F362B" />
+
+    <!-- Preload Self-Hosted Critical Fonts -->
+    <link
+      rel="preload"
+      href="/fonts/SchibstedGrotesk-VF.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aya School" />
+    <meta property="og:url" content="https://aya.shamik.app/" />
+    <meta property="og:title" content="Aya School — Open-Source School Platform" />
+    <meta
+      property="og:description"
+      content="Calm, open-source school management for attendance, timetables, notices, direct UPI fees, and parents. Free to self-host or ₹3,000/year hosted at cost."
+    />
+    <meta property="og:image" content="https://aya.shamik.app/brand/aya-school-og-1280x640.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta
+      property="og:image:alt"
+      content="Aya School — Teach. Learn. Manage. Open-source school platform with Pulli Kolam emblem."
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aya School — Open-Source School Platform" />
+    <meta
+      name="twitter:description"
+      content="Attendance, timetables, notices, direct UPI fees, and parent updates. Free to self-host, or ₹3,000/year hosted at cost. Try the live demo with zero sign-up."
+    />
+    <meta name="twitter:image" content="https://aya.shamik.app/brand/aya-school-og-1280x640.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

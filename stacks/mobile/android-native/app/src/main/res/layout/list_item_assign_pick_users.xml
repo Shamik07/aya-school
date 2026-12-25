@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_layout_assign_pick_users"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="4dp"
+    android:layout_marginLeft="4dp"
+    android:layout_marginRight="4dp"
+    android:layout_marginStart="4dp"
+    android:baselineAligned="false"
+    android:minHeight="58dp"
+    android:orientation="horizontal">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/circle_image_view_pic_assign_pick_users"
+        android:layout_width="@dimen/list_item_profile_image_circle_small"
+        android:layout_height="@dimen/list_item_profile_image_circle_small"
+        android:layout_gravity="center"
+        android:src="@mipmap/ic_launcher" />
+
+    <TextView
+        android:id="@+id/text_view_user_name_assign_pick_users"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_bubble_chat_staff"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="Naval Rana"
+        android:textAlignment="center"
+        android:textColor="@color/ColorText"
+        android:textSize="@dimen/list_item_heading_text_size"
+        android:textStyle="bold" />
+
+</LinearLayout>
+

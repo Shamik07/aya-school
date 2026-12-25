@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none" role="img" aria-label="Aya School Official Seal — Teach. Learn. Manage.">
+  <defs>
+    <style>
+      .seal-stroke { stroke: #865B39; }
+      .seal-fill { fill: #865B39; }
+      @media (prefers-color-scheme: dark) {
+        .seal-stroke { stroke: #D8A575; }
+        .seal-fill { fill: #D8A575; }
+      }
+    </style>
+    <!-- Top arc (left to right, clockwise, upright text) -->
+    <path id="sealTop" d="M 13,48 A 35,35 0 1,1 83,48"/>
+    <!-- Bottom arc (left to right, counter-clockwise, upright text at baseline radius ~39) -->
+    <path id="sealBottom" d="M 10,48 A 38,38 0 0,0 86,48"/>
+  </defs>
+  <circle class="seal-stroke" cx="48" cy="48" r="45.5" stroke="#865B39" stroke-width="2"/>
+  <circle class="seal-stroke" cx="48" cy="48" r="28" stroke="#865B39" stroke-width="1.2" stroke-dasharray="2.4 2.4"/>
+  <!-- Side separator dots at 9 o'clock and 3 o'clock -->
+  <circle class="seal-fill" cx="11.5" cy="48" r="1.4" fill="#865B39"/>
+  <circle class="seal-fill" cx="84.5" cy="48" r="1.4" fill="#865B39"/>
+  <text class="seal-fill" fill="#865B39" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="6.1" font-weight="700" letter-spacing="1.4">
+    <textPath href="#sealTop" startOffset="50%" text-anchor="middle">TEACH &#xB7; LEARN &#xB7; MANAGE</textPath>
+  </text>
+  <text class="seal-fill" fill="#865B39" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="6.1" font-weight="700" letter-spacing="1.8">
+    <textPath href="#sealBottom" startOffset="50%" text-anchor="middle">AYA SCHOOL</textPath>
+  </text>
+  <g transform="translate(22.8 22.8) scale(0.7)">
+    <g class="seal-stroke" stroke="#865B39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <rect x="27" y="27" width="18" height="18" rx="3" transform="rotate(45 36 36)"/>
+      <path d="M36 14C39.5 14 41.5 17 39.5 20.5L26 34C22.5 37.5 22.5 34.5 26 38L39.5 51.5C41.5 55 39.5 58 36 58C32.5 58 30.5 55 32.5 51.5L46 38C49.5 34.5 49.5 37.5 46 34L32.5 20.5C30.5 17 32.5 14 36 14Z"/>
+      <path d="M14 36C14 32.5 17 30.5 20.5 32.5L34 46C37.5 49.5 34.5 49.5 38 46L51.5 32.5C55 30.5 58 32.5 58 36C58 39.5 55 41.5 51.5 39.5L38 26C34.5 22.5 37.5 22.5 34 26L20.5 39.5C17 41.5 14 39.5 14 36Z"/>
+    </g>
+    <g class="seal-fill" fill="#865B39">
+      <circle cx="36" cy="36" r="2.2"/>
+      <circle cx="36" cy="18.5" r="1.8"/>
+      <circle cx="36" cy="53.5" r="1.8"/>
+      <circle cx="18.5" cy="36" r="1.8"/>
+      <circle cx="53.5" cy="36" r="1.8"/>
+    </g>
+  </g>
+</svg>

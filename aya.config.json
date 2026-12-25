@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "product": "Aya",
+  "tagline": "Teach. Learn. Manage.",
+  "hosted": {
+    "landingUrl": "https://aya.shamik.app",
+    "webAppUrl": "https://aya.shamik.app/app/",
+    "apiBaseUrl": "https://aya.shamik.app",
+    "directApiBaseUrl": "https://api.aya.shamik.app",
+    "hostTarget": "hosted server"
+  },
+  "activeStacks": {
+    "db": "mysql",
+    "backend": "php",
+    "web": "flutter-web",
+    "mobile": "android-native"
+  },
+  "availableStacks": {
+    "db": ["mysql", "postgres"],
+    "backend": ["php", "rust", "fastapi"],
+    "web": ["flutter-web", "react"],
+    "mobile": ["android-native", "flutter-mobile"]
+  },
+  "supportedCombinations": [
+    { "db": "mysql", "backend": "php", "wave": 1 },
+    { "db": "postgres", "backend": "rust", "wave": 2 },
+    { "db": "postgres", "backend": "fastapi", "wave": 2 }
+  ],
+  "unsupportedCombinations": [
+    { "db": "postgres", "backend": "php" },
+    { "db": "mysql", "backend": "rust" },
+    { "db": "mysql", "backend": "fastapi" }
+  ]
+}

@@ -1,0 +1,64 @@
+---
+title: Aya School Documentation
+description: Simple guides, printable checklists, self-hosting handbooks, and API reference for Aya School.
+template: splash
+hero:
+  title: Aya School Documentation
+  tagline: Simple guides for schools, teachers, and parents. Start with one pilot class and print ready-made checklists.
+  image:
+    file: ../../../public/brand/aya-kolam-display.svg
+    alt: Aya School Pulli Kolam emblem
+  actions:
+    - text: Start Your 7-Day Pilot
+      link: /guides/school-onboarding/
+      icon: right-arrow
+      variant: primary
+    - text: Print PDF Checklists
+      link: /guides/
+      icon: document
+      variant: secondary
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## For Schools, Teachers & Parents
+
+<CardGrid>
+  <Card title="7-Day Pilot Checklist" icon="approve-check-circle">
+    Start with one pilot class in a week: set up classes, take 10-second morning roll call, and invite parents calmly.
+
+    [Start the 7-Day Onboarding Checklist](/guides/school-onboarding/)
+  </Card>
+  <Card title="Role Quick-Start Guides" icon="open-book">
+    Two-minute plain-language cards for Principals, Teachers, Parents, Senior Students, Young Kids Mode (Ages 5–10), and Office Staff.
+
+    [Read Role Quick-Start Guides](/guides/role-guides/)
+  </Card>
+  <Card title="Print-Ready PDF Handouts" icon="document">
+    Download clean A4 PDF checklists for your staff room, parent meetings, and offline sharing over WhatsApp.
+
+    [Download All Printable PDFs](/guides/)
+  </Card>
+  <Card title="Pricing & Student Privacy" icon="information">
+    Free pilots until 31 March 2027, then ₹3,000/school/year (free for government, NGO, and under-100 schools). India-hosted, zero ads, child-safe.
+
+    [Read Pricing & DPDP Privacy](/reference/services-and-privacy/)
+  </Card>
+</CardGrid>
+
+<div class="aya-dev-band">
+  <h2>For IT Staff &amp; Developers</h2>
+  <p class="aya-band-sub">Teachers, parents, and principals can skip this section.</p>
+  <CardGrid>
+    <Card title="Self-Hosting (Free Forever)" icon="laptop">
+      Run Aya-in-a-Box on any 1–2 GB Linux server, Oracle Always Free ARM64, or Raspberry Pi with Docker Compose and 1-click backups.
+
+      [Deploy Self-Hosted Aya](/reference/self-hosting/)
+    </Card>
+    <Card title="Interactive API Reference" icon="rocket">
+      Explore all 231 API paths and 407 operations from <code>aya-v1.yaml</code> in a self-hosted, zero-telemetry API explorer.
+
+      [Open API Reference](/api-reference/)
+    </Card>
+  </CardGrid>
+</div>

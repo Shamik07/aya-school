@@ -1,0 +1,124 @@
+# Aya-in-a-Box — Free Forever Self-Hosting Stack
+# Runs comfortably on a 1–2 GB RAM VPS, OCI Always Free ARM64, or Raspberry Pi 4/5.
+# Memory caps: 512m (MySQL 8.4) + 192m (PHP 8.4-FPM) + 64m (Caddy auto-HTTPS) = 768 MiB.
+
+name: aya-selfhost
+
+x-logging: &aya_logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 640m
+    logging: *aya_logging
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-}
+      MYSQL_DATABASE: ${AYA_DB_NAME:-aya_production}
+      MYSQL_USER: ${AYA_DB_USER:-aya}
+      MYSQL_PASSWORD: ${AYA_DB_PASS:?set AYA_DB_PASS in .env}
+      AYA_ENV: ${AYA_ENV:-production}
+      AYA_SEED_DEMO: ${AYA_SEED_DEMO:-false}
+    volumes:
+      - aya_mysql_data:/var/lib/mysql
+      - ./my.cnf:/etc/mysql/conf.d/zz-aya.cnf:ro
+      - ../../stacks/db/mysql:/opt/aya-mysql:ro
+      - ../../stacks/db/mysql/init.sh:/docker-entrypoint-initdb.d/00-aya-init.sh:ro
+    networks:
+      - aya_db
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysqladmin ping -h 127.0.0.1 -u \"$$MYSQL_USER\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+  php:
+    build:
+      context: ../../stacks/backend/php
+      dockerfile: Dockerfile
+      target: prod
+    restart: unless-stopped
+    mem_limit: 192m
+    memswap_limit: 256m
+    logging: *aya_logging
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      AYA_ENV: ${AYA_ENV:-production}
+      AYA_DEBUG: ${AYA_DEBUG:-false}
+      AYA_DOMAIN: ${AYA_DOMAIN:-:80}
+      AYA_SERVER_NAME: ${AYA_SERVER_NAME:-Aya School Server}
+      AYA_PUBLIC_BASE_URL: ${AYA_PUBLIC_BASE_URL:-}
+      AYA_PAIRING_ENABLED: ${AYA_PAIRING_ENABLED:-true}
+      AYA_PAIRING_TTL_SECONDS: ${AYA_PAIRING_TTL_SECONDS:-300}
+      AYA_DB_HOST: mysql
+      AYA_DB_PORT: 3306
+      AYA_DB_NAME: ${AYA_DB_NAME:-aya_production}
+      AYA_DB_USER: ${AYA_DB_USER:-aya}
+      AYA_DB_PASS: ${AYA_DB_PASS:?set AYA_DB_PASS in .env}
+      AYA_DB_SSL_MODE: ${AYA_DB_SSL_MODE:-disabled}
+      AYA_DB_SSL_CA: ${AYA_DB_SSL_CA:-}
+      AYA_AUTH_SECRET: ${AYA_AUTH_SECRET:?set AYA_AUTH_SECRET in .env}
+      AYA_SESSION_TTL_SECONDS: ${AYA_SESSION_TTL_SECONDS:-86400}
+      AYA_ALLOWED_ORIGINS: ${AYA_ALLOWED_ORIGINS:-http://localhost}
+      AYA_FCM_ENABLED: ${AYA_FCM_ENABLED:-false}
+      AYA_DMS_STORAGE_DRIVER: ${AYA_DMS_STORAGE_DRIVER:-local}
+      AYA_DMS_LOCAL_ROOT: ${AYA_DMS_LOCAL_ROOT:-/var/lib/aya/dms}
+      AYA_DMS_MAX_UPLOAD_BYTES: ${AYA_DMS_MAX_UPLOAD_BYTES:-10485760}
+      AYA_DMS_S3_ENDPOINT: ${AYA_DMS_S3_ENDPOINT:-}
+      AYA_DMS_S3_BUCKET: ${AYA_DMS_S3_BUCKET:-}
+      AYA_DMS_S3_REGION: ${AYA_DMS_S3_REGION:-auto}
+      AYA_DMS_S3_ACCESS_KEY: ${AYA_DMS_S3_ACCESS_KEY:-}
+      AYA_DMS_S3_SECRET_KEY: ${AYA_DMS_S3_SECRET_KEY:-}
+    volumes:
+      - ./php-fpm.conf:/usr/local/etc/php-fpm.d/zz-aya.conf:ro
+      - ./certs:/etc/aya/certs:ro
+      - aya_dms_data:/var/lib/aya/dms
+    networks:
+      - aya_db
+      - aya_edge
+
+  gateway:
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    mem_limit: 64m
+    memswap_limit: 96m
+    logging: *aya_logging
+    depends_on:
+      - php
+    ports:
+      - "${AYA_HTTP_PORT:-80}:80"
+      - "${AYA_HTTPS_PORT:-443}:443"
+    environment:
+      AYA_DOMAIN: ${AYA_DOMAIN:-:80}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../../stacks/backend/php/public:/var/www/html/public:ro
+      - ${AYA_WEB_ROOT:-./web}:/srv/aya-web:ro
+      - aya_caddy_data:/data
+      - aya_caddy_config:/config
+    networks:
+      - aya_edge
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:2020/healthz >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+networks:
+  aya_db:
+    internal: true
+  aya_edge:
+
+volumes:
+  aya_mysql_data:
+  aya_dms_data:
+  aya_caddy_data:
+  aya_caddy_config:

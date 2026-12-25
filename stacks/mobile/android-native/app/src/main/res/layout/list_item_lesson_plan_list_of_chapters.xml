@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ColorBackground"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:minHeight="72dp"
+        android:orientation="horizontal"
+        android:weightSum="4">
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="4dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="0.75">
+
+            <RelativeLayout
+                android:id="@+id/relative_layout_image_main"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center">
+                
+                <RelativeLayout
+                    android:id="@+id/relative_layout_outer_text_view_chapter_number"
+                    android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+                    android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                    android:layout_centerInParent="true"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:visibility="visible">
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_inner_text_view_chapter_number"
+                        android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+                        android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                        android:layout_gravity="center"
+                        android:background="@drawable/circle_primary_dark_color_male_student"
+                        android:gravity="center"
+                        android:visibility="visible">
+
+                        <TextView
+                            android:id="@+id/text_view_chapter_number"
+                            android:layout_width="@dimen/list_item_text_view_circle_medium"
+                            android:layout_height="@dimen/list_item_text_view_circle_medium"
+                            android:background="@drawable/circle_primary_color_male_student"
+                            android:gravity="center"
+                            android:text="ABC"
+                            android:textColor="@color/ColorText"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            android:visibility="visible" />
+                    </RelativeLayout>
+                </RelativeLayout>
+
+            </RelativeLayout>
+            
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="8dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginBottom="4dp"
+            android:layout_marginTop="4dp"
+            android:layout_weight="3.25"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_view_chapter_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:text="Naval Rana"
+                android:textAlignment="viewStart"
+                android:textColor="@color/MainColorPrimary"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="@dimen/list_item_title_text_size"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/text_view_chapter_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:ellipsize="marquee"
+                android:singleLine="true"
+                android:text="Description - "
+                android:textAlignment="viewStart"
+                android:textColor="@color/ColorSecondaryText"
+                android:textSize="@dimen/list_item_heading_text_size"
+                />
+            
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <View
+        android:id="@+id/view_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="bottom"
+        android:background="@color/colorDivide" />
+</LinearLayout>

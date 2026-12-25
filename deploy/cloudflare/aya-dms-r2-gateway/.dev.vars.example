@@ -1,0 +1,2 @@
+AYA_DMS_S3_ACCESS_KEY=replace-via-wrangler-secret-put
+AYA_DMS_S3_SECRET_KEY=replace-via-wrangler-secret-put

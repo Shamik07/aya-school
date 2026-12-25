@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout_chat_new_users"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ColorBackground"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:gravity="start"
+        android:layout_gravity="start"
+        android:minHeight="72dp"
+        android:orientation="horizontal"
+        android:weightSum="4">
+
+            <eu.davidea.flipview.FlipView
+                android:id="@+id/flip_layout"
+                android:layout_width="0dp"
+                android:layout_height="72dp"
+                android:layout_marginLeft="16dp"
+                android:layout_marginStart="16dp"
+                android:layout_weight="0.85"
+                android:clickable="true"
+                app:animationDuration="170"
+                app:checked="false"
+                app:enableInitialAnimation="true"
+                android:autoStart="true"
+                app:frontLayout="@layout/flipview_chat_new_users_front"
+                app:rearLayout="@layout/flipview_chat_new_users_rear"
+                app:animateDesignLayoutOnly="true">
+
+        </eu.davidea.flipview.FlipView>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="16dp"
+            android:layout_weight="2.3"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_view_chat_new_users_user_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:layout_gravity="start"
+                android:text="User Name"
+                android:textAlignment="viewStart"
+                android:textColor="@color/MainColorPrimary"
+                android:textSize="@dimen/list_item_heading_text_size"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/text_view_chat_new_users_status"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="User Status"
+                android:textColor="@color/ColorSecondaryText"
+                android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+        </LinearLayout>
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.85">
+
+                <TextView
+                    android:id="@+id/text_view_chat_new_users_user_last_seen"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:padding="4dp"
+                    android:layout_centerInParent="true"
+                    android:gravity="center"
+                    android:textSize="@dimen/list_item_time_stamp_text_size"
+                    android:text="5 mins"
+                    android:textAlignment="center"
+                    android:textColor="@color/MainColorPrimary" />
+
+
+        </RelativeLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="bottom"
+        android:background="@color/colorDivide" />
+</LinearLayout>

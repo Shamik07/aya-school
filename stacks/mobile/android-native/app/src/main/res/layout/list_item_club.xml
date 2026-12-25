@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout_club"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:layout_marginStart="12sp"
+    android:layout_marginLeft="12sp"
+    android:layout_marginEnd="12sp"
+    android:layout_marginRight="12sp"
+    android:layout_marginBottom="12sp"
+    app:cardBackgroundColor="@color/ColorCardBackground"
+    app:cardCornerRadius="@dimen/card_radius"
+    app:cardElevation="@dimen/card_elevation">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <in.thinktek.aayaa.tools.SquareLayout
+            android:id="@+id/square_layout_title_pic_club"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/ColorCardBackground"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/image_view_title_pic_club"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:scaleType="centerCrop"
+                android:src="@mipmap/ic_app_school_admin" />
+
+        </in.thinktek.aayaa.tools.SquareLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:baselineAligned="false"
+            android:minHeight="72dp"
+            android:orientation="horizontal"
+            android:weightSum="4">
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="0.9"
+                android:gravity="center">
+
+                <RelativeLayout
+                    android:id="@+id/relative_layout_club_pic_main"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_circle_image_view_club"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginLeft="8dp"
+                        android:visibility="gone">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/circle_image_view_pic_club"
+                            android:layout_width="@dimen/list_item_profile_image_circle_medium"
+                            android:layout_height="@dimen/list_item_profile_image_circle_medium"
+                            android:layout_centerHorizontal="true"
+                            android:layout_centerVertical="true"
+                            android:src="@mipmap/ic_launcher"
+                            android:visibility="visible" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_outer_text_view_abb_club"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:visibility="visible">
+
+                        <RelativeLayout
+                            android:id="@+id/relative_layout_inner_text_view_abb_club"
+                            android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+                            android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:background="@drawable/circle_primary_dark_color_male_student"
+                            android:gravity="center"
+                            android:visibility="visible">
+
+                            <TextView
+                                android:id="@+id/text_view_abb_club"
+                                android:layout_width="@dimen/list_item_text_view_circle_medium"
+                                android:layout_height="@dimen/list_item_text_view_circle_medium"
+                                android:background="@drawable/circle_primary_color_male_student"
+                                android:gravity="center"
+                                android:text="ABC"
+                                android:textColor="@color/ColorText"
+                                android:textSize="20sp"
+                                android:textStyle="bold"
+                                android:visibility="visible" />
+                        </RelativeLayout>
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/text_view_number_of_un_read_messages"
+                    android:layout_width="28sp"
+                    android:layout_height="28sp"
+                    android:layout_alignStart="@+id/relative_layout_club_pic_main"
+                    android:layout_alignLeft="@+id/relative_layout_club_pic_main"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginLeft="4dp"
+                    android:layout_marginTop="48dp"
+                    android:background="@drawable/circle_user_available"
+                    android:gravity="center"
+                    android:text="55"
+                    android:textAlignment="center"
+                    android:textColor="@color/ColorText"
+                    android:textSize="@dimen/list_item_sub_heading_text_size"
+                    android:visibility="visible" />
+
+            </RelativeLayout>
+
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top"
+                android:layout_marginStart="2dp"
+                android:layout_marginLeft="2dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="2dp"
+                android:layout_marginRight="2dp"
+                android:layout_marginBottom="4dp"
+                android:layout_weight="2.6"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_title_admin_main"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="10">
+
+                    <TextView
+                        android:id="@+id/text_view_title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start"
+                        android:layout_weight="9"
+                        android:ellipsize="marquee"
+                        android:maxLines="2"
+                        android:text="Club Title"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/MainColorPrimary"
+                        android:textSize="@dimen/list_item_title_text_size"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/image_view_is_admin"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        android:scaleX="0.75"
+                        android:scaleY="0.75"
+                        android:visibility="visible"
+                        app:srcCompat="@drawable/ic_security_red_500_24dp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/text_view_last_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Last message - "
+                    android:textColor="@color/ColorSecondaryText"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                <TextView
+                    android:id="@+id/text_view_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:ellipsize="end"
+                    android:maxLines="5"
+                    android:text="@string/lorem_ipsum_500"
+                    android:textColor="@color/ColorSecondaryText"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="2dp"
+                android:layout_marginRight="2dp"
+                android:layout_weight="0.5"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_no_of_members_tag"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="No of Members"
+                    android:textAlignment="center"
+                    android:textColor="@color/ColorSecondaryText"
+                    android:textSize="@dimen/list_item_small_text_size" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <TextView
+                        android:id="@+id/text_view_no_of_members"
+                        android:layout_width="36sp"
+                        android:layout_height="36sp"
+                        android:layout_centerInParent="true"
+                        android:layout_margin="2dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/circle_primary_color_male_student"
+                        android:gravity="center"
+                        android:text="245"
+                        android:textAlignment="center"
+                        android:textColor="@color/ColorText"
+                        android:textSize="@dimen/list_item_title_text_size"
+                        android:visibility="visible" />
+
+                </RelativeLayout>
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/button_club_application"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@color/MainColorPrimary"
+            android:text="Apply"
+            android:textColor="@color/ColorText"
+            android:textSize="@dimen/list_item_main_title_text_size" />
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>
+
+

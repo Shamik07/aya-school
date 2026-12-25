@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.DS_Store
+
+# Synced runtime/public artifacts (regenerated deterministically via `bun run sync`)
+public/pdf/
+public/openapi/
+public/fonts/
+public/brand/
+public/vendor/
+public/llms.txt
+public/raw/
+public/favicon.svg
+public/favicon-32x32.png
+public/apple-touch-icon.png

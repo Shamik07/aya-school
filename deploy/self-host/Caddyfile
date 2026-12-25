@@ -1,0 +1,64 @@
+# Aya Self-Host Caddy Gateway (automatic HTTPS when AYA_DOMAIN is a real domain name).
+# Serves:
+#   - /healthz       -> 200 ok (container healthcheck)
+#   - /app/*         -> Flutter Web SPA (when /srv/aya-web/index.html is present)
+#   - /              -> redirects to /app/ when web bundle exists, else routes to PHP API
+#   - /api/* & rest  -> PHP 8.4-FPM backend
+{$AYA_DOMAIN::80} {
+	encode gzip
+
+	log {
+		output stderr
+		format json
+	}
+
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	redir /app /app/ 308
+
+	handle_path /app/* {
+		@web_present file {
+			root /srv/aya-web
+			try_files /index.html
+		}
+		handle @web_present {
+			header {
+				X-Content-Type-Options "nosniff"
+				Referrer-Policy "no-referrer"
+			}
+			root * /srv/aya-web
+			try_files {path} /index.html
+			file_server
+		}
+		respond "Aya Web UI is not bundled in this container. Pull the GHCR gateway image, place a Flutter Web build in deploy/self-host/web/, or point your client to /api/v1/." 503
+	}
+
+	handle / {
+		@root_web file {
+			root /srv/aya-web
+			try_files /index.html
+		}
+		handle @root_web {
+			redir * /app/ 302
+		}
+		root * /var/www/html/public
+		php_fastcgi php:9000
+		file_server
+	}
+
+	handle {
+		root * /var/www/html/public
+		php_fastcgi php:9000
+		file_server
+	}
+}
+
+http://:2020 {
+	bind 127.0.0.1
+	handle /healthz {
+		respond "ok" 200
+	}
+	respond 404
+}

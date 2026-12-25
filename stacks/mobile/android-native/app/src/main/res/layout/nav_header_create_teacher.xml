@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:id="@+id/relative_layout_drawer_root"
+    android:background="@color/SchoolAdminColorPrimary"
+    android:minHeight="48dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    >
+
+    <TextView
+        android:id="@+id/text_view_drawer_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginTop="32dp"
+        android:layout_margin="40dp"
+        android:text="Manage connections"
+        android:textSize="16sp"
+        android:textColor="@color/ColorText"
+        android:textStyle="bold"
+         />
+
+</RelativeLayout>

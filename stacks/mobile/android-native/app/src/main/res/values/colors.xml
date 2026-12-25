@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="colorDivide">#B6B6B6</color>
+    <color name="tool_bg">#151414</color>
+
+    <!-- Aayaa School Blue EEFF41  C6DAFC-->
+    <color name="MainColorPrimary">#4285F4</color>
+    <color name="MainColorPrimaryDark">#3264B7</color>
+    <color name="MainColorPrimaryLight">#C6DAFC</color>
+    <color name="MainColorAccent">#FFC107</color>
+    <color name="MainColorPrimaryTransparent">#bf4285F4</color>
+    <color name="MainColorPrimaryTransparentAlt">#bf3264B7</color>
+    <color name="MainColorPrimaryTransparentRectangleProfile">#594285F4</color>
+    <color name="MainColorTabsScroll">#EEFF41</color>
+
+    <color name="MainColorGradientStart">#FF457fca</color>
+    <color name="MainColorGradientEnd">#FF5691c8</color>
+
+    <!-- Common Colors-->
+    <color name="ColorText">#FFFFFF</color>
+    <color name="ColorWhite">#FFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="ColorBlack">#000000</color>
+    <color name="ColorToolBarLight">#FFFFFF</color>
+    <color name="ColorToolBarDark">#000000</color>
+    <color name="ColorTextUnSelected">#f3f3f3</color>
+
+    <color name="ColorQuizCheckAnswer">#4285F4</color>
+    <color name="ColorQuizUnSelected">#727272</color>
+    <color name="ColorQuizCorrectAnswer">#42bd41</color>
+    <color name="ColorQuizWrongAnswer">#c54d57</color>
+
+
+    <color name="ColorCall">#4285F4</color>
+    <color name="ColorDivider">#B6B6B6</color>
+    <color name="ColorGreen">#00e676</color>
+    <color name="ColorRed">#ff5252</color>
+    <color name="ColorBlockedRed">#D32F2F</color>
+
+    <color name="ColorAltText">#424242</color>
+    <color name="ColorReverseText">#212121</color>
+    <color name="ColorFloatingHeaderLight">#bfFFFFFF</color>
+    <color name="ColorFloatingHeaderLightAlt">#bfF5F5F5</color>
+    <color name="ColorFloatingHeaderDark">#dd000000</color>
+    <color name="ColorFloatingHeaderDarkAlt">#bf090909</color>
+    <color name="ColorFloatingHeaderTextLight">#000000</color>
+    <color name="ColorFloatingHeaderTextDark">#FFFFFF</color>
+
+    <color name="ColorCardBackground">#FFFFFF</color>
+    <color name="ColorBackground">#F5F5F5</color>
+
+    <color name="ColorLightCardBackground">#F5F5F5</color>
+    <color name="ColorLightBackground">#F0F0F0</color>
+
+    <color name="ColorDarkCardBackground">#191919</color>
+    <color name="ColorDarkBackground">#0F0F0F</color>
+
+    <color name="ColorLightPrimaryText">#212121</color>
+    <color name="ColorLightSecondaryText">#727272</color>
+
+    <color name="ColorPrimaryText">#212121</color>
+    <color name="ColorSecondaryText">#727272</color>
+
+    <color name="ColorDarkPrimaryText">#FFFFFF</color>
+    <color name="ColorDarkSecondaryText">#F5F5F5</color>
+
+    <!-- Student Male Cool Blue-->
+    <color name="StudentMaleColorPrimary">#42aaf1</color>  <!-- Student Male 03A9F4-->
+    <color name="StudentMaleColorPrimaryDark">#2f90d4</color>  <!-- Student Male 0288D1-->
+    <color name="StudentMaleColorPrimaryLight">#B3E5FC</color>
+    <color name="StudentMaleColorAccent">#FF9800</color>
+    <color name="StudentMaleColorPrimaryTransparent">#bf42aaf1</color>
+    <color name="StudentMaleColorPrimaryTransparentAlt">#bf2f90d4</color>
+    <color name="StudentMaleColorPrimaryTransparentRectangleProfile">#5942aaf1</color>  <!-- Student Male Cool 5903A9F4 -->
+    <color name="StudentMaleColorTabsScroll">#EEFF41</color>
+    <color name="StudentMaleColorGradientStart">#FF00B4DB</color>
+    <color name="StudentMaleColorGradientEnd">#FF0083B0</color>
+
+    <!-- Student Female Vanilla Pink-->
+    <color name="StudentFemaleColorPrimary">#e14d87</color>
+    <color name="StudentFemaleColorPrimaryDark">#b43e6c</color>
+    <color name="StudentFemaleColorPrimaryLight">#f8bbd0</color>
+    <color name="StudentFemaleColorAccent">#7E57C2</color>
+    <color name="StudentFemaleColorPrimaryTransparent">#bfe14d87</color>
+    <color name="StudentFemaleColorPrimaryTransparentAlt">#bfb43e6c</color>
+    <color name="StudentFemaleColorPrimaryTransparentRectangleProfile">#59e14d87</color>
+    <color name="StudentFemaleColorTabsScroll">#EEFF41</color>
+    <color name="StudentFemaleColorGradientStart">#FFcc2b5e</color>
+    <color name="StudentFemaleColorGradientEnd">#FF753a88</color>
+
+    <!-- Teacher Mystic Purple-->
+    <color name="TeacherColorPrimary">#673AB7</color>
+    <color name="TeacherColorPrimaryDark">#512DA8</color>
+    <color name="TeacherColorPrimaryLight">#D1C4E9</color>
+    <color name="TeacherColorAccent">#E040FB</color>
+    <color name="TeacherColorPrimaryTransparent">#bf673AB7</color>
+    <color name="TeacherColorPrimaryTransparentAlt">#bf512DA8</color>
+    <color name="TeacherColorPrimaryTransparentRectangleProfile">#59673AB7</color>
+    <color name="TeacherColorTabsScroll">#EEFF41</color>
+    <color name="TeacherColorGradientStart">#FF614385</color>
+    <color name="TeacherColorGradientEnd">#FF516395</color>
+
+    <!-- Ex-Student - Male - Brown-->
+    <color name="ExStudentMaleColorPrimary">#795548</color>
+    <color name="ExStudentMaleColorPrimaryDark">#5D4037</color>
+    <color name="ExStudentMaleColorPrimaryLight">#D7CCC8</color>
+    <color name="ExStudentMaleColorAccent">#03A9F4</color>
+    <color name="ExStudentMaleColorPrimaryTransparent">#bf795548</color>
+    <color name="ExStudentMaleColorPrimaryTransparentAlt">#bf5D4037</color>
+    <color name="ExStudentMaleColorPrimaryTransparentRectangleProfile">#59795548</color>
+    <color name="ExStudentMaleColorTabsScroll">#EEFF41</color>
+    <color name="ExStudentMaleColorGradientStart">#FF795548</color>
+    <color name="ExStudentMaleColorGradientEnd">#FF5D4037</color>
+
+    <!-- Ex-Student - Female - Brown-->
+    <color name="ExStudentFemaleColorPrimary">#795548</color>
+    <color name="ExStudentFemaleColorPrimaryDark">#5D4037</color>
+    <color name="ExStudentFemaleColorPrimaryLight">#D7CCC8</color>
+    <color name="ExStudentFemaleColorAccent">#E91E63</color>
+    <color name="ExStudentFemaleColorPrimaryTransparent">#bf795548</color>
+    <color name="ExStudentFemaleColorPrimaryTransparentAlt">#bf5D4037</color>
+    <color name="ExStudentFemaleColorPrimaryTransparentRectangleProfile">#59795548</color>
+    <color name="ExStudentFemaleColorTabsScroll">#EEFF41</color>
+    <color name="ExStudentFemaleColorGradientStart">#FF795548</color>
+    <color name="ExStudentFemaleColorGradientEnd">#FF5D4037</color>
+
+    <!-- Guest Grey-->
+    <color name="GuestColorPrimary">#607D8B</color>
+    <color name="GuestColorPrimaryDark">#455A64</color>
+    <color name="GuestColorPrimaryLight">#CFD8DC</color>
+    <color name="GuestColorAccent">#8BC34A</color>
+    <color name="GuestColorPrimaryTransparent">#bf607D8B</color>
+    <color name="GuestColorPrimaryTransparentAlt">#bf455A64</color>
+    <color name="GuestColorPrimaryTransparentRectangleProfile">#59607D8B</color>
+    <color name="GuestColorTabsScroll">#EEFF41</color>
+    <color name="GuestColorGradientStart">#FF283048</color>
+    <color name="GuestColorGradientEnd">#FF859398</color>
+
+    <!-- Staff Cyan-->
+    <color name="StaffColorPrimary">#009688</color>
+    <color name="StaffColorPrimaryDark">#00796b</color>
+    <color name="StaffColorPrimaryLight">#b2dfdb</color>
+    <color name="StaffColorAccent">#ffc107</color>
+    <color name="StaffColorPrimaryTransparent">#bf009688</color>
+    <color name="StaffColorPrimaryTransparentAlt">#bf00796b</color>
+    <color name="StaffColorPrimaryTransparentRectangleProfile">#59009688</color>
+    <color name="StaffColorTabsScroll">#EEFF41</color>
+    <color name="StaffColorGradientStart">#FF0bab64</color>
+    <color name="StaffColorGradientEnd">#FF3bb78f</color>
+
+    <!-- Parent Indigo-->
+    <color name="GuardianColorPrimary">#3F51B5</color>
+    <color name="GuardianColorPrimaryDark">#303F9F</color>
+    <color name="GuardianColorPrimaryLight">#C5CAE9</color>
+    <color name="GuardianColorAccent">#448AFF</color>
+    <color name="GuardianColorPrimaryTransparent">#bf3F51B5</color>
+    <color name="GuardianColorPrimaryTransparentAlt">#bf303F9F</color>
+    <color name="GuardianColorPrimaryTransparentRectangleProfile">#593F51B5</color>
+    <color name="GuardianColorTabsScroll">#EEFF41</color>
+    <color name="GuardianColorGradientStart">#FF3F51B5</color>
+    <color name="GuardianColorGradientEnd">#FF448AFF</color>
+
+    <!-- Principal Elegant Black -->
+    <color name="PrincipalColorPrimary">#34495e</color>
+    <color name="PrincipalColorPrimaryDark">#2c3e50</color>
+    <color name="PrincipalColorPrimaryLight">#95a5a6</color>
+    <color name="PrincipalColorAccent">#4CAF50</color>
+    <color name="PrincipalColorPrimaryTransparent">#bf34495e</color>
+    <color name="PrincipalColorPrimaryTransparentAlt">#bf2c3e50</color>
+    <color name="PrincipalColorPrimaryTransparentRectangleProfile">#5934495e</color>
+    <color name="PrincipalColorTabsScroll">#EEFF41</color>
+    <color name="PrincipalColorGradientStart">#FF29323c</color>
+    <color name="PrincipalColorGradientEnd">#FF485563</color>
+
+    <!-- SchoolAdmin Elegant Black -->
+    <color name="SchoolAdminColorPrimary">#231F20</color>
+    <color name="SchoolAdminColorPrimaryDark">#000000</color>
+    <color name="SchoolAdminColorPrimaryLight">#9E9E9E</color>
+    <color name="SchoolAdminColorAccent">#AD974F</color>
+    <color name="SchoolAdminColorPrimaryTransparent">#66000000</color>
+    <color name="SchoolAdminColorPrimaryTransparentAlt">#66231F20</color>
+    <color name="SchoolAdminColorPrimaryTransparentRectangleProfile">#59231F20</color>
+    <color name="SchoolAdminColorTabsScroll">#EEFF41</color>
+    <color name="SchoolAdminColorGradientStart">#FF434343</color>
+    <color name="SchoolAdminColorGradientEnd">#FF000000</color>
+
+    <!-- Trustee Lush Gold -->
+    <color name="TrusteeColorPrimary">#AD974F</color>
+    <color name="TrusteeColorPrimaryDark">#8E793E</color>
+    <color name="TrusteeColorPrimaryLight">#9E9E9E</color>
+    <color name="TrusteeColorAccent">#231F20</color>
+    <color name="TrusteeColorPrimaryTransparent">#bfAD974F</color>
+    <color name="TrusteeColorPrimaryTransparentAlt">#bf8E793E</color>
+    <color name="TrusteeColorPrimaryTransparentRectangleProfile">#59AD974F</color>
+    <color name="TrusteeColorTabsScroll">#EEFF41</color>
+    <color name="TrusteeColorGradientStart">#FFAD974F</color>
+    <color name="TrusteeColorGradientEnd">#FF8E793E</color>
+
+    <color name="ColorMessageCountBackground">#7CB342</color>
+    <color name="ColorUserAvailable">#8BC34A</color>
+    <color name="ColorUserNotAvailable">#ffd600</color>
+
+    <color name="black_overlay">#66000000</color>
+    <!--
+    <color name="white">#fafafa</color>
+    <color name="black">#000000</color>
+    <color name="gray">#545454</color>
+    <color name="primary">#34495e</color>
+    <color name="blue">#ab82ff</color>
+    <color name="green">#00e676</color>
+    <color name="red">#ff5252</color>
+    <color name="text_like_counter">#2b5a83</color>
+    <color name="bubble_sent">#BDF3B0</color>
+    <color name="bubble_received">#D7D7D7</color>
+    <color name="btn_context_menu_text_red">#ffff0000</color>
+    <color name="btn_default_light_normal">#00000000</color>
+    <color name="btn_default_light_pressed">#40ffffff</color>
+    <color name="white_pressed">#f1f1f1</color>
+    <color name="half_black">#808080</color>
+    <color name="btn_context_menu_normal">#ffffff</color>
+    <color name="btn_context_menu_pressed">#40000000</color>
+    <color name="semi_transparent_black">#90000000</color>
+    <color name="primaryDark">#2c3e50</color>
+    <color name="accent">#FFC107</color>
+    -->
+
+    <color name="colorAverageMarks">#ffb74d</color>
+    <color name="colorLowestMarks">#f36c60</color>
+    <color name="colorHighestMarks">#42bd41</color>
+    <color name="colorPassingMarks">#4285F4</color>
+
+    <color name="ColorExamCoachExceptional">#4285F4</color>
+    <color name="ColorExamCoachHigh">#42bd41</color>
+    <color name="ColorExamCoachAboveAverage">#009688</color>
+    <color name="ColorExamCoachAverage">#ffb74d</color>
+    <color name="ColorExamCoachBelowAverage">#a4b5b2</color>
+    <color name="ColorExamCoachLow">#f36c60</color>
+
+    <color name="ColorBasic">#ba68c8</color>
+    <color name="ColorConveyance">#6889ff</color>
+    <color name="ColorEducationalAllowance">#41bdaa</color>
+    <color name="ColorMedicalAllowance">#ff68e4</color>
+    <color name="ColorHouseRentAllowance">#42bd41</color>
+    <color name="ColorLTA">#f36c60</color>
+    <color name="ColorIncentives">#ffb74d</color>
+    <color name="ColorSpecialAllowance">#a4b5b2</color>
+
+    <color name="ColorProvidentFund">#2d374c</color>
+    <color name="ColorProfessionTax">#c54d57</color>
+    <color name="ColorIncomeTax">#5C6BC0</color>
+    <color name="ColorLeavesDeductions">#FF9900</color>
+    <color name="ColorBankLoan">#01fdf6</color>
+
+    <color name="ColorAttendancePresent">#42bd41</color>
+    <color name="ColorAttendanceAbsent">#c54d57</color>
+    <color name="ColorAttendanceNA">#000000</color>
+    <color name="ColorAttendanceLate">#f1c40f</color>
+    <color name="ColorAttendanceHoliday">#4285F4</color>
+    <color name="ColorAttendanceFuture">#424242</color>
+
+    <color name="ColorAttendanceTransparentPresent">#dd42bd41</color>
+    <color name="ColorAttendanceTransparentAbsent">#ddc54d57</color>
+    <color name="ColorAttendanceTransparentNA">#dd000000</color>
+    <color name="ColorAttendanceTransparentLate">#ddf1c40f</color>
+    <color name="ColorAttendanceTransparentFuture">#dd424242</color>
+    <color name="ColorAttendanceTransparentPending">#dd673AB7</color>
+
+    <color name="ColorLectureCurrentNew">#8BC34A</color>
+    <color name="ColorLectureDone">#42bd41</color>
+    <color name="ColorLectureCurrent">#424242</color>
+
+    <color name="black_semi_transparent">#B2000000</color>
+
+    <color name="ColorBloodGroup">#424242</color>
+
+    <color name="ColorUrgencyLevelCritical">#c54d57</color>
+    <color name="ColorUrgencyLevelMajor">#ffb74d</color>
+    <color name="ColorUrgencyLevelModerate">#4285F4</color>
+    <color name="ColorUrgencyLevelLow">#42bd41</color>
+    <color name="ColorUrgencyLevelCasual">#a4b5b2</color>
+    <color name="ColorUrgencyLevelBusinessEnquiry">#2d374c</color>
+    <color name="ColorUrgencyLevelBugReport">#dd673AB7</color>
+
+    <color name="ColorEarningsComponent1">#ba68c8</color>
+    <color name="ColorEarningsComponent2">#6889ff</color>
+    <color name="ColorEarningsComponent3">#41bdaa</color>
+    <color name="ColorEarningsComponent4">#ff68e4</color>
+    <color name="ColorEarningsComponent5">#42bd41</color>
+    <color name="ColorEarningsComponent6">#f36c60</color>
+    <color name="ColorEarningsComponent7">#ffb74d</color>
+    <color name="ColorEarningsComponent8">#a4b5b2</color>
+    <color name="ColorEarningsComponent9">#c54d57</color>
+    <color name="ColorEarningsComponent10">#2d374c</color>
+
+    <color name="ColorDeductionsComponent1">#fb5012</color>
+    <color name="ColorDeductionsComponent2">#2d374c</color>
+    <color name="ColorDeductionsComponent3">#5C6BC0</color>
+    <color name="ColorDeductionsComponent4">#FF9900</color>
+    <color name="ColorDeductionsComponent5">#01fdf6</color>
+    <color name="ColorDeductionsComponent6">#1a6fba</color>
+    <color name="ColorDeductionsComponent7">#d6ac88</color>
+    <color name="ColorDeductionsComponent8">#a31621</color>
+    <color name="ColorDeductionsComponent9">#e9df00</color>
+    <color name="ColorDeductionsComponent10">#8aa29e</color>
+
+    <color name="ColorArticlePublished">#3498db</color>
+    <color name="ColorArticleDraft">#f39c12</color>
+    <color name="ColorArticleNeedsRevision">#e74c3c</color>
+
+    <color name="ColorToolbarThemeDark">#1b2737</color>
+    <color name="ColorToolbarThemeLight">#FFFFFF</color>
+
+    <color name="ColorBackgroundThemeDark">#121a22</color>
+    <color name="ColorBackgroundThemeLight">#FAFAFA</color>
+
+    <color name="custom_slide_background">#3F51B5</color>
+    <color name="custom_slide_buttons">#1A237E</color>
+    <color name="ColorWarning">#f1c40f</color>
+    <color name="ColorShortlist">#ffc107</color>
+
+    <color name="ColorEnquiryAdmission">#4285F4</color>
+    <color name="ColorEnquiryBusiness">#42bd41</color>
+    <color name="ColorEnquiryJobOpenings">#009688</color>
+    <color name="ColorEnquiryOther">#ffb74d</color>
+
+    <color name="ColorButtonSelect">#4285F4</color>
+    <color name="ColorHoliday">#f39c12</color>
+    <color name="ColorErrorPageBackground">#A2CCDE</color>
+
+    <color name="ColorTodayAverageResponseSize">#F76F8E</color>
+    <color name="Color7DaysAverageResponseSize">#96616B</color>
+    <color name="Color30DaysAverageResponseSize">#37505C</color>
+    <color name="ColorOverallAverageResponseSize">#00A6FB</color>
+
+    <color name="ColorTodayHighestResponseSize">#0582CA</color>
+    <color name="Color7DaysHighestResponseSize">#7F9172</color>
+    <color name="Color30DaysHighestResponseSize">#003554</color>
+    <color name="ColorOverallHighestResponseSize">#567568</color>
+    <color name="ColorTodayLowestResponseSize">#AFC2D5</color>
+    <color name="Color7DaysLowestResponseSize">#D8D174</color>
+    <color name="Color30DaysLowestResponseSize">#B48B7D</color>
+    <color name="ColorOverallLowestResponseSize">#91972A</color>
+    <color name="ColorTodayTotalResponseSize">#177E89</color>
+    <color name="Color7DaysTotalResponseSize">#DB3A34</color>
+    <color name="Color30DaysTotalResponseSize">#FFC857</color>
+    <color name="ColorOverallTotalResponseSize">#2C2B3C</color>
+    <color name="ColorTodayAverageResponseTime">#F9A03F</color>
+    <color name="Color7DaysAverageResponseTime">#B10F2E</color>
+    <color name="Color30DaysAverageResponseTime">#280000</color>
+    <color name="ColorOverallAverageResponseTime">#DE7C5A</color>
+    <color name="ColorTodayHighestResponseTime">#2D3047</color>
+    <color name="Color7DaysHighestResponseTime">#419D78</color>
+    <color name="Color30DaysHighestResponseTime">#C04ABC</color>
+    <color name="ColorOverallHighestResponseTime">#DE7C5A</color>
+    <color name="ColorTodayLowestResponseTime">#264027</color>
+    <color name="Color7DaysLowestResponseTime">#3C5233</color>
+    <color name="Color30DaysLowestResponseTime">#6F732F</color>
+    <color name="ColorOverallLowestResponseTime">#DE7C5A</color>
+    <color name="ColorTodayTotalResponseTime">#1B998B</color>
+    <color name="Color7DaysTotalResponseTime">#E71D36</color>
+    <color name="Color30DaysTotalResponseTime">#C5D86D</color>
+    <color name="ColorOverallTotalResponseTime">#DE7C5A</color>
+    <color name="ColorTodayUsedCount">#1B998B</color>
+    <color name="Color7DaysUsedCount">#ED217C</color>
+    <color name="Color30DaysUsedCount">#FFFD82</color>
+    <color name="ColorOverallUsedCount">#FF9B71</color>
+
+    <color name="black">#000000</color>
+    <color name="blue_color_picker">#0066FF</color>
+    <color name="brown_color_picker">#AF593E</color>
+    <color name="green_color_picker">#01A368</color>
+    <color name="orange_color_picker">#FF861F</color>
+    <color name="red_color_picker">#ED0A3F</color>
+    <color name="red_orange_color_picker">#FF3F34</color>
+    <color name="sky_blue_color_picker">#76D7EA</color>
+    <color name="violet_color_picker">#8359A3</color>
+    <color name="yellow_color_picker">#FBE870</color>
+    <color name="yellow_green_color_picker">#C5E17A</color>
+    <color name="semi_transparent">#66000000</color>
+
+</resources>

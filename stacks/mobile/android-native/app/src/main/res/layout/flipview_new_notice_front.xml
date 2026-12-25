@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:id="@+id/relative_layout_image_view_new_notice_user_pic"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginStart="16dp"
+        android:visibility="visible">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/circle_image_view_new_notice_user_pic"
+            android:layout_width="@dimen/list_item_profile_image_circle_medium"
+            android:layout_height="@dimen/list_item_profile_image_circle_medium"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:src="@mipmap/ic_launcher"
+            android:visibility="visible" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/relative_layout_outer_text_view_new_notice_user_abb"
+        android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+        android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <RelativeLayout
+            android:id="@+id/relative_layout_inner_text_view_new_notice_user_abb"
+            android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+            android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+            android:layout_gravity="center"
+            android:layout_marginLeft="6dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/circle_primary_dark_color_male_student"
+            android:gravity="center"
+            android:visibility="visible">
+
+            <TextView
+                android:id="@+id/text_view_new_notice_user_abb"
+                android:layout_width="@dimen/list_item_text_view_circle_medium"
+                android:layout_height="@dimen/list_item_text_view_circle_medium"
+                android:background="@drawable/circle_primary_color_male_student"
+                android:gravity="center"
+                android:text="ABC"
+                android:textColor="@color/ColorText"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:visibility="visible" />
+        </RelativeLayout>
+    </RelativeLayout>
+
+</RelativeLayout>

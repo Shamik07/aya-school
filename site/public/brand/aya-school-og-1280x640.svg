@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" fill="none">
+  <defs>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#F5EFE6" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1F362B" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <!-- Left Slateboard Plate -->
+  <rect x="0" y="0" width="740" height="640" fill="#1F362B"/>
+  <rect x="0" y="0" width="740" height="640" fill="url(#grid)"/>
+  <!-- Right Chalkbone Plate -->
+  <rect x="740" y="0" width="540" height="640" fill="#F5EFE6"/>
+  <rect x="740" y="0" width="540" height="640" fill="url(#dots)"/>
+  <line x1="740" y1="0" x2="740" y2="640" stroke="#D8A575" stroke-width="2" stroke-opacity="0.62"/>
+
+  <!-- Display Crest + Schibsted Grotesk Wordmark (inside 64px safe margin) -->
+  <g transform="translate(68, 64)">
+    <rect width="68" height="68" rx="15" fill="#1F362B"/>
+    <path d="M13 5H55C55 9 59 13 63 13V55C59 55 55 59 55 63H13C13 59 9 55 5 55V13C9 13 13 9 13 5Z" stroke="#D8A575" stroke-width="1.9" fill="none"/>
+    <g transform="scale(0.9444)" stroke="#F5EFE6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <rect x="27" y="27" width="18" height="18" rx="3" transform="rotate(45 36 36)"/>
+      <path d="M36 14C39.5 14 41.5 17 39.5 20.5L26 34C22.5 37.5 22.5 34.5 26 38L39.5 51.5C41.5 55 39.5 58 36 58C32.5 58 30.5 55 32.5 51.5L46 38C49.5 34.5 49.5 37.5 46 34L32.5 20.5C30.5 17 32.5 14 36 14Z"/>
+      <path d="M14 36C14 32.5 17 30.5 20.5 32.5L34 46C37.5 49.5 34.5 49.5 38 46L51.5 32.5C55 30.5 58 32.5 58 36C58 39.5 55 41.5 51.5 39.5L38 26C34.5 22.5 37.5 22.5 34 26L20.5 39.5C17 41.5 14 39.5 14 36Z"/>
+    </g>
+    <g transform="scale(0.9444)" fill="#D8A575">
+      <circle cx="36" cy="36" r="2.2"/>
+      <circle cx="36" cy="18.5" r="1.8"/>
+      <circle cx="36" cy="53.5" r="1.8"/>
+      <circle cx="18.5" cy="36" r="1.8"/>
+      <circle cx="53.5" cy="36" r="1.8"/>
+    </g>
+    <text x="86" y="47" font-family="'Schibsted Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="38" letter-spacing="-0.8">
+      <tspan fill="#F5EFE6" font-weight="700">Aya</tspan><tspan fill="#A3C2B0" fill-opacity="0.92" font-weight="500" dx="8">School</tspan>
+    </text>
+  </g>
+
+  <!-- Main Editorial Headline (Schibsted Grotesk) -->
+  <text x="68" y="218" fill="#D8A575" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.2">BUILT FOR SCHOOLS IN BHARAT</text>
+  <text x="68" y="294" fill="#F5EFE6" font-family="'Schibsted Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="62" font-weight="600" letter-spacing="-1.8">Calm software for</text>
+  <text x="68" y="360" fill="#F5EFE6" font-family="'Schibsted Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="62" font-weight="600" letter-spacing="-1.8">your whole school.</text>
+  <text x="68" y="416" fill="#E0D6C7" font-family="Plus Jakarta Sans, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="400">Open-source school platform. Teach. Learn. Manage.</text>
+  <text x="68" y="448" fill="#E0D6C7" font-family="Plus Jakarta Sans, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="400">Self-host free forever, or hosted at ₹3,000/yr.</text>
+
+  <!-- Repo Footer -->
+  <line x1="68" y1="534" x2="672" y2="534" stroke="#D8A575" stroke-opacity="0.34" stroke-width="1"/>
+  <text x="68" y="572" fill="#D8A575" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="600">github.com/Shamik07/aya-school · AGPL-3.0</text>
+
+  <!-- Right Panel: Aya Demo Academy Snapshot Card (aligned with brand anchor) -->
+  <g transform="translate(796, 122)">
+    <rect width="424" height="316" rx="16" fill="#FFFFFF" stroke="#E0D6C7" stroke-width="1.5"/>
+    <text x="26" y="42" fill="#6B6053" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">AYA DEMO ACADEMY · TUE</text>
+    <rect x="336" y="22" width="62" height="28" rx="14" fill="#1F362B"/>
+    <text x="367" y="40" text-anchor="middle" fill="#D8A575" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700">Live</text>
+    <line x1="26" y1="64" x2="398" y2="64" stroke="#E0D6C7" stroke-width="1"/>
+
+    <!-- Metric tiles -->
+    <rect x="26" y="84" width="117" height="82" rx="10" fill="#F5EFE6" stroke="#E0D6C7" stroke-width="1"/>
+    <text x="40" y="111" fill="#5C5347" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500">Attendance</text>
+    <text x="40" y="146" fill="#231C15" font-family="'Schibsted Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="25" font-weight="600" letter-spacing="-0.5">96.3%</text>
+
+    <rect x="153" y="84" width="117" height="82" rx="10" fill="#F5EFE6" stroke="#E0D6C7" stroke-width="1"/>
+    <text x="167" y="111" fill="#5C5347" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500">Students</text>
+    <text x="167" y="146" fill="#231C15" font-family="'Schibsted Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="25" font-weight="600" letter-spacing="-0.5">324</text>
+
+    <rect x="280" y="84" width="118" height="82" rx="10" fill="#F5EFE6" stroke="#E0D6C7" stroke-width="1"/>
+    <text x="294" y="111" fill="#5C5347" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500">Notices</text>
+    <text x="294" y="146" fill="#231C15" font-family="'Schibsted Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="25" font-weight="600" letter-spacing="-0.5">4 New</text>
+
+    <!-- Status rows matching realistic weekday mock -->
+    <rect x="26" y="186" width="372" height="46" rx="10" fill="#F5EFE6" stroke="#E0D6C7" stroke-width="1"/>
+    <text x="42" y="214" fill="#231C15" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600">Morning Roll Call</text>
+    <text x="382" y="214" text-anchor="end" fill="#1F362B" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700">312/324 Present</text>
+
+    <rect x="26" y="246" width="372" height="46" rx="10" fill="#F5EFE6" stroke="#E0D6C7" stroke-width="1"/>
+    <text x="42" y="274" fill="#231C15" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600">Direct School UPI Fee</text>
+    <text x="382" y="274" text-anchor="end" fill="#865B39" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700">₹0 cut · Verified</text>
+
+    <!-- Deep Teak Footer Strip (#6F4120 = 5.63:1 AA with Chalkbone #F5EFE6) -->
+    <rect x="0" y="336" width="424" height="58" rx="12" fill="#6F4120"/>
+    <text x="24" y="371" fill="#F5EFE6" font-family="'Schibsted Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="-0.3">Teach. Learn. Manage.</text>
+    <text x="400" y="371" text-anchor="end" fill="#F5EFE6" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="600">aya.shamik.app</text>
+  </g>
+</svg>

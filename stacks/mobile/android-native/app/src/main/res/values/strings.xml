@@ -1,0 +1,612 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Aya</string>
+
+    <string name="google_maps_key" tools:ignore="Typos">YOUR_GOOGLE_MAPS_API_KEY</string>
+    <string name="app_ver_name">Ver Uday 1.33</string>
+    <string name="loading">Loading Aya …</string>
+    <string name="downloading">Downloading …</string>
+    <!-- Sign-in status messages -->
+    <string name="signed_in_fmt">Signed in as: %s</string>
+    <string name="title_select_an_account">Select an account</string>
+    <string name="title_image_gallery">Image Gallery</string>
+    <string name="signed_in">Signed in</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="signed_out">Signed out</string>
+    <string name="signed_in_err">"Error: please check logs."</string>
+    <string name="location_settings_inadequate_warning">The location settings on the device are not
+        adequate to run this sample. Fix in Settings.</string>
+
+    <string name="permission_rationale">Location permission is needed for core functionality</string>
+    <string name="permission_denied_explanation">Permission was denied, but is needed for core
+        functionality.</string>
+    <string name="settings">Settings</string>
+    <string name="error_null_person">
+        Error: Plus.PeopleApi.getCurrentPerson returned null. Ensure that the Google+ API is
+        enabled for your project, you have a properly configured google-services.json file
+        and that your device has an internet connection.
+    </string>
+    <string name="lorem_ipsum_one">Lorem ipsum dolor sit amet, consectetur elit.</string>
+    <string name="lorem_ipsum_short">Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi.
+        Nulla quis sem at nibh elementum imperdiet.</string>
+    <string name="lorem_ipsum_shorter">Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi.</string>
+    <string name="lorem_ipsum">Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi.
+        Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.
+        Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.
+        Class aptent taciti sociosq.</string>
+    <string name="lorem_ipsum_long">Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi.
+        Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.
+        Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.
+        Class aptent taciti sociosq.Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi.
+        Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.
+        Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.
+        Class aptent taciti sociosq.Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi.
+        Nulla quis sem at nibh elementum imperdiet.</string>
+    <string name="lorem_ipsum_500">Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi.
+        Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.
+        Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.
+        Class aptent taciti sociosq.Integer nec odio. Praesent sagittis ipsume. Sed cursus ante dapibus diam. Sed nisi.
+        Nulla quis sem at nibh elementum imperdiet.</string>
+    <string name="auth_code_fmt">Auth Code: %s</string>
+    <string name="id_token_fmt">ID Token: %s</string>
+    <string name="drawer_open">Open</string>
+    <string name="drawer_close">Close</string>
+    <string name="title_activity_view_assign">ViewAssignActivity</string>
+    <string name="title_activity_assign">AssignActivity</string>
+    <string name="action_search">Search</string>
+    <string name="no_items">Pull down to refresh</string>
+    <string name="grid_layout">Grid</string>
+    <string name="auto_collapse">Auto Collapse</string>
+    <string name="expand_all">Expand All</string>
+    <string name="about_version">%1$s #%2$s</string>
+    <string name="navigation_drawer_open">Drawer Open</string>
+    <string name="navigation_drawer_close">Drawer Close</string>
+    <string name="one">One</string>
+    <string name="title_activity_account_loading">AccountLoadingActivity</string>
+    <string name="dummy_button">Dummy Button</string>
+    <string name="dummy_content">DUMMY\nCONTENT</string>
+    <string name="loading_text">Loading</string>
+    <string name="timetable_title_today">Today</string>
+    <string name="tile_abb_science">SIC</string>
+    <string name="tile_abb_geography">GEO</string>
+    <string name="tile_abb_history">HIS</string>
+    <string name="tile_abb_english">ENG</string>
+    <string name="tile_abb_hindi">HIN</string>
+    <string name="tile_abb_economics">ECO</string>
+    <string name="tile_abb_maths">MAT</string>
+    <string name="tile_abb_biology">BIO</string>
+    <string name="tile_abb_chemistry">CHE</string>
+    <string name="tile_abb_physics">PHY</string>
+    <string name="tile_abb_holiday">H</string>
+    <string name="temp_timetable_week_date">18 to 24 - October 2015</string>
+    <string name="hindi_chapter_3">Chapter 3 : Gillu ki Kahani</string>
+    <string name="subject_number_1">1</string>
+    <string name="subject_number_2">2</string>
+    <string name="timetable_subject_number_3">3</string>
+    <string name="timetable_subject_number_4">4</string>
+    <string name="timetable_subject_number_5">5</string>
+    <string name="timetable_subject_number_6">6</string>
+    <string name="timetable_subject_number_7">7</string>
+    <string name="title_assign_date_created">Date created :</string>
+    <string name="title_assign_date_expiring">Expiring in :</string>
+    <string name="action_account">Account</string>
+    <string name="title_activity_user_blocked">Your Blocked</string>
+    <string name="title_activity_system_down">System Down</string>
+    <string name="title_activity_demo_request">DemoRequestActivity</string>
+
+    <string name="navigation_drawer_home">Home</string>
+    <string name="navigation_drawer_library">Library</string>
+    <string name="navigation_drawer_timetable">Timetable</string>
+    <string name="navigation_drawer_feedback">Feedback</string>
+    <string name="navigation_drawer_assignment">Assignment</string>
+    <string name="navigation_drawer_attendance">Attendance</string>
+
+    <string name="navigation_drawer_chat">Chat</string>
+    <string name="navigation_drawer_contacts">Contacts</string>
+    <string name="navigation_drawer_discuss">Discuss</string>
+    <string name="navigation_drawer_lecture">Lecture</string>
+    <string name="navigation_drawer_notifications">Notifications</string>
+    <string name="navigation_drawer_results">Results</string>
+
+    <string name="navigation_drawer_school">School</string>
+    <string name="navigation_drawer_principal">Principal</string>
+    <string name="navigation_drawer_parent">Parent</string>
+    <string name="navigation_drawer_class_teacher">Class Teacher</string>
+    <string name="navigation_drawer_medical_emergency">Medical Emergency</string>
+    <string name="navigation_drawer_councilor">Councilor</string>
+
+    <string name="navigation_drawer_aayaa">Aya</string>
+    <string name="navigation_drawer_thinktek">Thinktek</string>
+    <string name="navigation_drawer_exit">Exit</string>
+    <string name="navigation_drawer_logout">Logout</string>
+    <string name="navigation_drawer_switch_account">Switch</string>
+    <string name="navigation_drawer_help">Help</string>
+
+    <string name="navigation_drawer_settings">Settings</string>
+    <string name="navigation_drawer_hr">HR</string>
+    <string name="navigation_drawer_student">Student</string>
+    <string name="navigation_drawer_work">Work</string>
+    <string name="navigation_drawer_notify">Notify</string>
+    <string name="navigation_drawer_locate_my_child">Locate my child</string>
+    <string name="navigation_drawer_locate_student">Locate student</string>
+    <string name="navigation_drawer_review">Review</string>
+    <string name="navigation_drawer_assign">Assign</string>
+    <string name="navigation_drawer_plan">Plan</string>
+    <string name="navigation_drawer_supervisor">Supervisor</string>
+    <string name="navigation_drawer_news">News</string>
+    <string name="navigation_drawer_events">Events</string>
+    <string name="navigation_drawer_achievements">Achievements</string>
+    <string name="navigation_drawer_enquire">Enquire</string>
+    <string name="navigation_drawer_enquires">Enquires</string>
+    <string name="navigation_drawer_school_overview">School Overview</string>
+
+    <string name="navigation_drawer_your_enquiries">Enquiries</string>
+    <string name="navigation_drawer_your_applications">Applications</string>
+    <string name="navigation_drawer_school_structure">School Structure</string>
+    <string name="navigation_drawer_school_users">School Users</string>
+    <string name="navigation_drawer_evaluate">Evaluate</string>
+    <string name="navigation_drawer_billing">Billing</string>
+    <string name="navigation_drawer_manage_social">Manage Social</string>
+
+    <string name="title_activity_settings">Settings</string>
+
+    <!-- Strings related to Settings -->
+
+    <!-- Example General settings -->
+    <string name="pref_header_general">General</string>
+
+    <string name="pref_title_social_recommendations">Enable social recommendations</string>
+    <string name="pref_description_social_recommendations">Recommendations for people to contact
+        based on your message history
+    </string>
+
+    <string name="pref_title_display_name">Display name</string>
+    <string name="pref_default_display_name">Rakesh Deshpande</string>
+
+    <string name="pref_title_add_friends_to_messages">Add friends to messages</string>
+    <string-array name="pref_example_list_titles">
+        <item>Always</item>
+        <item>When possible</item>
+        <item>Never</item>
+    </string-array>
+    <string-array name="pref_example_list_values">
+        <item>1</item>
+        <item>0</item>
+        <item>-1</item>
+    </string-array>
+
+    <!-- Example settings for Data & Sync -->
+    <string name="pref_header_data_sync">Data &amp; sync</string>
+
+    <string name="pref_title_sync_frequency">Sync frequency</string>
+    <string-array name="pref_sync_frequency_titles">
+        <item>15 minutes</item>
+        <item>30 minutes</item>
+        <item>1 hour</item>
+        <item>3 hours</item>
+        <item>6 hours</item>
+        <item>Never</item>
+    </string-array>
+    <string-array name="pref_sync_frequency_values">
+        <item>15</item>
+        <item>30</item>
+        <item>60</item>
+        <item>180</item>
+        <item>360</item>
+        <item>-1</item>
+    </string-array>
+
+    <string-array name="list_preference_entries">
+        <item>Entry 1</item>
+        <item>Entry 2</item>
+        <item>Entry 3</item>
+    </string-array>
+
+    <string-array name="list_preference_entry_values">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <string-array name="multi_select_list_preference_default_value" />
+
+    <string name="pref_title_system_sync_settings">System sync settings</string>
+
+    <!-- Example settings for Notifications -->
+    <string name="pref_header_notifications">Notifications</string>
+
+    <string name="pref_title_new_message_notifications">New message notifications</string>
+
+    <string name="pref_title_ringtone">Ringtone</string>
+    <string name="pref_ringtone_silent">Silent</string>
+
+    <string name="pref_title_vibrate">Vibrate</string>
+    <string name="title_activity_school">SchoolActivity</string>
+    <string name="navigation_drawer_teachers">Teachers</string>
+
+    <string name="all_places">All Streams</string>
+    <string name="getting_user_position">Getting your position&#8230;</string>
+    <string name="dialog_map_type_title">Map Types</string>
+    <array name="map_types">
+        <item>Normal</item>
+        <item>Satellite</item>
+        <item>Hybrid</item>
+        <item>Terrain</item>
+    </array>
+    <string name="select">Select</string>
+    <string name="loading_data">Loading schools and institutes &#8230;</string>
+    <string name="loading_vacancies">Loading near by vacancies &#8230;</string>
+    <string name="request_location">Aya need\'s to access device\'s location</string>
+    <string name="request_location_permission">Aya need to access device\'s location.
+        Select Settings - Apps - Aya - Select Permissions - Enable the permission.</string>
+    <string name="request_call_permission">Aya need\'s to access device\'s call phone.
+        Select Settings - Apps - Aya - Select Permissions - Enable the permission.</string>
+    <string name="path_permission">Select Settings - Apps - Aya - Select Permissions - Enable the permission.</string>
+
+    <string name="request_call_phone">Aya need to access device\'s call phone</string>
+    <string name="open_permission">OPEN PERMISSION</string>
+    <string name="open_setting">OPEN SETTING</string>
+    <string name="close_app">CLOSE APP</string>
+    <string name="permission">Permission</string>
+    <string name="km">km</string>
+    <string name="title_filter_activity">Select a Stream</string>
+    <string name="title_activity_view_assignment">ViewAssignmentActivity</string>
+    <string name="fab_menu_item_block">Block</string>
+    <string name="fab_menu_item_email">Email</string>
+    <string name="fab_menu_item_message">Message</string>
+
+    <string name="label_cancel">Cancel</string>
+    <string name="label_ok">OK</string>
+
+    <string name="permission_title_rationale">Permission needed</string>
+    <string name="permission_read_storage_rationale">Storage read permission is needed to pick files.</string>
+    <string name="permission_write_storage_rationale">Storage write permission is needed to save the image.</string>
+
+    <string name="menu_download">Download</string>
+
+    <string name="label_select_picture">Select Picture</string>
+
+    <string name="toast_cannot_retrieve_selected_image">Cannot retrieve selected image</string>
+    <string name="toast_cannot_retrieve_cropped_image">Cannot retrieve cropped image</string>
+    <string name="toast_unexpected_error">Unexpected error</string>
+
+    <string name="share_to">Share to</string>
+    <!-- Google Play url. Change your.package.name with your own package name. -->
+    <string name="google_play_url">https://play.google.com/store/apps/details?id=in.thinktek.aayaa</string>
+    <string name="subject">Perfect app to find the right institute for you</string>
+    <string name="message"> is an educational app that will help you find the perfect institute. Download it at </string>
+    <string name="open_with">Open with:</string>
+    <string name="phone">Phone:</string>
+    <string name="sent_via_message">This message was sent from</string>
+    <string name="download">Download</string>
+    <string name="open">Open</string>
+    <string name="at">at</string>
+    <string name="hide_results">Hide Results</string>
+    <string name="show_results">Show Results</string>
+    <string name="locked">Locked</string>
+    <string name="title_activity_request_reply">RequestReplyActivity</string>
+    <string name="attendance_label_holiday">H</string>
+    <string name="attendance_label_late">L</string>
+    <string name="attendance_label_present">P</string>
+    <string name="attendance_label_absent">A</string>
+    <string name="attendance_label_current">C</string>
+    <string name="attendance_label_future">F</string>
+    <string name="assignment_completed">Completed</string>
+    <string name="assignment_working">Working</string>
+    <string name="needs_revision">NEEDS REVISION</string>
+    <string name="draft">DRAFT</string>
+    <string name="published">PUBLISHED</string>
+    <string name="activity_name_salary_list">Salary list</string>
+    <string name="activity_name_medical_emergency_student_list">Medical Emergency</string>
+    <string name="activity_subtitle_medical_emergency_student_list">Select a student</string>
+
+    <string name="check_to_pass">I accept terms and conditions.</string>
+    <string name="error_message">Please accept terms and conditions first.</string>
+    <string name="activity_name_class_teacher">Class Teacher Request</string>
+    <string name="activity_name_hr_request">Hr Request</string>
+    <string name="activity_name_leave_application_request">Leave Application</string>
+    <string name="activity_name_evaluate_feedback_teacher">Evaluate Feedback</string>
+    <string name="activity_name_locate_student_list">Locate Student</string>
+    <string name="activity_name_assign_pick_users">Pick Users</string>
+    <string name="activity_name_teacher_pick_subject_division">Pick a division</string>
+    <string name="activity_name_teacher_pick_subject_chapter">Pick a chapter</string>
+    <string name="activity_name_review_news">Review News</string>
+    <string name="activity_name_your_articles">Your Articles</string>
+    <string name="activity_name_new_notice_pick_users">Pick Users or Divisions</string>
+    <string name="activity_name_notice">Notice</string>
+    <string name="activity_name_plan_pick_users">Pick Users</string>
+    <string name="activity_name_chat_pick_new_users">Pick Users</string>
+    <string name="activity_name_request_view">Request View</string>
+    <string name="activity_name_request_reply">Request Reply</string>
+    <string name="activity_name_give_result_teacher">Result</string>
+    <string name="title_activity_test_single">TestSingleActivity</string>
+    <string name="navigation_drawer_library_subjects_title">Subjects</string>
+    <string name="exam_coach_low">Low</string>
+    <string name="exam_coach_below_average">Below Average</string>
+    <string name="exam_coach_average">Average</string>
+    <string name="exam_coach_above_average">Above Average</string>
+    <string name="exam_coach_high">High</string>
+    <string name="exam_coach_exceptional">Exceptional</string>
+    <string name="select_chapter">Select Chapter</string>
+    <string name="title_activity_test_maps">Map</string>
+
+    <string name="title_activity_update_check">UpdateCheckActivity</string>
+    <string name="title_home">Home</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_notifications">Notifications</string>
+    <string name="navigation_drawer_dashboard">Dashboard</string>
+    <string name="navigation_drawer_holidays">Holidays</string>
+    <string name="navigation_drawer_exam_section">Exam Section</string>
+    <string name="navigation_drawer_shamik">Shamik</string>
+    <string name="navigation_drawer_contribute">Contribute</string>
+    <string name="navigation_drawer_fees">Fees</string>
+    <string name="navigation_drawer_enquiries">Enquiries</string>
+    <string name="navigation_drawer_vacancies">Vacancies</string>
+    <string name="label_activity_fees">Fees</string>
+    <string name="label_activity_vacancies">Vacancies</string>
+    <string name="label_activity_timetable_template">Timetable Template</string>
+    <string name="label_activity_timetable">Timetable</string>
+    <string name="label_notify_activity">Notify</string>
+    <string name="label_library_activity">Library</string>
+    <string name="label_holidays_activity">Holidays</string>
+    <string name="label_activity_exam_section">Exam Section</string>
+    <string name="label_contacts_activity">Contacts</string>
+    <string name="urgency_level_casual">Casual</string>
+    <string name="urgency_level_low">Low</string>
+    <string name="urgency_level_moderate">Moderate</string>
+    <string name="urgency_level_major">Major</string>
+    <string name="urgency_level_critical">Critical</string>
+    <string name="enquiry_category_admission">Admission</string>
+    <string name="enquiry_category_business">Business</string>
+    <string name="enquiry_category_job_openings">Job Openings</string>
+    <string name="enquiry_category_others">Other</string>
+    <string name="navigation_drawer_social">Social</string>
+    <string name="label_activity_social">Social</string>
+    <string name="personnel">Personnel</string>
+    <string name="label_activity_personnel">Personnel Details</string>
+    <string name="title_activity_otp">Verifying your phone number</string>
+    <string name="settings_title_select_theme">Select theme</string>
+    <string name="title_activity_otp_user_approval">Phone number verification</string>
+    <string name="title_activity_account_school_selection">Select school</string>
+    <string name="title_activity_account_student_selection">Select student</string>
+    <string name="navigation_drawer_manage_users">Manage Users</string>
+    <string name="navigation_drawer_app_structure">App Structure</string>
+    <string name="navigation_drawer_manage_content">Manage Content</string>
+    <string name="navigation_drawer_manage_subscriptions">Manage Subscriptions</string>
+    <string name="navigation_drawer_client_requests">Client Requests</string>
+    <string name="navigation_drawer_manage_schools">Manage Schools</string>
+    <string name="navigation_drawer_manage_vacancies">Manage Vacancies</string>
+    <string name="navigation_drawer_review_discuss">Review Discuss</string>
+    <string name="stream_tag">Stream</string>
+    <string name="vacancy_prime_school_tag">School - </string>
+    <string name="subject_tag">Subject</string>
+    <string name="course_year_tag">Course Yr</string>
+    <string name="course_tag">Course</string>
+    <string name="vacancy_date_created">Posted</string>
+    <string name="vacancy_prime_student_tag">Student -</string>
+    <string name="vacancy_prime_guardian_tag">Parent -</string>
+    <string name="vacancy_guest_school_tag">School -</string>
+    <string name="vacancy_guest_parent_tag">Parent -</string>
+    <string name="navigation_drawer_desk">Desk</string>
+    <string name="navigation_drawer_exam_center">Exam Center</string>
+    <string name="navigation_drawer_salaries">Salaries</string>
+    <string name="navigation_drawer_manage_hr">Manage HR</string>
+    <string name="navigation_drawer_students">Students</string>
+    <string name="navigation_drawer_your_vacancies">Hire Tutor</string>
+    <string name="label_social_activity">Social</string>
+    <string name="label_desk_activity">Desk</string>
+    <string name="activity_title_exam_center">Exam Center</string>
+    <string name="activity_title_exam_section">Exam Section</string>
+    <string name="activity_title_fees">Fees</string>
+    <string name="label_birthdays">Birthdays</string>
+    <string name="label_next_holiday">Next Holiday</string>
+    <string name="label_next_exam">Next Exam</string>
+    <string name="label_timetable">Timetable</string>
+    <string name="lecture_number_1">1</string>
+    <string name="lecture_number_2">2</string>
+    <string name="lecture_number_3">3</string>
+    <string name="lecture_number_4">4</string>
+    <string name="lecture_number_5">5</string>
+    <string name="lecture_number_6">6</string>
+    <string name="lecture_number_7">7</string>
+    <string name="lecture_number_8">8</string>
+    <string name="label_today_attendance">Today\'s Attendance</string>
+    <string name="label_attendance_p">P</string>
+    <string name="label_attendance_a">A</string>
+    <string name="label_attendance_n">N</string>
+    <string name="activity_update_check_text_view_update_title">Hi !</string>
+    <string name="activity_update_check_text_view_update_description">We’ve tightened some nuts ‘n bolts behind the scenes so that we can make Aya even better.
+        Please download the update.</string>
+    <string name="activity_otp_user_approval_text_view_otp_title">Hello !</string>
+    <string name="activity_otp_user_approval_text_view_otp_description">Please take a moment to verify your phone number.
+        This helps us confirm your identity and secure your account.</string>
+
+    <string name="activity_server_error_500_title">500 Error</string>
+    <string name="activity_server_error_500_description">Something is technically wrong.
+    Thanks for noticing, We\'re going to fix it up and have things back to normal soon.</string>
+    <string name="label_applications_activity">Your applications</string>
+    <string name="label_vacancies_activity">Vacancies</string>
+    <string name="label_your_vacancies_activity">Your vacancies</string>
+    <string name="label_select_resume">Select a PDF or word or image file that has your resume</string>
+    <string name="intro_welcome_description">Aya appears and functions differently, Depending on the type of user logged in.</string>
+    <string name="intro_welcome_sub_title">8 Different types of UI and feature sets.</string>
+    <string name="intro_welcome_title">Welcome</string>
+    <string name="intro_guest_title">Guest</string>
+    <string name="intro_female_student_title">Student</string>
+    <string name="intro_school_admin_title">School admins</string>
+    <string name="intro_ex_student_title">Alumni</string>
+    <string name="intro_principal_title">Principal</string>
+    <string name="intro_staff_title">Staff</string>
+    <string name="intro_guardian_title">Parents</string>
+    <string name="intro_teacher_title">Teachers</string>
+    <string name="intro_student_title">Student</string>
+    <string name="intro_guest_sub_title">Ab teacher ghar pe ake padayega</string>
+    <string name="intro_guest_description">Hire a tutor feature allows you to find a teacher as per your budget and availability.
+        Use the map and enquiries section to find the best school or coaching institute for you.</string>
+    <string name="intro_ex_student_sub_title">Stay in touch</string>
+    <string name="intro_ex_student_description">Chat, News, Events, Clubs and other such social features allows you to stay in touch with your school, classmates and teachers.</string>
+    <string name="intro_school_admin_sub_title">Managing your institute</string>
+    <string name="intro_school_admin_description">Send notices, Create holidays, Plan timetables, Take attendance, Conduct exams, Manage fees and much more all in one place</string>
+    <string name="intro_principal_sub_title">Improve your institute</string>
+    <string name="intro_principal_description">Evaluate student and teacher performance on a lecture to lecture bases using the feedback feature.
+        Geo-fencing feature allows you to keep a track about your students were abouts during school hours</string>
+    <string name="intro_staff_sub_title">Manage your work flow</string>
+    <string name="intro_staff_description">Assign and Plan features allows you to delegate and regulate your work in an easy way.
+        HR related features allows you to get faster replies on your queries and leave requests</string>
+    <string name="intro_guardian_sub_title">Stay up to date</string>
+    <string name="intro_guardian_description">Get notifications on your child\'s school activities.Use feedback feature to inform teachers on your child\'s progress.
+        Results features allow you to properly evaluate your child\'s progress</string>
+    <string name="intro_female_student_sub_title">A new way of learning</string>
+    <string name="intro_female_student_description">Online library section has videos, games, apps, books and quizzes related to your syllabus down to every chapter.
+        Chat, Clubs, Events and other social features helps you to socialize and learn with your classmates</string>
+    <string name="intro_student_sub_title">Relax - Learning should be stress free</string>
+    <string name="intro_student_description">Assignments feature helps you keep track of your pending and upcoming assignments.
+        View your upcoming and future lectures in the timetable section.
+        Get exam and results notifications</string>
+    <string name="intro_teacher_sub_title">Manage your classroom</string>
+    <string name="intro_teacher_description">Take attendance,
+        Inform parents and students through notices,
+        Create assignments and exams,
+        Manage your lectures and student requests..
+        All through the app</string>
+    <string name="intro_price_title">Cost ?</string>
+    <string name="intro_price_sub_title">A fine print you will actually love</string>
+    <string name="intro_price_description">The app is free for Teachers, Parents, Principals, Ex-Students, Staff, Trustees, School Admins and Guest.
+        We only charge you based on the number of Students you have.
+        Its free for everyone else. So the price is 1 ₹ per day per Student account.
+        If you have concerns about your data, The app is also capable of running on your servers.
+        So you can keep and manage your institutes data.</string>
+    <string name="activity_title_manage_schools">Manage Schools</string>
+    <string name="institue_working_hours">Working hours -</string>
+    <string name="holiday_for_spinner_text_all">all</string>
+    <string name="holiday_for_spinner_text_school">school</string>
+    <string name="holiday_for_spinner_text_class">class</string>
+    <string name="holiday_for_spinner_text_division">division</string>
+    <string name="holiday_for_spinner_text_students">students</string>
+    <string name="holiday_for_spinner_text_teachers">teachers</string>
+    <string name="holiday_for_spinner_text_staff">staff</string>
+    <string name="holiday_for_spinner_text_individual">individual</string>
+    <string name="notice_for_spinner_text_school">School</string>
+    <string name="notice_for_spinner_text_class">Class</string>
+    <string name="notice_for_spinner_text_division">Division</string>
+    <string name="notice_for_spinner_text_students">Students</string>
+    <string name="notice_for_spinner_text_teachers">Teachers</string>
+    <string name="notice_for_spinner_text_staff">Staff</string>
+    <string name="notice_for_spinner_text_guardians">Guardians</string>
+    <string name="notice_for_spinner_text_employees">Employees</string>
+    <string name="notice_for_spinner_text_ex_students">Ex students</string>
+    <string name="notice_for_spinner_text_individual">Individual</string>
+    <string name="notice_for_spinner_text_all_class_teachers">All class teachers</string>
+    <string name="notice_for_spinner_text_all_subject_teachers">All subject teachers</string>
+    <string name="spinner_text_staff_user_sub_account_type_staff">Minimal responsibilities</string>
+    <string name="spinner_text_staff_user_sub_account_type_staff_type_a">Manage employee attendance</string>
+    <string name="spinner_text_staff_user_sub_account_type_staff_type_b">Human resource manager</string>
+    <string name="spinner_text_staff_user_sub_account_type_staff_type_c">Employee salary manager</string>
+    <string name="spinner_text_staff_user_sub_account_type_staff_type_d">All</string>
+    <string name="label_manage_content_activity">Manage Content</string>
+    <string name="attendance_label_na">N</string>
+    <string name="workflow">Workflow</string>
+    <string name="navigation_drawer_manage_connections_title">Manage Connections</string>
+    <string name="navigation_drawer_connection_classes">Classes</string>
+    <string name="navigation_drawer_connection_division">Divisions</string>
+    <string name="navigation_drawer_connection_subjects">Subjects</string>
+    <string name="navigation_drawer_connection_subordinates">Subordinates</string>
+    <string name="action_drawer_subjects">Drawer subjects</string>
+    <string name="fee_for_spinner_text_school">School</string>
+    <string name="fee_for_spinner_text_class">Class</string>
+    <string name="fee_for_spinner_text_division">Division</string>
+    <string name="fee_for_spinner_text_student">Student</string>
+    <string name="title_activity_plan_people_list">PlanPeopleListActivity</string>
+    <string name="result_legend_highest">Highest</string>
+    <string name="result_legend_average">Average</string>
+    <string name="result_legend_expected">Expected</string>
+    <string name="result_legend_passing">Passing</string>
+    <string name="result_legend_lowest">Lowest</string>
+    <string name="navigation_drawer_doubts">Doubts</string>
+    <string name="navigation_drawer_locate_school_users">Locate users</string>
+    <string name="employee_performance_rating_tag_one">Attendance and Punctuality</string>
+    <string name="employee_performance_rating_tag_two">Communication skil</string>
+    <string name="employee_performance_rating_tag_three">Appearance</string>
+    <string name="employee_performance_rating_tag_four">Productivity</string>
+    <string name="employee_performance_rating_tag_five">Work quantity</string>
+    <string name="employee_performance_rating_tag_six">Work quality</string>
+    <string name="employee_performance_rating_tag_seven">Work consistency</string>
+    <string name="employee_performance_rating_tag_eight">Knowledge of job</string>
+    <string name="employee_performance_rating_tag_nine">Attitude</string>
+    <string name="employee_performance_rating_tag_ten">Judgement</string>
+    <string name="navigation_drawer_api">API</string>
+    <string name="title_activity_youtube_player">Youtube Player</string>
+    <string name="spinner_text_help_user_type_guest">Guest</string>
+    <string name="spinner_text_help_user_type_student">Student</string>
+    <string name="spinner_text_help_user_type_teacher">Teacher</string>
+    <string name="spinner_text_help_user_type_guardian">Guardian</string>
+    <string name="spinner_text_help_user_type_ex_student">Ex Student</string>
+    <string name="spinner_text_help_user_type_staff">Staff</string>
+    <string name="spinner_text_help_user_type_principal">Principal</string>
+    <string name="spinner_text_help_user_type_school_admin">School Admin</string>
+    <string name="spinner_text_help_user_type_trustee">Trustee</string>
+    <string name="spinner_text_help_user_type_main">Main</string>
+    <string name="activity_title_manage_users">Mange users</string>
+    <string name="navigation_drawer_notices">Notices</string>
+    <string name="poll_results_locked">Poll results locked</string>
+    <string name="title_activity_maps">Map</string>
+    <string name="conversation_question_catergory_places">Places</string>
+    <string name="conversation_question_catergory_celebs">Celebs</string>
+    <string name="conversation_question_catergory_tv_shows">Tv Shows</string>
+    <string name="conversation_question_catergory_movies">Movies</string>
+    <string name="conversation_question_catergory_nouns">Nouns</string>
+    <string name="conversation_question_catergory_adjectives">Adjectives</string>
+    <string name="conversation_question_catergory_products">Products</string>
+    <string name="conversation_question_catergory_animals">Animals</string>
+    <string name="conversation_question_catergory_sports">Sports</string>
+    <string name="conversation_question_catergory_events">Events</string>
+    <string name="notification_error_ssl_cert_invalid">Unable to verify the server SSL certificate. Connection cancelled for your security.</string>
+    <string name="navigation_drawer_alumni_management">Alumni Management</string>
+    <string name="label_brush">Brush</string>
+    <string name="label_text">Text</string>
+    <string name="label_emoji">Emoji</string>
+    <string name="label_sticker">Sticker</string>
+    <string name="label_eraser">Eraser</string>
+    <string name="label_filter">Filter</string>
+    <string name="speech_prompt"><![CDATA[Say something&#8230;]]></string>
+    <string name="speech_not_supported">Sorry! Your device doesn\\\'t support speech input</string>
+    <string name="urgency_level_bug_report">Bug report</string>
+    <string name="urgency_level_business">Business enquiry</string>
+    <string name="create_principal_request">Create a principal request</string>
+    <string name="navigation_drawer_finances">Finances</string>
+    <string name="navigation_drawer_connection_salaries">Salaries</string>
+
+    <string name="description_info">Info</string>
+    <string name="request_permission">This sample needs camera permission.</string>
+    <string name="camera_error">This device does not support Camera2 API.</string>
+    <string name="notification_channel_critical">Critical</string>
+    <string name="notification_channel_major">Major</string>
+    <string name="notification_channel_important">Important</string>
+    <string name="notification_channel_moderate">Moderate</string>
+    <string name="notification_channel_low">Low</string>
+    <string name="notification_channel_casual">Casual</string>
+    <string name="notification_channel_social">Social</string>
+    <string name="notification_channel_description_critical">Only critical notifications will be shown</string>
+    <string name="notification_channel_description_major">Only major notifications will be shown</string>
+    <string name="notification_channel_description_important">Only important notifications will be shown</string>
+    <string name="notification_channel_description_moderate">Only moderate notifications will be shown</string>
+    <string name="notification_channel_description_low">Only low notifications will be shown</string>
+    <string name="notification_channel_description_casual">Only casual notifications will be shown</string>
+    <string name="notification_channel_description_social">Only social notifications will be shown</string>
+    <string name="notification_channel_id_critical">critical</string>
+    <string name="notification_channel_id_major">major</string>
+    <string name="notification_channel_id_important">important</string>
+    <string name="notification_channel_id_moderate">moderate</string>
+    <string name="notification_channel_id_low">low</string>
+    <string name="notification_channel_id_casual">casual</string>
+    <string name="notification_channel_id_social">social</string>
+    <string name="navigation_drawer_connection_documents">Documents</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="error_unformed_view_reached">Error - Unformed view reached</string>
+
+</resources>

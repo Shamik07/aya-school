@@ -1,0 +1,22 @@
+version = 1
+SPDX-PackageName = "Aya School"
+SPDX-PackageSupplier = "Aya School Contributors"
+SPDX-PackageDownloadLocation = "https://github.com/Shamik07/aya-school"
+
+[[annotations]]
+path = ["stacks/**", "site/**", "deploy/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Aya School Contributors"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+[[annotations]]
+path = ["tools/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Aya School Contributors"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+[[annotations]]
+path = ["spec/**", ".agents/skills/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Aya School Contributors"
+SPDX-License-Identifier = "Apache-2.0"

@@ -1,0 +1,48 @@
+#cloud-config
+# Paste this into AWS EC2 User Data, GCP metadata key `user-data` (NOT `startup-script`,
+# which executes as raw bash), Azure cloud-init (`--custom-data`), Oracle Cloud (OCI)
+# cloud-init (`--user-data-file`), DigitalOcean User Data, or Hetzner cloud-init.
+#
+# Recommended VM: Ubuntu 24.04 LTS, 1-2 vCPU, 2 GB RAM, 20 GB disk (amd64 or arm64).
+# Open firewall ports: 22 (SSH, restrict to admin IP), 80 (HTTP), 443 (HTTPS).
+#
+# After boot, SSH in and run ./setup.sh --ghcr --domain <DOMAIN> (or set AYA_DOMAIN
+# and pin AYA_IMAGE_TAG in /opt/aya/deploy/self-host/.env), then re-run:
+#   cd /opt/aya/deploy/self-host && docker compose -p aya-selfhost up -d
+
+package_update: true
+packages:
+  - ca-certificates
+  - curl
+  - git
+  - openssl
+
+runcmd:
+  - curl -fsSL https://get.docker.com | sh
+  - systemctl enable --now docker
+  - |
+    for u in ubuntu azureuser opc debian admin; do
+      if id "$u" >/dev/null 2>&1; then
+        usermod -aG docker "$u"
+      fi
+    done
+  - |
+    if [ ! -d /opt/aya ]; then
+      git clone --depth 1 https://github.com/Shamik07/aya-school.git /opt/aya
+    fi
+  - cd /opt/aya/deploy/self-host && (./setup.sh --ghcr || ./setup.sh)
+  - |
+    ADMIN_USER=""
+    for u in ubuntu azureuser opc debian admin; do
+      if id "$u" >/dev/null 2>&1; then
+        ADMIN_USER="$u"
+        break
+      fi
+    done
+    if [ -n "$ADMIN_USER" ]; then
+      ADMIN_GROUP="$(id -gn "$ADMIN_USER")"
+      chown -R "${ADMIN_USER}:${ADMIN_GROUP}" /opt/aya
+      if [ -f /opt/aya/deploy/self-host/.env ]; then
+        chmod 600 /opt/aya/deploy/self-host/.env
+      fi
+    fi

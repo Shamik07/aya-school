@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_block"
+        android:icon="@drawable/ic_block_white_24dp"
+        android:title="@string/fab_menu_item_block" />
+    <item
+        android:id="@+id/action_email"
+        android:icon="@drawable/ic_email_white_24dp"
+        android:title="@string/fab_menu_item_email"/>
+    <item
+        android:id="@+id/action_message"
+        android:icon="@drawable/ic_chat_white_24dp"
+        android:title="@string/fab_menu_item_message" />
+</menu>

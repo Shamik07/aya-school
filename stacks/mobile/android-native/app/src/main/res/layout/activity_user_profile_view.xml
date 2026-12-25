@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:fab="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="in.thinktek.aayaa.ui.activity.UserProfileViewActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/linear_layout_top"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:weightSum="10">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="9">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:id="@+id/relative_layout_status">
+
+                    <ImageView
+                        android:id="@+id/image_view_user_pic_rectangle"
+                        android:src="@mipmap/ic_app_main"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/frame_layout_status_background"
+                        android:layout_gravity="center"
+                        android:layout_centerHorizontal="true"
+                        android:layout_alignParentTop="true">
+                    <TextView
+                        android:id="@+id/text_view_user_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAlignment="center"
+                        android:text="Hey there , Wassup ! deswfdsf dsf sdfsdf sdf sdf sdsdf sdfsd fds sdf ds"
+                        android:textColor="@color/ColorText"
+                        android:layout_margin="12dp"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:textSize="@dimen/list_item_heading_text_size"
+                         />
+                    </FrameLayout>
+
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_connection_request"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="visible"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginRight="4dp"
+                    android:layout_marginLeft="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:orientation="horizontal"
+                    android:layout_alignParentBottom="true"
+                    android:layout_centerInParent="true">
+
+
+                    <com.google.android.material.floatingactionbutton.FloatingActionButton
+                        android:id="@+id/fab_accept"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginRight="8dp"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@color/ColorAttendancePresent"
+                        app:fabSize="mini"
+                        android:clickable="true"
+                        app:srcCompat="@drawable/ic_check_white_24dp"
+                        app:borderWidth="0dp"
+                        app:layout_behavior="in.thinktek.aayaa.tools.ScrollAwareFABBehavior"/>
+
+                    <com.google.android.material.floatingactionbutton.FloatingActionButton
+                        android:id="@+id/fab_add"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginRight="8dp"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@color/MainColorPrimary"
+                        app:fabSize="mini"
+                        android:clickable="true"
+                        app:srcCompat="@drawable/ic_add_white_24dp"
+                        app:borderWidth="0dp"
+                        app:layout_behavior="in.thinktek.aayaa.tools.ScrollAwareFABBehavior"/>
+
+                    <com.google.android.material.floatingactionbutton.FloatingActionButton
+                        android:id="@+id/fab_reject"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginRight="8dp"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@color/ColorAttendanceAbsent"
+                        app:fabSize="mini"
+                        android:clickable="true"
+                        app:srcCompat="@drawable/ic_close_white_24dp"
+                        app:borderWidth="0dp"
+                        app:layout_behavior="in.thinktek.aayaa.tools.ScrollAwareFABBehavior"/>
+
+                </LinearLayout>
+
+                <com.github.clans.fab.FloatingActionMenu
+                    android:layout_below="@+id/relative_layout_status"
+                    android:id="@+id/fab"
+                    android:visibility="gone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentBottom="true"
+                    app:menu_fab_size="mini"
+                    fab:fab_size="mini"
+                    fab:menu_labels_showAnimation="@anim/fab_slide_in_from_right"
+                    fab:menu_labels_hideAnimation="@anim/fab_slide_out_to_right"
+                    fab:menu_icon="@drawable/fab_add"
+                    fab:menu_labels_position="left"
+                    fab:menu_openDirection="up"
+                    fab:menu_labels_textColor="#FFFFFF"
+                    fab:menu_labels_textSize="@dimen/list_item_heading_text_size"
+                    fab:menu_labels_style="@style/menu_labels_style"
+                    fab:menu_labels_cornerRadius="3dp"
+                    fab:menu_backgroundColor="@android:color/transparent"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentStart="true">
+
+                    <com.github.clans.fab.FloatingActionButton
+                        android:id="@+id/fab_message"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:srcCompat="@drawable/ic_chat_white_24dp"
+                        fab:fab_size="mini"
+                        fab:fab_colorNormal="@color/ColorText"
+                        fab:fab_colorPressed="@color/ColorText"
+                        fab:fab_label="Message"/>
+
+                    <com.github.clans.fab.FloatingActionButton
+                        android:id="@+id/fab_email"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:srcCompat="@drawable/ic_email_white_24dp"
+                        fab:fab_size="mini"
+                        fab:fab_label="Email"
+                        fab:fab_colorNormal="@color/ColorText"
+                        fab:fab_colorPressed="@color/ColorText"/>
+
+                    <com.github.clans.fab.FloatingActionButton
+                        android:id="@+id/fab_block"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:srcCompat="@drawable/ic_block_white_24dp"
+                        fab:fab_size="mini"
+                        fab:fab_colorNormal="@color/ColorText"
+                        fab:fab_label="Block"
+                        fab:fab_colorPressed="@color/ColorText"/>
+
+                </com.github.clans.fab.FloatingActionMenu>
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/relative_layout_bottom"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <com.google.android.material.appbar.AppBarLayout
+                    android:id="@+id/app_bar_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentRight="true"
+                    android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+                    android:visibility="visible">
+
+                    <androidx.appcompat.widget.Toolbar
+                        android:id="@+id/toolbar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="?attr/colorPrimary"
+                        app:layout_scrollFlags="scroll|enterAlways"
+                        app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
+
+                        <RelativeLayout
+                            android:id="@+id/relative_layout_image_view"
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            android:layout_marginEnd="12dp"
+                            android:layout_marginRight="12dp"
+                            android:layout_centerInParent="true"
+                            android:visibility="visible"
+                           >
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/image_view_user_pic"
+                                android:layout_width="46dp"
+                                android:layout_height="46dp"
+                                android:layout_centerInParent="true"
+                                android:src="@mipmap/ic_launcher"
+                                android:visibility="visible" />
+
+                        <RelativeLayout
+                            android:id="@+id/relative_layout_inner_text_view_user_abb"
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            android:background="@drawable/circle_primary_dark_color_male_student"
+                            android:layout_centerInParent="true"
+                            android:visibility="invisible">
+                            <TextView
+                                android:id="@+id/text_view_user_abb"
+                                android:layout_width="42dp"
+                                android:layout_height="42dp"
+                                android:background="@drawable/circle_primary_color_male_student"
+                                android:layout_centerInParent="true"
+                                android:gravity="center"
+                                android:text="ABC"
+                                android:textColor="@color/ColorText"
+                                android:textSize="20sp"
+                                android:textStyle="bold"
+                                android:visibility="visible" />
+                        </RelativeLayout>
+
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/text_view_app_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:layout_weight="1"
+                            android:gravity="center_horizontal"
+                            android:text="Default Name"
+                            android:textAlignment="center"
+                            android:textAppearance="@style/TextAppearance.AppCompat.Title" />
+                    </androidx.appcompat.widget.Toolbar>
+
+                </com.google.android.material.appbar.AppBarLayout>
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

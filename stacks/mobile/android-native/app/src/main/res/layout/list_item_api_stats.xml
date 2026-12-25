@@ -1,0 +1,2454 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ColorBackground"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/text_view_api_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginLeft="2dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginRight="2dp"
+        android:layout_marginBottom="2dp"
+        android:ellipsize="marquee"
+        android:singleLine="true"
+        android:text="Api name"
+        android:textAlignment="center"
+        android:textColor="@color/MainColorPrimary"
+        android:textSize="@dimen/list_item_main_title_text_size"
+        android:textStyle="bold" />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_view_response_size"
+            android:visibility="visible"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="12sp"
+            android:layout_marginLeft="12sp"
+            android:layout_marginTop="6sp"
+            android:layout_marginEnd="12sp"
+            android:layout_marginRight="12sp"
+            android:background="@color/ColorCardBackground"
+            app:cardCornerRadius="@dimen/card_radius"
+            app:cardElevation="@dimen/card_elevation">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_response_size"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginRight="2dp"
+                    android:layout_marginBottom="2dp"
+                    android:ellipsize="marquee"
+                    android:singleLine="true"
+                    android:text="Response Size"
+                    android:textAlignment="center"
+                    android:textColor="@color/MainColorPrimary"
+                    android:textSize="@dimen/list_item_title_text_size"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_main_average_response_size"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="6sp"
+                    android:layout_marginBottom="12sp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_view_title_average_response_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="2dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginRight="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:ellipsize="marquee"
+                        android:singleLine="true"
+                        android:text="Average"
+                        android:textAlignment="center"
+                        android:textColor="@color/MainColorPrimary"
+                        android:textSize="@dimen/list_item_heading_text_size"
+                        android:textStyle="bold" />
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_charts_average_response_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="vertical">
+
+                        <FrameLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center">
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_overall_average_response_size"
+                                style="@style/chart_style_2"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_30_days_average_response_size"
+                                style="@style/chart_style_3"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_7_days_average_response_size"
+                                style="@style/chart_style_4"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_today_average_response_size"
+                                style="@style/chart_style_5"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/text_view_today_average_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Today - 35 %"
+                                    android:textColor="@color/ColorTodayAverageResponseSize"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_7_days_average_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="7 days - 55 %"
+                                    android:textColor="@color/Color7DaysAverageResponseSize"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_30_days_average_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="30 days -  85 %"
+                                    android:textColor="@color/Color30DaysAverageResponseSize"
+                                    android:textSize="14sp" />
+
+
+                                <TextView
+                                    android:id="@+id/text_view_overall_average_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Overall - 95 %"
+                                    android:textColor="@color/ColorOverallAverageResponseSize"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+                        </FrameLayout>
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_average_response_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_today_average_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_today_average_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Today  - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorTodayAverageResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_7_days_average_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_7_days_average_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="7 Day average - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color7DaysAverageResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_30_days_average_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_30_days_average_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="30 days - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color30DaysAverageResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_overall_average_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_overall_average_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Overall - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorOverallAverageResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_main_highest_response_size"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="6sp"
+                    android:layout_marginBottom="12sp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_view_title_highest_response_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="2dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginRight="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:ellipsize="marquee"
+                        android:singleLine="true"
+                        android:text="Highest"
+                        android:textAlignment="center"
+                        android:textColor="@color/MainColorPrimary"
+                        android:textSize="@dimen/list_item_heading_text_size"
+                        android:textStyle="bold" />
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_charts_highest_response_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="vertical">
+
+                        <FrameLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center">
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_overall_highest_response_size"
+                                style="@style/chart_style_2"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_30_days_highest_response_size"
+                                style="@style/chart_style_3"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_7_days_highest_response_size"
+                                style="@style/chart_style_4"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_today_highest_response_size"
+                                style="@style/chart_style_5"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/text_view_today_highest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Today - 35 %"
+                                    android:textColor="@color/ColorTodayHighestResponseSize"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_7_days_highest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="7 days - 55 %"
+                                    android:textColor="@color/Color7DaysHighestResponseSize"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_30_days_highest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="30 days -  85 %"
+                                    android:textColor="@color/Color30DaysHighestResponseSize"
+                                    android:textSize="14sp" />
+
+
+                                <TextView
+                                    android:id="@+id/text_view_overall_highest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Overall - 95 %"
+                                    android:textColor="@color/ColorOverallHighestResponseSize"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+                        </FrameLayout>
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_highest_response_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_today_highest_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_today_highest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Today  - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorTodayHighestResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_7_days_highest_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_7_days_highest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="7 Day highest - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color7DaysHighestResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_30_days_highest_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_30_days_highest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="30 days - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color30DaysHighestResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_overall_highest_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_overall_highest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Overall - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorOverallHighestResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_main_lowest_response_size"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="6sp"
+                    android:layout_marginBottom="12sp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_view_title_lowest_response_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="2dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginRight="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:ellipsize="marquee"
+                        android:singleLine="true"
+                        android:text="Lowest"
+                        android:textAlignment="center"
+                        android:textColor="@color/MainColorPrimary"
+                        android:textSize="@dimen/list_item_heading_text_size"
+                        android:textStyle="bold" />
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_charts_lowest_response_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="vertical">
+
+                        <FrameLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center">
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_overall_lowest_response_size"
+                                style="@style/chart_style_2"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_30_days_lowest_response_size"
+                                style="@style/chart_style_3"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_7_days_lowest_response_size"
+                                style="@style/chart_style_4"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_today_lowest_response_size"
+                                style="@style/chart_style_5"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/text_view_today_lowest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Today - 35 %"
+                                    android:textColor="@color/ColorTodayLowestResponseSize"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_7_days_lowest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="7 days - 55 %"
+                                    android:textColor="@color/Color7DaysLowestResponseSize"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_30_days_lowest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="30 days -  85 %"
+                                    android:textColor="@color/Color30DaysLowestResponseSize"
+                                    android:textSize="14sp" />
+
+
+                                <TextView
+                                    android:id="@+id/text_view_overall_lowest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Overall - 95 %"
+                                    android:textColor="@color/ColorOverallLowestResponseSize"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+                        </FrameLayout>
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_lowest_response_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_today_lowest_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_today_lowest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Today  - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorTodayLowestResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_7_days_lowest_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_7_days_lowest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="7 Day lowest - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color7DaysLowestResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_30_days_lowest_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_30_days_lowest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="30 days - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color30DaysLowestResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_overall_lowest_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_overall_lowest_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Overall - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorOverallLowestResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_main_total_response_size"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="6sp"
+                    android:layout_marginBottom="12sp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_view_title_total_response_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="2dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginRight="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:ellipsize="marquee"
+                        android:singleLine="true"
+                        android:text="Total"
+                        android:textAlignment="center"
+                        android:textColor="@color/MainColorPrimary"
+                        android:textSize="@dimen/list_item_heading_text_size"
+                        android:textStyle="bold" />
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_charts_total_response_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="vertical">
+
+                        <FrameLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center">
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_overall_total_response_size"
+                                style="@style/chart_style_2"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_30_days_total_response_size"
+                                style="@style/chart_style_3"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_7_days_total_response_size"
+                                style="@style/chart_style_4"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_today_total_response_size"
+                                style="@style/chart_style_5"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/text_view_today_total_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Today - 35 %"
+                                    android:textColor="@color/ColorTodayTotalResponseSize"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_7_days_total_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="7 days - 55 %"
+                                    android:textColor="@color/Color7DaysTotalResponseSize"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_30_days_total_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="30 days -  85 %"
+                                    android:textColor="@color/Color30DaysTotalResponseSize"
+                                    android:textSize="14sp" />
+
+
+                                <TextView
+                                    android:id="@+id/text_view_overall_total_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Overall - 95 %"
+                                    android:textColor="@color/ColorOverallTotalResponseSize"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+                        </FrameLayout>
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_total_response_size"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_today_total_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_today_total_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Today  - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorTodayTotalResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_7_days_total_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_7_days_total_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="7 Day total - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color7DaysTotalResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_30_days_total_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_30_days_total_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="30 days - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color30DaysTotalResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_overall_total_response_size" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_overall_total_response_size"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Overall - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorOverallTotalResponseSize"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_view_response_time"
+            android:visibility="visible"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="12sp"
+            android:layout_marginLeft="12sp"
+            android:layout_marginTop="12sp"
+            android:layout_marginEnd="12sp"
+            android:layout_marginRight="12sp"
+            android:background="@color/ColorCardBackground"
+            app:cardCornerRadius="@dimen/card_radius"
+            app:cardElevation="@dimen/card_elevation">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_response_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginRight="2dp"
+                    android:layout_marginBottom="2dp"
+                    android:ellipsize="marquee"
+                    android:singleLine="true"
+                    android:text="Response Time"
+                    android:textAlignment="center"
+                    android:textColor="@color/MainColorPrimary"
+                    android:textSize="@dimen/list_item_title_text_size"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_main_average_response_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="6sp"
+                    android:layout_marginBottom="12sp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_view_title_average_response_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="2dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginRight="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:ellipsize="marquee"
+                        android:singleLine="true"
+                        android:text="Average"
+                        android:textAlignment="center"
+                        android:textColor="@color/MainColorPrimary"
+                        android:textSize="@dimen/list_item_heading_text_size"
+                        android:textStyle="bold" />
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_charts_average_response_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="vertical">
+
+                        <FrameLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center">
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_overall_average_response_time"
+                                style="@style/chart_style_2"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_30_days_average_response_time"
+                                style="@style/chart_style_3"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_7_days_average_response_time"
+                                style="@style/chart_style_4"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_today_average_response_time"
+                                style="@style/chart_style_5"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/text_view_today_average_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Today - 35 %"
+                                    android:textColor="@color/ColorTodayAverageResponseTime"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_7_days_average_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="7 days - 55 %"
+                                    android:textColor="@color/Color7DaysAverageResponseTime"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_30_days_average_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="30 days -  85 %"
+                                    android:textColor="@color/Color30DaysAverageResponseTime"
+                                    android:textSize="14sp" />
+
+
+                                <TextView
+                                    android:id="@+id/text_view_overall_average_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Overall - 95 %"
+                                    android:textColor="@color/ColorOverallAverageResponseTime"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+                        </FrameLayout>
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_average_response_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_today_average_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_today_average_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Today  - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorTodayAverageResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_7_days_average_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_7_days_average_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="7 Day average - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color7DaysAverageResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_30_days_average_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_30_days_average_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="30 days - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color30DaysAverageResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_overall_average_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_overall_average_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Overall - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorOverallAverageResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_main_highest_response_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="6sp"
+                    android:layout_marginBottom="12sp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_view_title_highest_response_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="2dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginRight="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:ellipsize="marquee"
+                        android:singleLine="true"
+                        android:text="Highest"
+                        android:textAlignment="center"
+                        android:textColor="@color/MainColorPrimary"
+                        android:textSize="@dimen/list_item_heading_text_size"
+                        android:textStyle="bold" />
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_charts_highest_response_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="vertical">
+
+                        <FrameLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center">
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_overall_highest_response_time"
+                                style="@style/chart_style_2"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_30_days_highest_response_time"
+                                style="@style/chart_style_3"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_7_days_highest_response_time"
+                                style="@style/chart_style_4"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_today_highest_response_time"
+                                style="@style/chart_style_5"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/text_view_today_highest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Today - 35 %"
+                                    android:textColor="@color/ColorTodayHighestResponseTime"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_7_days_highest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="7 days - 55 %"
+                                    android:textColor="@color/Color7DaysHighestResponseTime"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_30_days_highest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="30 days -  85 %"
+                                    android:textColor="@color/Color30DaysHighestResponseTime"
+                                    android:textSize="14sp" />
+
+
+                                <TextView
+                                    android:id="@+id/text_view_overall_highest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Overall - 95 %"
+                                    android:textColor="@color/ColorOverallHighestResponseTime"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+                        </FrameLayout>
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_highest_response_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_today_highest_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_today_highest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Today  - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorTodayHighestResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_7_days_highest_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_7_days_highest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="7 Day highest - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color7DaysHighestResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_30_days_highest_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_30_days_highest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="30 days - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color30DaysHighestResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_overall_highest_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_overall_highest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Overall - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorOverallHighestResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_main_lowest_response_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="6sp"
+                    android:layout_marginBottom="12sp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_view_title_lowest_response_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="2dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginRight="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:ellipsize="marquee"
+                        android:singleLine="true"
+                        android:text="Lowest"
+                        android:textAlignment="center"
+                        android:textColor="@color/MainColorPrimary"
+                        android:textSize="@dimen/list_item_heading_text_size"
+                        android:textStyle="bold" />
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_charts_lowest_response_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="vertical">
+
+                        <FrameLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center">
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_overall_lowest_response_time"
+                                style="@style/chart_style_2"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_30_days_lowest_response_time"
+                                style="@style/chart_style_3"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_7_days_lowest_response_time"
+                                style="@style/chart_style_4"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_today_lowest_response_time"
+                                style="@style/chart_style_5"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/text_view_today_lowest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Today - 35 %"
+                                    android:textColor="@color/ColorTodayLowestResponseTime"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_7_days_lowest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="7 days - 55 %"
+                                    android:textColor="@color/Color7DaysLowestResponseTime"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_30_days_lowest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="30 days -  85 %"
+                                    android:textColor="@color/Color30DaysLowestResponseTime"
+                                    android:textSize="14sp" />
+
+
+                                <TextView
+                                    android:id="@+id/text_view_overall_lowest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Overall - 95 %"
+                                    android:textColor="@color/ColorOverallLowestResponseTime"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+                        </FrameLayout>
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_lowest_response_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_today_lowest_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_today_lowest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Today  - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorTodayLowestResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_7_days_lowest_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_7_days_lowest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="7 Day lowest - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color7DaysLowestResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_30_days_lowest_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_30_days_lowest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="30 days - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color30DaysLowestResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_overall_lowest_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_overall_lowest_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Overall - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorOverallLowestResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_main_total_response_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="6sp"
+                    android:layout_marginBottom="12sp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_view_title_total_response_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="2dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginRight="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:ellipsize="marquee"
+                        android:singleLine="true"
+                        android:text="Total"
+                        android:textAlignment="center"
+                        android:textColor="@color/MainColorPrimary"
+                        android:textSize="@dimen/list_item_heading_text_size"
+                        android:textStyle="bold" />
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_charts_total_response_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="vertical">
+
+                        <FrameLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center">
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_overall_total_response_time"
+                                style="@style/chart_style_2"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_30_days_total_response_time"
+                                style="@style/chart_style_3"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_7_days_total_response_time"
+                                style="@style/chart_style_4"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <com.txusballesteros.widgets.FitChart
+                                android:id="@+id/chart_today_total_response_time"
+                                style="@style/chart_style_5"
+                                android:layout_gravity="center"
+
+                                app:strokeSize="10dp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/text_view_today_total_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Today - 35 %"
+                                    android:textColor="@color/ColorTodayTotalResponseTime"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_7_days_total_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="7 days - 55 %"
+                                    android:textColor="@color/Color7DaysTotalResponseTime"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/text_view_30_days_total_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="30 days -  85 %"
+                                    android:textColor="@color/Color30DaysTotalResponseTime"
+                                    android:textSize="14sp" />
+
+
+                                <TextView
+                                    android:id="@+id/text_view_overall_total_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:maxWidth="200dp"
+                                    android:text="Overall - 95 %"
+                                    android:textColor="@color/ColorOverallTotalResponseTime"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+                        </FrameLayout>
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_total_response_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_today_total_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_today_total_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Today  - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorTodayTotalResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_7_days_total_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_7_days_total_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="7 Day total - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color7DaysTotalResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="67dp"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginLeft="8dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_30_days_total_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_30_days_total_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="30 days - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/Color30DaysTotalResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:padding="0dp">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/circle_overall_total_response_time" />
+
+                                <TextView
+                                    android:id="@+id/text_view_value_overall_total_response_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center_horizontal"
+                                    android:gravity="center_horizontal"
+                                    android:padding="4dp"
+                                    android:text="Overall - "
+                                    android:textAlignment="center"
+                                    android:textColor="@color/ColorOverallTotalResponseTime"
+                                    android:textSize="12dp"
+                                    android:textStyle="normal" />
+
+                            </LinearLayout>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_view_used_count"
+            android:visibility="visible"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="12sp"
+            android:layout_marginLeft="12sp"
+            android:layout_marginTop="12sp"
+            android:layout_marginEnd="12sp"
+            android:layout_marginRight="12sp"
+            android:background="@color/ColorCardBackground"
+            app:cardCornerRadius="@dimen/card_radius"
+            app:cardElevation="@dimen/card_elevation">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_used_count"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="2dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginRight="2dp"
+                    android:layout_marginBottom="2dp"
+                    android:ellipsize="marquee"
+                    android:singleLine="true"
+                    android:text="Used Count"
+                    android:textAlignment="center"
+                    android:textColor="@color/MainColorPrimary"
+                    android:textSize="@dimen/list_item_title_text_size"
+                    android:textStyle="bold" />
+
+                <RelativeLayout
+                    android:id="@+id/relative_layout_charts_used_count"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:layout_gravity="center_vertical"
+                        android:gravity="center">
+
+                        <com.txusballesteros.widgets.FitChart
+                            android:id="@+id/chart_overall_used_count"
+                            style="@style/chart_style_2"
+                            android:layout_gravity="center"
+
+                            app:strokeSize="10dp" />
+
+                        <com.txusballesteros.widgets.FitChart
+                            android:id="@+id/chart_30_days_used_count"
+                            style="@style/chart_style_3"
+                            android:layout_gravity="center"
+
+                            app:strokeSize="10dp" />
+
+                        <com.txusballesteros.widgets.FitChart
+                            android:id="@+id/chart_7_days_used_count"
+                            style="@style/chart_style_4"
+                            android:layout_gravity="center"
+
+                            app:strokeSize="10dp" />
+
+                        <com.txusballesteros.widgets.FitChart
+                            android:id="@+id/chart_today_used_count"
+                            style="@style/chart_style_5"
+                            android:layout_gravity="center"
+
+                            app:strokeSize="10dp" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/text_view_today_used_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:maxWidth="200dp"
+                                android:text="Today - 35 %"
+                                android:textColor="@color/ColorTodayUsedCount"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/text_view_7_days_used_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:maxWidth="200dp"
+                                android:text="7 days - 55 %"
+                                android:textColor="@color/Color7DaysUsedCount"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/text_view_30_days_used_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:maxWidth="200dp"
+                                android:text="30 days -  85 %"
+                                android:textColor="@color/Color30DaysUsedCount"
+                                android:textSize="14sp" />
+
+
+                            <TextView
+                                android:id="@+id/text_view_overall_used_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:maxWidth="200dp"
+                                android:text="Overall - 95 %"
+                                android:textColor="@color/ColorOverallUsedCount"
+                                android:textSize="14sp" />
+
+                        </LinearLayout>
+                    </FrameLayout>
+
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_used_count"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="67dp"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginLeft="8dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:padding="0dp">
+
+                            <View
+                                android:layout_width="10dp"
+                                android:layout_height="10dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/circle_today_used_count" />
+
+                            <TextView
+                                android:id="@+id/text_view_value_today_used_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_horizontal"
+                                android:gravity="center_horizontal"
+                                android:padding="4dp"
+                                android:text="Today  - "
+                                android:textAlignment="center"
+                                android:textColor="@color/ColorTodayUsedCount"
+                                android:textSize="12dp"
+                                android:textStyle="normal" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:padding="0dp">
+
+                            <View
+                                android:layout_width="10dp"
+                                android:layout_height="10dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/circle_7_days_used_count" />
+
+                            <TextView
+                                android:id="@+id/text_view_value_7_days_used_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_horizontal"
+                                android:gravity="center_horizontal"
+                                android:padding="4dp"
+                                android:text="7 Day average - "
+                                android:textAlignment="center"
+                                android:textColor="@color/Color7DaysUsedCount"
+                                android:textSize="12dp"
+                                android:textStyle="normal" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="67dp"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginLeft="8dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:layout_width="10dp"
+                                android:layout_height="10dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/circle_30_days_used_count" />
+
+                            <TextView
+                                android:id="@+id/text_view_value_30_days_used_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_horizontal"
+                                android:gravity="center_horizontal"
+                                android:padding="4dp"
+                                android:text="30 days - "
+                                android:textAlignment="center"
+                                android:textColor="@color/Color30DaysUsedCount"
+                                android:textSize="12dp"
+                                android:textStyle="normal" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:padding="0dp">
+
+                            <View
+                                android:layout_width="10dp"
+                                android:layout_height="10dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/circle_overall_used_count" />
+
+                            <TextView
+                                android:id="@+id/text_view_value_overall_used_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_horizontal"
+                                android:gravity="center_horizontal"
+                                android:padding="4dp"
+                                android:text="Overall - "
+                                android:textAlignment="center"
+                                android:textColor="@color/ColorOverallUsedCount"
+                                android:textSize="12dp"
+                                android:textStyle="normal" />
+
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+</LinearLayout>

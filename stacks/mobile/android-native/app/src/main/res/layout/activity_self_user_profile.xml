@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentBottom="true">
+
+            <ImageView
+                android:id="@+id/image_view_user_pic_rectangle"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:scaleType="fitCenter"
+                android:src="@drawable/img_login_background" />
+
+            <FrameLayout
+                android:id="@+id/frame_layout_status_background"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_alignParentTop="true"
+                android:layout_centerHorizontal="true"
+                android:layout_gravity="center"
+                android:background="@color/MainColorPrimaryTransparentRectangleProfile">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/card_view_details"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentBottom="true"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="12sp"
+                        android:layout_marginLeft="12sp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginEnd="12sp"
+                        android:layout_marginRight="12sp"
+                        android:layout_marginBottom="16dp"
+                        android:background="@color/ColorCardBackground"
+                        android:visibility="visible"
+                        app:cardCornerRadius="@dimen/card_radius"
+                        app:cardElevation="2sp"
+                        app:cardPreventCornerOverlap="false">
+
+                        <EditText
+                            android:id="@+id/edit_text_user_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_margin="8dp"
+                            android:gravity="center"
+                            android:lines="2"
+                            android:maxLines="2"
+                            android:minLines="2"
+                            android:text="Hey there , Wassup ! deswfdsf dsf sdfsdf sdf sdf sdsdf sdfsd fds sdf ds"
+                            android:textAlignment="center"
+                            android:textColor="@color/ColorPrimaryText"
+                            android:textSize="@dimen/list_item_heading_text_size" />
+
+                    </androidx.cardview.widget.CardView>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerHorizontal="true"
+                        android:layout_centerVertical="true"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <RelativeLayout
+                            android:layout_width="128dp"
+                            android:layout_height="128dp">
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/circle_image_view_user_pic"
+                                android:layout_width="128dp"
+                                android:layout_height="128dp"
+                                android:layout_centerInParent="true"
+                                android:layout_margin="6sp"
+                                android:src="@mipmap/ic_app_main" />
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_alignParentTop="true"
+                                android:layout_alignParentEnd="true"
+                                android:layout_alignParentRight="true"
+                                android:background="@color/MainColorPrimaryTransparentRectangleProfile"
+                                android:scaleX="1.5"
+                                android:scaleY="1.5"
+                                android:visibility="gone"
+                                app:srcCompat="@drawable/ic_camera_alt_white_24dp" />
+
+                        </RelativeLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_margin="8dp"
+                            android:orientation="horizontal">
+
+                            <EditText
+                                android:id="@+id/edit_text_user_first_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="2dp"
+                                android:gravity="center"
+                                android:lines="1"
+                                android:maxLines="1"
+                                android:minLines="1"
+                                android:text="First name"
+                                android:textAlignment="center"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Title"
+                                android:textColor="@color/ColorText"
+                                android:textSize="@dimen/list_item_main_title_text_size" />
+
+                            <EditText
+                                android:id="@+id/edit_text_user_middle_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="2dp"
+                                android:gravity="center"
+                                android:lines="1"
+                                android:maxLines="1"
+                                android:minLines="1"
+                                android:text="Middle name"
+                                android:textAlignment="center"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Title"
+                                android:textColor="@color/ColorText"
+                                android:textSize="@dimen/list_item_main_title_text_size" />
+
+                            <EditText
+                                android:id="@+id/edit_text_user_last_name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="2dp"
+                                android:gravity="center"
+                                android:lines="1"
+                                android:maxLines="1"
+                                android:minLines="1"
+                                android:text="Last name"
+                                android:textAlignment="center"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Title"
+                                android:textColor="@color/ColorText"
+                                android:textSize="@dimen/list_item_main_title_text_size" />
+
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+            </FrameLayout>
+
+        </RelativeLayout>
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/app_bar_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:background="@android:color/transparent"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+            app:elevation="0dp">
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:background="@android:color/transparent"
+                app:layout_scrollFlags="scroll|enterAlways"
+                app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical">
+
+                    <com.google.android.material.floatingactionbutton.FloatingActionButton
+                        android:id="@+id/fab_edit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentRight="true"
+                        android:layout_marginTop="@dimen/standard_margin"
+                        android:layout_marginEnd="@dimen/standard_margin"
+                        android:layout_marginRight="@dimen/standard_margin"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:borderWidth="0dp"
+                        app:fabSize="mini"
+                        app:srcCompat="@drawable/ic_edit_white_24dp" />
+
+                </RelativeLayout>
+
+            </androidx.appcompat.widget.Toolbar>
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+
+    </RelativeLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

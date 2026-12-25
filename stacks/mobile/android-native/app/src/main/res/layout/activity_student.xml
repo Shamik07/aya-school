@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/gradient_background_main_color"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.activity.createEditView.lessonPlan.CreateEditViewLessonPlanPageActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/app_bar_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?android:attr/actionBarSize"
+                android:background="?android:attr/colorPrimary"
+                app:layout_scrollFlags="scroll|enterAlways"
+                app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+                tools:ignore="NewApi">
+
+                <TextView
+                    android:id="@+id/text_view_activity_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:textAlignment="center"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Title" />
+            </androidx.appcompat.widget.Toolbar>
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <ScrollView
+            android:id="@+id/scroll_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/app_bar_layout">
+
+            <LinearLayout
+                android:id="@+id/linear_layout_main"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_view_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="12sp"
+                    android:layout_marginLeft="12sp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="12sp"
+                    android:layout_marginRight="12sp"
+                    android:background="@color/ColorCardBackground"
+                    android:visibility="visible"
+                    app:cardElevation="@dimen/card_elevation"
+                    app:cardCornerRadius="@dimen/card_radius">
+
+                    <in.thinktek.aayaa.tools.SquareLayout
+                        android:id="@+id/square_layout_image"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:id="@+id/image_view_image"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            app:srcCompat="@drawable/ic_account_circle_white_24dp" />
+
+                    </in.thinktek.aayaa.tools.SquareLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_view_details"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="12sp"
+                    android:layout_marginLeft="12sp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="12sp"
+                    android:layout_marginRight="12sp"
+                    android:background="@color/ColorCardBackground"
+                    android:visibility="visible"
+                    app:cardElevation="@dimen/card_elevation"
+                    app:cardCornerRadius="@dimen/card_radius">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/text_input_layout_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="4dp">
+
+                        <EditText
+                            android:id="@+id/edit_text_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="8dp"
+                            android:ems="10"
+                            android:gravity="top|center_horizontal"
+                            android:hint="Enter name ..."
+                            android:inputType="textMultiLine|textCapSentences"
+                            android:lines="2"
+                            android:maxLines="2"
+                            android:minLines="1"
+                            android:scrollbars="none"
+                            android:textAlignment="center" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/text_input_layout_roll_number"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp">
+
+                        <EditText
+                            android:id="@+id/edit_text_roll_number"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="8dp"
+                            android:ems="10"
+                            android:gravity="top|center_horizontal"
+                            android:hint="Enter roll number ..."
+                            android:inputType="textMultiLine|textCapSentences"
+                            android:lines="1"
+                            android:maxLines="1"
+                            android:minLines="1"
+                            android:scrollbars="none"
+                            android:textAlignment="center" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_abb"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginBottom="4dp">
+
+                            <EditText
+                                android:id="@+id/edit_text_abb"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="10"
+                                android:gravity="top|center_horizontal"
+                                android:hint="Enter abbreviation ..."
+                                android:inputType="textMultiLine|textCapSentences"
+                                android:lines="1"
+                                android:maxLines="1"
+                                android:minLines="1"
+                                android:scrollbars="none"
+                                android:textAlignment="center" />
+
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_class_teacher"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginBottom="4dp">
+
+                            <EditText
+                                android:id="@+id/edit_text_class_teacher"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="10"
+                                android:gravity="top|center_horizontal"
+                                android:hint="Class teacher ..."
+                                android:inputType="textMultiLine|textCapSentences"
+                                android:lines="2"
+                                android:maxLines="2"
+                                android:minLines="1"
+                                android:scrollbars="none"
+                                android:textAlignment="center" />
+
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_division"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginBottom="4dp">
+
+                            <EditText
+                                android:id="@+id/edit_text_division"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="10"
+                                android:gravity="top|center_horizontal"
+                                android:hint="Division ..."
+                                android:inputType="textMultiLine|textCapSentences"
+                                android:lines="1"
+                                android:maxLines="1"
+                                android:minLines="1"
+                                android:scrollbars="none"
+                                android:textAlignment="center" />
+
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_class"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginBottom="4dp">
+
+                            <EditText
+                                android:id="@+id/edit_text_class"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="10"
+                                android:gravity="top|center_horizontal"
+                                android:hint="Class ..."
+                                android:inputType="textMultiLine|textCapSentences"
+                                android:lines="1"
+                                android:maxLines="1"
+                                android:minLines="1"
+                                android:scrollbars="none"
+                                android:textAlignment="center" />
+
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginBottom="4dp"
+                            android:orientation="horizontal"
+                            android:weightSum="4"
+                            android:baselineAligned="false">
+                            
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/text_input_layout_phone_number"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="3">
+
+                                <EditText
+                                    android:id="@+id/edit_text_phone_number"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_margin="8dp"
+                                    android:ems="10"
+                                    android:gravity="top|center_horizontal"
+                                    android:hint="Phone number ..."
+                                    android:inputType="phone"
+                                    android:lines="1"
+                                    android:maxLines="1"
+                                    android:minLines="1"
+                                    android:scrollbars="none"
+                                    android:textAlignment="center" />
+
+                            </com.google.android.material.textfield.TextInputLayout>
+                            
+                            <RelativeLayout
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="match_parent">
+
+                                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                                    android:id="@+id/fab_call"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerInParent="true"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    app:borderWidth="0dp"
+                                    app:fabSize="mini"
+                                    app:layout_behavior="in.thinktek.aayaa.tools.ScrollAwareFABBehavior"
+                                    app:srcCompat="@drawable/ic_call_white_24dp" />
+
+                            </RelativeLayout>
+                            
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginBottom="4dp"
+                            android:orientation="horizontal"
+                            android:weightSum="4"
+                            android:baselineAligned="false">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/text_input_layout_email_address"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="3">
+
+                                <EditText
+                                    android:id="@+id/edit_text_email_address"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_margin="8dp"
+                                    android:ems="10"
+                                    android:gravity="top|center_horizontal"
+                                    android:hint="Email ..."
+                                    android:inputType="textEmailAddress"
+                                    android:lines="1"
+                                    android:maxLines="1"
+                                    android:minLines="1"
+                                    android:scrollbars="none"
+                                    android:textAlignment="center" />
+
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <RelativeLayout
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="match_parent">
+
+                                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                                    android:id="@+id/fab_email"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerInParent="true"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    app:borderWidth="0dp"
+                                    app:fabSize="mini"
+                                    app:layout_behavior="in.thinktek.aayaa.tools.ScrollAwareFABBehavior"
+                                    app:srcCompat="@drawable/ic_email_white_24dp" />
+
+                            </RelativeLayout>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginBottom="4dp"
+                            android:orientation="horizontal"
+                            android:weightSum="4"
+                            android:baselineAligned="false">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/text_input_layout_skype_id"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="3">
+
+                                <EditText
+                                    android:id="@+id/edit_text_skype_id"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_margin="8dp"
+                                    android:ems="10"
+                                    android:gravity="top|center_horizontal"
+                                    android:hint="Skype id ..."
+                                    android:inputType="phone"
+                                    android:lines="1"
+                                    android:maxLines="1"
+                                    android:minLines="1"
+                                    android:scrollbars="none"
+                                    android:textAlignment="center" />
+
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <RelativeLayout
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:layout_height="match_parent">
+
+                                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                                    android:id="@+id/fab_skype"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerInParent="true"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    app:borderWidth="0dp"
+                                    app:fabSize="mini"
+                                    app:layout_behavior="in.thinktek.aayaa.tools.ScrollAwareFABBehavior"
+                                    app:srcCompat="@drawable/ic_video_call_white_24dp" />
+
+                            </RelativeLayout>
+
+                        </LinearLayout>
+                        
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="96dp" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_send"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="@dimen/standard_margin"
+            android:layout_marginRight="@dimen/standard_margin"
+            android:layout_marginBottom="@dimen/standard_margin"
+            android:clickable="true"
+            android:focusable="true"
+            app:borderWidth="0dp"
+            app:fabSize="mini"
+            app:layout_behavior="in.thinktek.aayaa.tools.ScrollAwareFABBehavior"
+            app:srcCompat="@drawable/ic_send_white_24dp" />
+
+    </RelativeLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+

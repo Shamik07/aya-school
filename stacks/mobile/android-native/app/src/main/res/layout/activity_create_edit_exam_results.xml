@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_layout_create_edit_exam_results_activity"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context="in.thinktek.aayaa.ui.activity.createEditView.CreateEditExamResultsActivity">
+
+<RelativeLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/app_bar_layout_create_edit_exam_results_activity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar_create_edit_exam_results_activity"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:layout_gravity="start"
+                android:background="?attr/colorPrimary"
+                app:layout_scrollFlags="scroll|enterAlways"
+                app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal"
+                    android:weightSum="4">
+
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1">
+
+                        <RelativeLayout
+                            android:id="@+id/relative_layout_outer_image_view_pic_create_edit_exam_results_activity"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:visibility="visible">
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/circle_image_view_pic_create_edit_exam_results_activity"
+                                android:layout_width="46dp"
+                                android:layout_height="46dp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_centerVertical="true"
+                                android:layout_margin="6sp"
+                                android:layout_marginEnd="16sp"
+                                android:layout_marginRight="16sp"
+                                android:src="@mipmap/ic_app_main" />
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:id="@+id/relative_layout_outer_text_view_abb_create_edit_exam_results_activity"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:visibility="gone">
+
+                            <RelativeLayout
+                                android:id="@+id/relative_layout_inner_text_view_abb_create_edit_exam_results_activity"
+                                android:layout_width="46dp"
+                                android:layout_height="46dp"
+                                android:layout_gravity="center"
+                                android:layout_marginLeft="6dp"
+                                android:layout_marginStart="6dp"
+                                android:background="@drawable/circle_primary_dark_color_teacher"
+                                android:gravity="center"
+                                android:visibility="visible">
+
+                                <TextView
+                                    android:id="@+id/text_view_abb_create_edit_exam_results_activity"
+                                    android:layout_width="40dp"
+                                    android:layout_height="40dp"
+                                    android:background="@drawable/circle_primary_color_teacher"
+                                    android:gravity="center"
+                                    android:text="ABC"
+                                    android:textColor="@color/ColorText"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold"
+                                    android:visibility="visible" />
+                            </RelativeLayout>
+                        </RelativeLayout>
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_marginLeft="4dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="3"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/text_view_title_create_edit_exam_results_activity"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:text="Title"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/ColorText"
+                            android:textSize="@dimen/list_item_title_text_size" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/text_view_sub_title_create_edit_exam_results_activity"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="Subtitle"
+                                android:textAlignment="center"
+                                android:textColor="@color/ColorText"
+                                android:textSize="@dimen/list_item_time_stamp_text_size"
+                                android:visibility="visible" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </androidx.appcompat.widget.Toolbar>
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            >
+
+            <LinearLayout
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_view_header_one_create_edit_exam_results_image_activity"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:layout_gravity="center"
+                    android:layout_marginEnd="4sp"
+                    android:layout_marginLeft="4sp"
+                    android:layout_marginRight="4sp"
+                    android:layout_marginStart="4sp"
+                    android:layout_marginTop="8dp"
+                    android:background="@color/ColorCardBackground"
+                    android:visibility="visible"
+                    app:cardElevation="2sp"
+                    card_view:cardCornerRadius="@dimen/card_album_radius">
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_create_edit_exam_results_image"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center">
+
+                        <in.thinktek.aayaa.tools.SquareLayout
+                            android:id="@+id/square_layout_teacher_pic"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center">
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/circle_image_view_teacher_pic"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_margin="48dp"
+                                app:srcCompat="@drawable/ic_account_circle_white_24dp" />
+
+                        </in.thinktek.aayaa.tools.SquareLayout>
+
+                    </RelativeLayout>
+
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_view_header_one_create_edit_exam_results_activity"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:layout_gravity="center"
+                    android:layout_marginEnd="4sp"
+                    android:layout_marginLeft="4sp"
+                    android:layout_marginRight="4sp"
+                    android:layout_marginStart="4sp"
+                    android:layout_marginTop="8dp"
+                    android:background="@color/ColorCardBackground"
+                    android:visibility="visible"
+                    app:cardElevation="2sp"
+                    card_view:cardCornerRadius="@dimen/card_album_radius">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <RelativeLayout
+                            android:id="@+id/relative_layout_header_header_one_create_edit_exam_results_activity"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/sticky_header_layout_height"
+                            android:background="@color/SchoolAdminColorPrimary">
+
+                            <LinearLayout
+                                android:id="@+id/linear_layout_header_header_one_create_edit_exam_results_activity"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_centerInParent="true"
+                                android:layout_marginEnd="@dimen/margin_right"
+                                android:layout_marginLeft="@dimen/margin_left"
+                                android:layout_marginRight="@dimen/margin_right"
+                                android:layout_marginStart="@dimen/margin_left"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/text_view_header_header_one_create_edit_exam_results_activity"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:gravity="center"
+                                    android:maxLines="1"
+                                    android:text="Batch Details"
+                                    android:textAllCaps="true"
+                                    android:textColor="@color/ColorText"
+                                    android:textSize="@dimen/sticky_header_text_size"
+                                    tools:text="Header" />
+                            </LinearLayout>
+
+                        </RelativeLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_message_name_header_one_exam_results_profile_activity"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginBottom="4dp"
+                            android:layout_marginTop="4dp">
+
+                            <EditText
+                                android:id="@+id/edit_text_message_name_header_one_exam_results_profile_activity"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:ems="1"
+                                android:hint="Enter exam_results name ..."
+                                android:inputType="textPersonName" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_message_abb_header_one_exam_results_profile_activity"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginBottom="4dp"
+                            android:layout_marginTop="4dp">
+
+                            <EditText
+                                android:id="@+id/edit_text_message_abb_header_one_exam_results_profile_activity"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:ems="1"
+                                android:hint="Enter abbreviation ..."
+                                android:inputType="textShortMessage" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <CheckBox
+                            android:id="@+id/check_box_delete_header_one_exam_results_profile_activity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:layout_marginTop="4dp"
+                            android:text="DELETE Batch"
+                            android:textColor="@color/ColorSecondaryText" />
+
+                        <CheckBox
+                            android:id="@+id/check_box_receive_use_exam_results_image_header_one_exam_results_profile_activity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:layout_marginTop="4dp"
+                            android:text="Use exam_results image instead of abbreviation"
+                            android:textColor="@color/ColorSecondaryText" />
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_view_header_class_student_profile_activity"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:layout_gravity="center"
+                    android:layout_marginEnd="4sp"
+                    android:layout_marginLeft="4sp"
+                    android:layout_marginRight="4sp"
+                    android:layout_marginStart="4sp"
+                    android:layout_marginTop="16dp"
+                    android:background="@color/ColorCardBackground"
+                    app:cardElevation="2sp"
+                    card_view:cardCornerRadius="@dimen/card_album_radius">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="2sp"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/text_view_select_class_title_student_profile_activity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:layout_margin="2dp"
+                            android:text="Select class"
+                            android:textSize="@dimen/list_item_time_stamp_text_size" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_margin="2dp"
+                            android:gravity="start"
+                            android:orientation="horizontal">
+
+                            <RelativeLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content">
+
+                                <RelativeLayout
+                                    android:id="@+id/relative_layout_outer_circle_image_view_select_class_student_profile_activity"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:visibility="visible">
+
+                                    <de.hdodenhof.circleimageview.CircleImageView
+                                        android:id="@+id/circle_image_view_pic_abb_select_class_student_profile_activity"
+                                        android:layout_width="@dimen/list_item_profile_image_circle_medium"
+                                        android:layout_height="@dimen/list_item_profile_image_circle_medium"
+                                        android:layout_centerHorizontal="true"
+                                        android:layout_centerVertical="true"
+                                        android:layout_margin="6sp"
+                                        android:layout_marginEnd="16sp"
+                                        android:layout_marginRight="16sp"
+                                        android:src="@mipmap/ic_app_main" />
+                                </RelativeLayout>
+
+                                <RelativeLayout
+                                    android:id="@+id/relative_layout_inner_text_view_select_class_student_profile_activity"
+                                    android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+                                    android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                                    android:layout_gravity="center"
+                                    android:layout_marginLeft="6dp"
+                                    android:layout_marginStart="6dp"
+                                    android:background="@drawable/circle_primary_dark_color_teacher"
+                                    android:gravity="center"
+                                    android:visibility="gone">
+
+                                    <TextView
+                                        android:id="@+id/text_view_abb_select_class_student_profile_activity"
+                                        android:layout_width="@dimen/list_item_text_view_circle_medium"
+                                        android:layout_height="@dimen/list_item_text_view_circle_medium"
+                                        android:background="@drawable/circle_primary_color_teacher"
+                                        android:gravity="center"
+                                        android:text="SSC"
+                                        android:textColor="@color/ColorText"
+                                        android:textSize="24sp"
+                                        android:textStyle="bold"
+                                        android:visibility="visible" />
+                                </RelativeLayout>
+
+                            </RelativeLayout>
+
+                            <RelativeLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_margin="4dp">
+
+                                <TextView
+                                    android:id="@+id/text_view_select_class_student_profile_activity"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerInParent="true"
+                                    android:layout_gravity="start"
+                                    android:layout_margin="6dp"
+                                    android:background="@drawable/bg_bubble_chat_teacher"
+                                    android:ellipsize="marquee"
+                                    android:maxLines="1"
+                                    android:text="Thunder"
+                                    android:textAlignment="viewStart"
+                                    android:textColor="@color/ColorText"
+                                    android:textSize="@dimen/list_item_heading_text_size"
+                                    android:textStyle="bold" />
+
+                            </RelativeLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/card_view_header_students_exam_results_profile_activity"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    android:layout_gravity="center"
+                    android:layout_marginEnd="4sp"
+                    android:layout_marginLeft="4sp"
+                    android:layout_marginRight="4sp"
+                    android:layout_marginStart="4sp"
+                    android:layout_marginTop="16dp"
+                    android:background="@color/ColorCardBackground"
+                    app:cardElevation="2sp"
+                    card_view:cardCornerRadius="@dimen/card_album_radius">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="2sp"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/text_view_select_students_title_exam_results_profile_activity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start"
+                            android:layout_margin="2dp"
+                            android:text="Students"
+                            android:textSize="@dimen/list_item_heading_text_size" />
+
+                        <RelativeLayout
+                            android:id="@+id/container_select_students"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+        </ScrollView>
+
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_send"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginBottom="@dimen/standard_margin"
+        android:layout_marginEnd="16dp"
+        android:layout_marginLeft="@dimen/standard_margin"
+        android:layout_marginRight="16dp"
+        android:layout_marginStart="@dimen/standard_margin"
+        android:clickable="true"
+        app:borderWidth="0dp"
+        app:fabSize="normal"
+        app:layout_behavior="in.thinktek.aayaa.tools.ScrollAwareFABBehavior"
+        app:srcCompat="@drawable/ic_send_white_24dp" />
+
+</RelativeLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+

@@ -1,0 +1,55 @@
+name: MySQL 8.4 Schema & Seeds
+
+on:
+  push:
+    paths:
+      - 'stacks/db/mysql/**'
+      - 'deploy/sarthak-arm/**'
+      - '.github/workflows/mysql.yml'
+  pull_request:
+    paths:
+      - 'stacks/db/mysql/**'
+      - 'deploy/sarthak-arm/**'
+      - '.github/workflows/mysql.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mysql-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: aya_ci_root_password
+          MYSQL_DATABASE: aya_ci
+          MYSQL_USER: aya
+          MYSQL_PASSWORD: aya_ci_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -paya_ci_root_password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Apply baseline schema, migrations, and idempotent seed replay
+        run: |
+          mysql -h 127.0.0.1 -uroot -paya_ci_root_password aya_ci < stacks/db/mysql/schema/00_baseline_structure.sql
+          if [ -d stacks/db/mysql/migrations ]; then
+            for f in stacks/db/mysql/migrations/*.sql; do
+              [ -f "$f" ] && mysql -h 127.0.0.1 -uroot -paya_ci_root_password aya_ci < "$f"
+            done
+          fi
+          if [ -f stacks/db/mysql/seeds/01_demo_school.sql ]; then
+            mysql -h 127.0.0.1 -uroot -paya_ci_root_password aya_ci < stacks/db/mysql/seeds/01_demo_school.sql
+            mysql -h 127.0.0.1 -uroot -paya_ci_root_password aya_ci < stacks/db/mysql/seeds/01_demo_school.sql
+          fi

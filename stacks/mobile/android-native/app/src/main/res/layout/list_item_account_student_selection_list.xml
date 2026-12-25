@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="10sp"
+    android:layout_marginLeft="10sp"
+    android:layout_marginRight="10sp"
+    android:layout_marginStart="10sp"
+    android:layout_marginTop="10sp"
+    android:orientation="vertical">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/circle_image_view_student_pic"
+        android:layout_width="@dimen/list_item_profile_image_circle_big"
+        android:layout_height="@dimen/list_item_profile_image_circle_big"
+        android:layout_centerInParent="true"
+        android:layout_margin="16sp"
+        android:src="@mipmap/ic_launcher" />
+
+    <TextView
+        android:id="@+id/text_view_student_name"
+        android:layout_below="@+id/circle_image_view_student_pic"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="8sp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:textSize="@dimen/list_item_abb_text_size"
+        android:maxLines="2"
+        android:textAllCaps="false"
+        android:textColor="@color/ColorPrimaryText"
+        tools:text="Winchester High School"/>
+
+</RelativeLayout>

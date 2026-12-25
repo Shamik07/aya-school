@@ -1,0 +1,16 @@
+# Pre-built multi-arch GHCR image override for fast zero-compile deploys (~20s on 1-2 GB VMs).
+# Usage:
+#   docker compose -f compose.yaml -f compose.ghcr.yaml --env-file .env up -d
+# Pin a release tag via AYA_IMAGE_TAG in .env (defaults to latest).
+
+services:
+  php:
+    image: ${AYA_PHP_IMAGE:-ghcr.io/shamik07/aya-php}:${AYA_IMAGE_TAG:-latest}
+    build: !reset null
+
+  gateway:
+    image: ${AYA_GATEWAY_IMAGE:-ghcr.io/shamik07/aya-gateway}:${AYA_IMAGE_TAG:-latest}
+    volumes: !override
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - aya_caddy_data:/data
+      - aya_caddy_config:/config

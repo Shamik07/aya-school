@@ -1,0 +1,65 @@
+services:
+  postgres:
+    image: postgres:18.6
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aya}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-only}
+      POSTGRES_DB: ${POSTGRES_DB:-aya_workspace}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - aya_pgdata:/var/lib/postgresql
+    networks:
+      aya_internal:
+        ipv4_address: 172.28.240.2
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-aya} -d $${POSTGRES_DB:-aya_workspace}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  rust:
+    profiles: ["app"]
+    build:
+      context: ../../stacks/backend/rust
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      aya_internal:
+        ipv4_address: 172.28.240.4
+    environment:
+      AYA_ADDR: 0.0.0.0:50051
+      AYA_ALLOW_INSECURE_HTTP: "true"
+      AYA_SECURE_COOKIES: "false"
+      AYA_TRUSTED_PROXIES: 127.0.0.1,172.28.240.3
+      AYA_DATABASE_URL: postgres://${POSTGRES_USER:-aya}:${POSTGRES_PASSWORD:-local-dev-only}@postgres:5432/${POSTGRES_DB:-aya_workspace}
+
+  web:
+    profiles: ["app"]
+    build:
+      context: ../..
+      dockerfile: stacks/web/react/Dockerfile
+    depends_on:
+      - rust
+    networks:
+      aya_internal:
+        ipv4_address: 172.28.240.3
+    environment:
+      SITE_ADDR: ":8080"
+      STATIC_DIR: /srv
+      API_UPSTREAM: rust:50051
+    ports:
+      - "127.0.0.1:8080:8080"
+
+networks:
+  aya_internal:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.240.0/29
+
+volumes:
+  aya_pgdata:

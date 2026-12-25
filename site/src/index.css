@@ -1,0 +1,423 @@
+@import 'tailwindcss';
+
+/* =========================================================================
+   1. Self-Hosted SIL OFL Fonts (B5: Zero Third-Party CDN Requests)
+   ========================================================================= */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('/fonts/SchibstedGrotesk-VF.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/PlusJakartaSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/PlusJakartaSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/PlusJakartaSans-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/PlusJakartaSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark {
+  &:where([data-scheme="dark"], [data-scheme="dark"] *, :root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-scheme="light"], [data-scheme="light"] *, :root:has(> head > meta[name="color-scheme"][content="light"]) *)) {
+      @slot;
+    }
+  }
+}
+
+/* =========================================================================
+   2. Chalk & Timber Design Tokens (D15 · WCAG 2.1 AA Verified)
+   Light Canvas: Plaster #F5EFE6 · Primary: Matte Chalkboard #1F362B
+   Accents: Rich Teak #6F4120 / #865B39 · Warm Timber #D8A575
+   Dark Canvas: Chalkboard Night #141715 · Card: #1B201C · Sage: #A3C2B0
+   ========================================================================= */
+:root {
+  color-scheme: light dark;
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --font-display: 'Schibsted Grotesk', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Schibsted Grotesk', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-data: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Fixed Brand Anchors — Sampled from sunlit Plaster · Chalkboard · Teak classroom photo */
+  --slateboard: #1F362B;          /* Matte Chalkboard Green (11.33:1 AAA on Plaster) */
+  --chalkbone: #F5EFE6;           /* Sunlit Plaster Cream */
+  --brass: #D8A575;               /* Warm Sunlit Timber Brown (5.90:1 AA on Chalkboard) */
+  --teak: #865B39;                /* Natural Teak Wood */
+  --teak-fill: #6F4120;           /* Rich Teak Frame Brown (7.49:1 AAA on Plaster) */
+
+  /* Light Atelier Surface & Ink Roles */
+  --background: #F5EFE6;          /* Sunlit Plaster Cream */
+  --foreground: #231C15;          /* Warm Espresso (14.72:1 AAA) */
+  --card: #FFFFFF;                /* Crisp paper card */
+  --card-foreground: #231C15;
+  --popover: #FFFFFF;
+  --popover-foreground: #231C15;
+  --surface-subtle: #EAE1D3;      /* Warm limewash shadow strip */
+
+  --primary: #1F362B;             /* Matte Chalkboard Green (11.33:1 AAA on Plaster) */
+  --primary-foreground: #F5EFE6;  /* Sunlit Plaster */
+  --cta-bg: #1F362B;              /* Primary solid CTA fill */
+  --cta-fg: #F5EFE6;
+  --secondary: #E3E9E4;           /* Soft Chalkboard wash */
+  --secondary-foreground: #1F362B;/* 9.2:1 AAA */
+  --muted: #EAE1D3;
+  --muted-foreground: #5C5347;    /* Warm Stone (6.60:1 AA on Plaster) */
+  --subtle-ink: #6B6053;          /* Meta / Placeholder (5.37:1 AA on Plaster) */
+  --accent: #EFE3D5;              /* Soft Teak wash */
+  --accent-foreground: #6F4120;   /* Rich Teak Brown (6.5+:1 AA) */
+  --teak-text: #6F4120;           /* 7.49:1 AAA on #F5EFE6 */
+  --brass-text: #865B39;          /* 5.15:1 AA on #F5EFE6, 5.88:1 on #FFF */
+
+  /* Status Ramp (Strictly walled from brand/role accents) */
+  --status-positive-bg: #DCFCE7;
+  --status-positive-fg: #166534;  /* 6.49:1 AA */
+  --status-warning-bg: #FEF3C7;
+  --status-warning-fg: #92400E;   /* 6.37:1 AA */
+  --destructive: #FEE2E2;
+  --destructive-foreground: #991B1B; /* 6.80:1 AA */
+
+  --border: #E0D6C7;              /* Hairline plaster border */
+  --control-border: #8B7D6D;      /* Interactive control border (3.50:1 WCAG 1.4.11) */
+  --input: #8B7D6D;
+  --ring: #1F362B;
+  --radius: 0.75rem;              /* B4: 12px cards / 8px controls */
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --background: #141715;            /* Deep Chalkboard Night */
+    --foreground: #F5EFE6;            /* Sunlit Plaster (15.80:1 AAA) */
+    --card: #1B201C;
+    --card-foreground: #F5EFE6;
+    --popover: #1E2420;
+    --popover-foreground: #F5EFE6;
+    --surface-subtle: #232925;
+
+    --primary: #A3C2B0;               /* Soft Chalk Sage (9.37:1 AAA, zero neon) */
+    --primary-foreground: #141715;
+    --cta-bg: #D8A575;                /* Warm Sunlit Timber Brown CTA (8.22:1 AAA) */
+    --cta-fg: #141715;
+    --secondary: #223028;
+    --secondary-foreground: #C5DACD;
+    --muted: #232925;
+    --muted-foreground: #B6ADA1;
+    --subtle-ink: #A69C8E;
+    --accent: #2E2219;
+    --accent-foreground: #E4BC95;
+    --teak-text: #D8A575;             /* Warm Sunlit Timber */
+    --brass-text: #D8A575;            /* Warm Sunlit Timber (8.22:1 AAA) */
+
+    --status-positive-bg: #052E16;
+    --status-positive-fg: #86EFAC;
+    --status-warning-bg: #451A03;
+    --status-warning-fg: #FDE68A;
+    /* P0 Fix: Dark destructive 2.86:1 -> 8.51:1 AAA */
+    --destructive: #450A0A;
+    --destructive-foreground: #FCA5A5;
+
+    --border: #2E352F;
+    --control-border: #736759;      /* 3.28:1 WCAG 1.4.11 */
+    --input: #736759;
+    --ring: #D8A575;
+  }
+}
+
+[data-scheme="light"],
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+[data-scheme="dark"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --background: #141715;
+  --foreground: #F5EFE6;
+  --card: #1B201C;
+  --card-foreground: #F5EFE6;
+  --popover: #1E2420;
+  --popover-foreground: #F5EFE6;
+  --surface-subtle: #232925;
+
+  --primary: #A3C2B0;
+  --primary-foreground: #141715;
+  --cta-bg: #D8A575;
+  --cta-fg: #141715;
+  --secondary: #223028;
+  --secondary-foreground: #C5DACD;
+  --muted: #232925;
+  --muted-foreground: #B6ADA1;
+  --subtle-ink: #A69C8E;
+  --accent: #2E2219;
+  --accent-foreground: #E4BC95;
+  --teak-text: #D8A575;
+  --brass-text: #D8A575;
+
+  --status-positive-bg: #052E16;
+  --status-positive-fg: #86EFAC;
+  --status-warning-bg: #451A03;
+  --status-warning-fg: #FDE68A;
+  /* P0 Fix: Dark destructive 2.86:1 -> 8.51:1 AAA */
+  --destructive: #450A0A;
+  --destructive-foreground: #FCA5A5;
+
+  --border: #2E352F;
+  --control-border: #736759;
+  --input: #736759;
+  --ring: #D8A575;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-ink: var(--subtle-ink);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-control-border: var(--control-border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-slateboard: var(--slateboard);
+  --color-chalkbone: var(--chalkbone);
+  --color-brass: var(--brass);
+  --color-brass-text: var(--brass-text);
+  --color-teak: var(--teak);
+  --color-teak-fill: var(--teak-fill);
+  --color-teak-text: var(--teak-text);
+  --color-status-positive-bg: var(--status-positive-bg);
+  --color-status-positive-fg: var(--status-positive-fg);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-fg: var(--status-warning-fg);
+
+  --font-sans: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-data: var(--font-data);
+
+  --radius-sm: calc(var(--radius) - 4px);   /* 8px controls */
+  --radius-md: calc(var(--radius) - 4px);   /* 8px controls */
+  --radius-lg: var(--radius);               /* 12px cards */
+  --radius-xl: calc(var(--radius) + 4px);   /* 16px feature plates */
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-display);
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 18%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+/* Tactile paper / slate micro-grain (pure SVG data URI, 0 HTTP requests) */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Soft glare reduction for light app captures viewed inside dark mode */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"]))
+    .screen-light-dim {
+    filter: brightness(0.84) contrast(1.04) saturate(0.94);
+  }
+}
+[data-scheme="dark"] .screen-light-dim,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .screen-light-dim {
+  filter: brightness(0.84) contrast(1.04) saturate(0.94);
+}
+
+/* Quiet editorial Pulli Kolam dot lattice in Warm Timber Brown */
+.kolam-watermark {
+  background-image: radial-gradient(rgba(216, 165, 117, 0.22) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+/* Subtle architectural grid for Slateboard Green hero plate */
+.slateboard-grid {
+  background-image:
+    linear-gradient(to right, rgba(248, 244, 236, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 244, 236, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Accessible selected role tab (solid fill, no clipped corner underline) */
+.role-tab {
+  position: relative;
+}
+
+/* Crisp silhouette ring on dark headers for the Chalkboard micro emblem */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"]))
+    .crest-ring {
+    box-shadow: 0 0 0 1px rgba(216, 165, 117, 0.36);
+    border-radius: 7px;
+  }
+}
+[data-scheme="dark"] .crest-ring,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .crest-ring {
+  box-shadow: 0 0 0 1px rgba(216, 165, 117, 0.36);
+  border-radius: 7px;
+}
+
+/* Native <dialog> backdrop */
+dialog.pilot-dialog::backdrop {
+  background: rgba(11, 13, 16, 0.62);
+  backdrop-filter: blur(2px);
+}
+
+/* Calm range slider for cost-breakdown estimator */
+input[type='range'].aya-range {
+  accent-color: var(--primary);
+}
+
+/* Native <details> FAQ disclosure styling & progressive animation */
+.faq-summary {
+  list-style: none;
+}
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+.faq-chevron {
+  transition: rotate 180ms ease-out;
+}
+details[open] > .faq-summary .faq-chevron {
+  rotate: 180deg;
+}
+
+details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .faq-chevron {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .role-tab[aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

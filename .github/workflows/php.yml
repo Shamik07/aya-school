@@ -1,0 +1,45 @@
+name: PHP 8.4 API
+
+on:
+  push:
+    paths:
+      - 'stacks/backend/php/**'
+      - 'spec/openapi/**'
+      - 'spec/conformance/**'
+      - '.github/workflows/php.yml'
+  pull_request:
+    paths:
+      - 'stacks/backend/php/**'
+      - 'spec/openapi/**'
+      - 'spec/conformance/**'
+      - '.github/workflows/php.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: php-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mysqli, pdo_mysql, mbstring
+      - name: Install Composer dependencies
+        working-directory: stacks/backend/php
+        run: composer install --no-interaction --prefer-dist
+      - name: Lint PHP syntax
+        run: make check-php
+      - name: Run PHPStan if configured
+        working-directory: stacks/backend/php
+        run: |
+          if [ -f phpstan.neon ] && [ -x vendor/bin/phpstan ]; then
+            vendor/bin/phpstan analyse --no-progress
+          fi

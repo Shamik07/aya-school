@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ColorBackground"
+    android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/linear_layout_main"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:minHeight="72dp"
+            android:orientation="horizontal"
+            android:weightSum="4">
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="72dp"
+                android:layout_marginLeft="6dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="0.75">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/circle_image_view_assignment_subject_pic"
+                    android:layout_width="@dimen/list_item_profile_image_circle_medium"
+                    android:layout_height="@dimen/list_item_profile_image_circle_medium"
+                    android:visibility="gone"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:src="@mipmap/ic_launcher" />
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_text_view_subject"
+                    android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+                    android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                    android:background="@drawable/circle_primary_dark_color_male_student"
+                    android:layout_centerInParent="true"
+                    android:visibility="visible"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_view_subject_abb"
+                        android:layout_width="@dimen/list_item_text_view_circle_medium"
+                        android:layout_height="@dimen/list_item_text_view_circle_medium"
+                        android:gravity="center"
+                        android:textSize="20sp"
+                        android:text="ABC"
+                        android:textColor="@color/ColorText"
+                        android:visibility="visible"
+                        android:background="@drawable/circle_primary_color_male_student"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginLeft="6dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="2.65"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_assignment_title"
+                    android:layout_marginTop="4dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:text="Geography - Session 2"
+                    android:maxLines="3"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/MainColorPrimary"
+                    android:textSize="@dimen/list_item_heading_text_size"
+                    android:textStyle="bold"
+                    android:singleLine="true" />
+
+                <TextView
+                    android:id="@+id/text_view_subject_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:text="Subject - Title"
+                    android:textColor="@color/ColorSecondaryText"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_grade_rank"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+                    <TextView
+                        android:id="@+id/text_view_rank"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Rank - 1"
+                        android:textColor="@color/ColorSecondaryText"
+                        android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                    <TextView
+                        android:id="@+id/text_view_grade"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Grade - 100%"
+                        android:textColor="@color/ColorSecondaryText"
+                        android:textSize="@dimen/list_item_sub_heading_text_size" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/text_view_assignment_description"
+                    android:layout_marginTop="2dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="5"
+                    android:text="@string/lorem_ipsum"
+                    android:textColor="@color/ColorSecondaryText"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+            </LinearLayout>
+
+            <RelativeLayout
+                android:id="@+id/relative_layout_status"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="2sp"
+                android:gravity="center"
+                android:layout_weight="0.6"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/text_view_assignment_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Tomorrows"
+                    android:layout_centerHorizontal="true"
+                    android:textAlignment="center"
+                    android:textColor="@color/ColorSecondaryText"
+                    android:textSize="@dimen/list_item_time_stamp_text_size"
+                    android:visibility="visible" />
+
+                <ImageView
+                    android:id="@+id/image_view_assignment_submitted"
+                    android:layout_below="@id/text_view_assignment_time"
+                    android:layout_marginTop="8dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="visible"
+                    app:srcCompat="@drawable/ic_request_approved_24dp" />
+
+            </RelativeLayout>
+        </LinearLayout>
+
+    <View
+        android:id="@+id/view_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="bottom"
+        android:background="@color/colorDivide" />
+</LinearLayout>

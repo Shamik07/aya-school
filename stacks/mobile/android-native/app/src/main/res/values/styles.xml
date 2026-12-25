@@ -1,0 +1,303 @@
+<resources>
+
+    <style name="MainTheme" parent="MainTheme.Base">
+
+    </style>
+
+    <style name="MainTheme.Base" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="colorPrimary">@color/MainColorPrimary</item>
+        <item name="colorPrimaryDark">@color/MainColorPrimaryDark</item>
+        <item name="colorAccent">@color/MainColorAccent</item>
+
+        <item name="fab_colorNormal">@color/MainColorAccent</item>
+        <item name="fab_colorPressed">@color/MainColorPrimary</item>
+        <item name="menu_colorNormal">@color/MainColorAccent</item>
+        <item name="menu_colorPressed">@color/MainColorPrimary</item>
+    </style>
+
+    <style name="MainThemeDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/StudentMaleColorAccent</item>
+    </style>
+
+    <style name="MaleStudentTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/StudentMaleColorPrimary</item>
+        <item name="colorPrimaryDark">@color/StudentMaleColorPrimaryDark</item>
+        <item name="colorAccent">@color/StudentMaleColorAccent</item>
+
+        <item name="fab_colorNormal">@color/StudentMaleColorAccent</item>
+        <item name="fab_colorPressed">@color/StudentMaleColorPrimary</item>
+        <item name="menu_colorNormal">@color/StudentMaleColorAccent</item>
+        <item name="menu_colorPressed">@color/StudentMaleColorPrimary</item>
+    </style>
+
+    <style name="MaleStudentThemeDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/StudentMaleColorAccent</item>
+    </style>
+
+    <style name="FemaleStudentTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/StudentFemaleColorPrimary</item>
+        <item name="colorPrimaryDark">@color/StudentFemaleColorPrimaryDark</item>
+        <item name="colorAccent">@color/StudentFemaleColorAccent</item>
+
+        <item name="fab_colorNormal">@color/StudentFemaleColorAccent</item>
+        <item name="fab_colorPressed">@color/StudentFemaleColorPrimary</item>
+        <item name="menu_colorNormal">@color/StudentFemaleColorAccent</item>
+        <item name="menu_colorPressed">@color/StudentFemaleColorPrimary</item>
+    </style>
+
+    <style name="FemaleStudentThemeDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/StudentFemaleColorAccent</item>
+    </style>
+
+    <style name="TeacherTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/TeacherColorPrimary</item>
+        <item name="colorPrimaryDark">@color/TeacherColorPrimaryDark</item>
+        <item name="colorAccent">@color/TeacherColorAccent</item>
+
+        <item name="fab_colorNormal">@color/TeacherColorAccent</item>
+        <item name="fab_colorPressed">@color/TeacherColorPrimary</item>
+        <item name="menu_colorNormal">@color/TeacherColorAccent</item>
+        <item name="menu_colorPressed">@color/TeacherColorPrimary</item>
+    </style>
+
+    <style name="TeacherThemeDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/TeacherColorAccent</item>
+    </style>
+
+    <style name="GuardianTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/GuardianColorPrimary</item>
+        <item name="colorPrimaryDark">@color/GuardianColorPrimaryDark</item>
+        <item name="colorAccent">@color/GuardianColorAccent</item>
+
+        <item name="fab_colorNormal">@color/GuardianColorAccent</item>
+        <item name="fab_colorPressed">@color/GuardianColorPrimary</item>
+        <item name="menu_colorNormal">@color/GuardianColorAccent</item>
+        <item name="menu_colorPressed">@color/GuardianColorPrimary</item>
+    </style>
+
+    <style name="GuardianThemeDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/GuardianColorAccent</item>
+    </style>
+
+    <style name="StaffTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/StaffColorPrimary</item>
+        <item name="colorPrimaryDark">@color/StaffColorPrimaryDark</item>
+        <item name="colorAccent">@color/StaffColorAccent</item>
+
+        <item name="fab_colorNormal">@color/StaffColorAccent</item>
+        <item name="fab_colorPressed">@color/StaffColorPrimary</item>
+        <item name="menu_colorNormal">@color/StaffColorAccent</item>
+        <item name="menu_colorPressed">@color/StaffColorPrimary</item>
+    </style>
+
+    <style name="StaffThemeDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/StaffColorAccent</item>
+    </style>
+
+    <style name="PrincipalTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/PrincipalColorPrimary</item>
+        <item name="colorPrimaryDark">@color/PrincipalColorPrimaryDark</item>
+        <item name="colorAccent">@color/PrincipalColorAccent</item>
+
+        <item name="fab_colorNormal">@color/PrincipalColorAccent</item>
+        <item name="fab_colorPressed">@color/PrincipalColorPrimary</item>
+        <item name="menu_colorNormal">@color/PrincipalColorAccent</item>
+        <item name="menu_colorPressed">@color/PrincipalColorPrimary</item>
+    </style>
+
+    <style name="PrincipalThemeDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/PrincipalColorAccent</item>
+    </style>
+
+    <style name="ExStudentMaleTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ExStudentMaleColorPrimary</item>
+        <item name="colorPrimaryDark">@color/ExStudentMaleColorPrimaryDark</item>
+        <item name="colorAccent">@color/ExStudentMaleColorAccent</item>
+
+        <item name="fab_colorNormal">@color/ExStudentMaleColorAccent</item>
+        <item name="fab_colorPressed">@color/ExStudentMaleColorPrimary</item>
+        <item name="menu_colorNormal">@color/ExStudentMaleColorAccent</item>
+        <item name="menu_colorPressed">@color/ExStudentMaleColorPrimary</item>
+    </style>
+
+    <style name="ExStudentMaleThemeDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/ExStudentMaleColorAccent</item>
+    </style>
+
+    <style name="ExStudentFemaleTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ExStudentFemaleColorPrimary</item>
+        <item name="colorPrimaryDark">@color/ExStudentFemaleColorPrimaryDark</item>
+        <item name="colorAccent">@color/ExStudentFemaleColorAccent</item>
+
+        <item name="fab_colorNormal">@color/ExStudentFemaleColorAccent</item>
+        <item name="fab_colorPressed">@color/ExStudentFemaleColorPrimary</item>
+        <item name="menu_colorNormal">@color/ExStudentFemaleColorAccent</item>
+        <item name="menu_colorPressed">@color/ExStudentFemaleColorPrimary</item>
+    </style>
+
+    <style name="ExStudentFemaleThemeDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/ExStudentFemaleColorAccent</item>
+    </style>
+
+    <style name="GuestTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/GuestColorPrimary</item>
+        <item name="colorPrimaryDark">@color/GuestColorPrimaryDark</item>
+        <item name="colorAccent">@color/GuestColorAccent</item>
+
+        <item name="fab_colorNormal">@color/GuestColorAccent</item>
+        <item name="fab_colorPressed">@color/GuestColorPrimary</item>
+        <item name="menu_colorNormal">@color/GuestColorAccent</item>
+        <item name="menu_colorPressed">@color/GuestColorPrimary</item>
+    </style>
+
+    <style name="GuestThemeDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/GuestColorAccent</item>
+    </style>
+
+    <style name="SchoolAdmin" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/SchoolAdminColorPrimary</item>
+        <item name="colorPrimaryDark">@color/SchoolAdminColorPrimaryDark</item>
+        <item name="colorAccent">@color/SchoolAdminColorAccent</item>
+
+        <item name="fab_colorNormal">@color/SchoolAdminColorAccent</item>
+        <item name="fab_colorPressed">@color/SchoolAdminColorPrimary</item>
+        <item name="menu_colorNormal">@color/SchoolAdminColorAccent</item>
+        <item name="menu_colorPressed">@color/SchoolAdminColorPrimary</item>
+    </style>
+
+    <style name="SchoolAdminDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/SchoolAdminColorAccent</item>
+    </style>
+
+    <style name="Trustee" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/TrusteeColorPrimary</item>
+        <item name="colorPrimaryDark">@color/TrusteeColorPrimaryDark</item>
+        <item name="colorAccent">@color/TrusteeColorAccent</item>
+
+        <item name="fab_colorNormal">@color/TrusteeColorAccent</item>
+        <item name="fab_colorPressed">@color/TrusteeColorPrimary</item>
+        <item name="menu_colorNormal">@color/TrusteeColorAccent</item>
+        <item name="menu_colorPressed">@color/TrusteeColorPrimary</item>
+    </style>
+
+    <style name="TrusteeThemeDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/TrusteeColorAccent</item>
+    </style>
+
+    <style name="MainTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="MainTheme.NoActionAppBarOverlay" parent="Theme.AppCompat.DayNight.NoActionBar" />
+
+    <style name="MainTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+    <style name="FullscreenTheme" parent="MainTheme">
+        <item name="android:actionBarStyle">@style/FullscreenActionBarStyle</item>
+        <item name="android:windowActionBarOverlay">true</item>
+        <item name="android:windowBackground">@null</item>
+        <item name="metaButtonBarStyle">?android:attr/buttonBarStyle</item>
+        <item name="metaButtonBarButtonStyle">?android:attr/buttonBarButtonStyle</item>
+    </style>
+
+    <style name="FullscreenActionBarStyle" parent="Widget.AppCompat.ActionBar">
+        <item name="android:background">@color/black_overlay</item>
+    </style>
+
+    <style name="chart_style">
+        <item name="android:layout_width">@dimen/chart_size</item>
+        <item name="android:layout_height">@dimen/chart_size</item>
+    </style>
+
+    <style name="chart_style_1">
+        <item name="android:layout_width">@dimen/chart_size_1</item>
+        <item name="android:layout_height">@dimen/chart_size_1</item>
+    </style>
+
+    <style name="chart_style_2">
+        <item name="android:layout_width">@dimen/chart_size_2</item>
+        <item name="android:layout_height">@dimen/chart_size_2</item>
+    </style>
+
+    <style name="chart_style_3">
+        <item name="android:layout_width">@dimen/chart_size_3</item>
+        <item name="android:layout_height">@dimen/chart_size_3</item>
+    </style>
+
+    <style name="chart_style_4">
+        <item name="android:layout_width">@dimen/chart_size_4</item>
+        <item name="android:layout_height">@dimen/chart_size_4</item>
+    </style>
+
+    <style name="chart_style_5">
+        <item name="android:layout_width">@dimen/chart_size_5</item>
+        <item name="android:layout_height">@dimen/chart_size_5</item>
+    </style>
+
+    <style name="chart_style_6">
+        <item name="android:layout_width">@dimen/chart_size_6</item>
+        <item name="android:layout_height">@dimen/chart_size_6</item>
+    </style>
+
+    <style name="chart_style_attendance_highest">
+        <item name="android:layout_width">@dimen/chart_size_attendance_highest</item>
+        <item name="android:layout_height">@dimen/chart_size_attendance_highest</item>
+    </style>
+
+    <style name="chart_style_attendance_average">
+        <item name="android:layout_width">@dimen/chart_size_attendance_average</item>
+        <item name="android:layout_height">@dimen/chart_size_attendance_average</item>
+    </style>
+
+    <style name="chart_style_attendance_lowest">
+        <item name="android:layout_width">@dimen/chart_size_attendance_lowest</item>
+        <item name="android:layout_height">@dimen/chart_size_attendance_lowest</item>
+    </style>
+
+    <style name="chart_style_attendance_user">
+        <item name="android:layout_width">@dimen/chart_size_attendance_user</item>
+        <item name="android:layout_height">@dimen/chart_size_attendance_user</item>
+    </style>
+
+    <style name="menu_labels_style">
+        <item name="android:background">@drawable/fab_label_background</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <!--<style name="male_student_toolbar">
+        <item name="android:background">@drawable/gradient_male_student</item>
+    </style>-->
+
+    <style name="counterOverride">
+        <item name="android:textColor">#ff0000</item>
+    </style>
+
+    <style name="ToolbarMenuColorWhite" parent="MainTheme">
+        <item name="android:textColorSecondary">@color/ColorText</item>
+    </style>
+
+    <style name="ToolbarMenuColorBlack" parent="MainTheme">
+        <item name="android:textColorSecondary">@color/ColorPrimaryText</item>
+    </style>
+
+    <style name="CustomTextInputLayoutHintDarkColor" parent="MainTheme">
+        <item name="android:textColorHint">@color/ColorDarkSecondaryText</item>
+    </style>
+
+    <style name="MyAppTheme.TextInputLayout" parent="@android:style/TextAppearance">
+        <item name="android:textColor">#ff0000</item>
+    </style>
+
+    <style name="RatingBar" parent="Theme.AppCompat">
+        <item name="colorControlNormal">@color/MainColorAccent</item>
+        <item name="colorControlActivated">@color/ColorSecondaryText</item>
+    </style>
+
+    <style name="EditText">
+        <item name="android:singleLine">true</item>
+        <item name="colorControlNormal">#FFFFFF</item>
+        <item name="colorControlActivated">#FFFFFF</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+</resources>

@@ -1,0 +1,695 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:card_view="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:id="@+id/root_layout"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:background="@drawable/gradient_background_main_color"
+android:fitsSystemWindows="true"
+tools:context="in.thinktek.aayaa.ui.activity.single.MedicalEmergencyDetailsActivity">
+
+<RelativeLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?android:attr/actionBarSize"
+            android:background="?android:attr/colorPrimary"
+            app:layout_scrollFlags="scroll|enterAlways"
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+            tools:ignore="NewApi">
+
+            <TextView
+                android:id="@+id/text_view_activity_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:textAlignment="center"
+                android:textAppearance="@style/TextAppearance.AppCompat.Title" />
+        </androidx.appcompat.widget.Toolbar>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:id="@+id/scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/app_bar_layout">
+
+        <LinearLayout
+            android:id="@+id/linear_layout_main"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_view_image"
+                android:layout_width="fill_parent"
+                android:layout_height="fill_parent"
+                android:layout_gravity="center"
+                android:layout_marginEnd="12sp"
+                android:layout_marginLeft="12sp"
+                android:layout_marginRight="12sp"
+                android:layout_marginStart="12sp"
+                android:layout_marginTop="16dp"
+                android:background="@color/ColorCardBackground"
+                android:visibility="visible"
+                app:cardElevation="2sp"
+                card_view:cardCornerRadius="@dimen/card_radius">
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <RelativeLayout
+                        android:id="@+id/relative_layout_image"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center">
+
+                        <in.thinktek.aayaa.tools.SquareLayout
+                            android:id="@+id/square_layout_image"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center">
+
+                            <de.hdodenhof.circleimageview.CircleImageView
+                                android:id="@+id/circle_image_view_image"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_margin="32dp"
+                                app:srcCompat="@drawable/ic_account_circle_white_24dp" />
+
+                        </in.thinktek.aayaa.tools.SquareLayout>
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_view_details"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginEnd="12sp"
+                android:layout_marginLeft="12sp"
+                android:layout_marginRight="12sp"
+                android:layout_marginStart="12sp"
+                android:layout_marginTop="16dp"
+                android:background="@color/ColorCardBackground"
+                android:visibility="visible"
+                app:cardElevation="2sp"
+                card_view:cardCornerRadius="@dimen/card_radius">
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_details"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/text_input_layout_name"
+                        app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:layout_marginTop="16dp">
+
+                        <EditText
+                            android:id="@+id/edit_text_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="8dp"
+                            android:ems="2"
+                            android:hint="Enter name ..."
+                            android:inputType="textPersonName"
+                            android:lines="2"
+                            android:maxLines="2"
+                            android:minLines="1"
+                            android:textAlignment="center" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/text_input_layout_date_of_birth"
+                        app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:layout_marginTop="4dp">
+
+                        <EditText
+                            android:id="@+id/edit_text_date_of_birth"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="8dp"
+                            android:ems="10"
+                            android:hint="Enter date of birth ..."
+                            android:inputType="date"
+                            android:lines="1"
+                            android:maxLines="1"
+                            android:minLines="1"
+                            android:textAlignment="center" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="4dp"
+                        android:layout_marginTop="4dp"
+                        android:weightSum="10"
+                        android:baselineAligned="false">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/text_input_layout_phone_number"
+                        app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                        android:layout_margin="2dp"
+                        android:layout_weight="8.5"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        >
+                        <EditText
+                            android:id="@+id/edit_text_phone_number"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="8dp"
+                            android:ems="10"
+                            android:hint="Enter phone number ..."
+                            android:inputType="phone"
+                            android:lines="1"
+                            android:maxLines="1"
+                            android:minLines="1"
+                            android:textAlignment="center" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_margin="2dp"
+                        android:layout_weight="1.5"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.floatingactionbutton.FloatingActionButton
+                            android:id="@+id/fab_call"
+                            android:layout_centerInParent="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/standard_margin"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:fabSize="mini"
+                            app:srcCompat="@drawable/ic_call_white_24dp" />
+
+                    </RelativeLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="4dp"
+                        android:layout_marginTop="4dp"
+                        android:weightSum="10"
+                        android:baselineAligned="false">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_email_address"
+                            app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                            android:layout_margin="2dp"
+                            android:layout_weight="8.5"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            >
+                            <EditText
+                                android:id="@+id/edit_text_email_address"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="10"
+                                android:hint="Enter email address ..."
+                                android:inputType="textEmailAddress"
+                                android:lines="1"
+                                android:maxLines="1"
+                                android:minLines="1"
+                                android:textAlignment="center" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <RelativeLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:layout_margin="2dp"
+                            android:layout_weight="1.5"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                                android:id="@+id/fab_email"
+                                android:layout_centerInParent="true"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="@dimen/standard_margin"
+                                android:clickable="true"
+                                android:focusable="true"
+                                app:fabSize="mini"
+                                app:srcCompat="@drawable/ic_email_white_24dp" />
+
+                        </RelativeLayout>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/text_input_layout_local_address"
+                        app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:layout_marginTop="4dp">
+
+                        <EditText
+                            android:id="@+id/edit_text_local_address"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="8dp"
+                            android:ems="10"
+                            android:gravity="top|center_horizontal"
+                            android:hint="Enter address ..."
+                            android:inputType="textMultiLine|textPostalAddress"
+                            android:lines="5"
+                            android:maxLines="10"
+                            android:minLines="3"
+                            android:scrollbars="none"
+                            android:textAlignment="center" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_view_medical_information"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginEnd="12sp"
+                android:layout_marginLeft="12sp"
+                android:layout_marginRight="12sp"
+                android:layout_marginStart="12sp"
+                android:layout_marginTop="16dp"
+                android:background="@color/ColorCardBackground"
+                android:visibility="visible"
+                app:cardElevation="2sp"
+                card_view:cardCornerRadius="@dimen/card_radius">
+
+                <LinearLayout
+                    android:id="@+id/linear_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_medical_information"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_blood_group"
+                            app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:layout_marginTop="4dp">
+
+                            <EditText
+                                android:id="@+id/edit_text_blood_group"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="10"
+                                android:hint="Enter blood group ..."
+                                android:inputType="textPersonName"
+                                android:lines="1"
+                                android:maxLines="1"
+                                android:minLines="1"
+                                android:textAlignment="center" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_allergies"
+                            app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:layout_marginTop="4dp">
+
+                            <EditText
+                                android:id="@+id/edit_text_allergies"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="10"
+                                android:hint="Enter allergies ..."
+                                android:inputType="textMultiLine|textCapSentences"
+                                android:lines="5"
+                                android:maxLines="10"
+                                android:minLines="3"
+                                android:scrollbars="none"
+                                android:textAlignment="center" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_special_needs"
+                            app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:layout_marginTop="4dp">
+
+                            <EditText
+                                android:id="@+id/edit_text_special_needs"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="10"
+                                android:hint="Enter special needs ..."
+                                android:inputType="textMultiLine|textCapSentences"
+                                android:lines="5"
+                                android:maxLines="10"
+                                android:minLines="3"
+                                android:scrollbars="none"
+                                android:textAlignment="center" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_view_emergency_numbers"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginEnd="12sp"
+                android:layout_marginLeft="12sp"
+                android:layout_marginRight="12sp"
+                android:layout_marginStart="12sp"
+                android:layout_marginTop="16dp"
+                android:background="@color/ColorCardBackground"
+                android:visibility="visible"
+                app:cardElevation="2sp"
+                card_view:cardCornerRadius="@dimen/card_radius">
+
+                    <LinearLayout
+                        android:id="@+id/linear_layout_emergency_numbers"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="8dp"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_school_doctor_name"
+                            app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:layout_marginTop="4dp">
+
+                            <EditText
+                                android:id="@+id/edit_text_school_doctor_name"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="10"
+                                android:hint="Enter school doctor name ..."
+                                android:inputType="textPersonName"
+                                android:lines="1"
+                                android:maxLines="1"
+                                android:minLines="1"
+                                android:textAlignment="center" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="4dp"
+                            android:layout_marginTop="4dp"
+                            android:weightSum="10"
+                            android:baselineAligned="false">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/text_input_layout_school_doctor_phone_number"
+                                app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                                android:layout_margin="2dp"
+                                android:layout_weight="8.5"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                >
+                                <EditText
+                                    android:id="@+id/edit_text_school_doctor_phone_number"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_margin="8dp"
+                                    android:ems="10"
+                                    android:hint="Enter school doctor phone number ..."
+                                    android:inputType="phone"
+                                    android:lines="1"
+                                    android:maxLines="1"
+                                    android:minLines="1"
+                                    android:textAlignment="center" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <RelativeLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:layout_margin="2dp"
+                                android:layout_weight="1.5"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                                    android:id="@+id/fab_school_doctor_call"
+                                    android:layout_centerInParent="true"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="@dimen/standard_margin"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    app:fabSize="mini"
+                                    app:srcCompat="@drawable/ic_call_white_24dp" />
+
+                            </RelativeLayout>
+
+                        </LinearLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_doctor_name"
+                            app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:layout_marginTop="8dp">
+
+                            <EditText
+                                android:id="@+id/edit_text_doctor_name"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="10"
+                                android:hint="Enter doctor name ..."
+                                android:inputType="textPersonName"
+                                android:lines="1"
+                                android:maxLines="1"
+                                android:minLines="1"
+                                android:textAlignment="center" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="4dp"
+                            android:layout_marginTop="4dp"
+                            android:weightSum="10"
+                            android:baselineAligned="false">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/text_input_layout_doctor_phone_number"
+                                app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                                android:layout_margin="2dp"
+                                android:layout_weight="8.5"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                >
+                                <EditText
+                                    android:id="@+id/edit_text_doctor_phone_number"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_margin="8dp"
+                                    android:ems="10"
+                                    android:hint="Enter school doctor phone number ..."
+                                    android:inputType="phone"
+                                    android:lines="1"
+                                    android:maxLines="1"
+                                    android:minLines="1"
+                                    android:textAlignment="center" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <RelativeLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:layout_margin="2dp"
+                                android:layout_weight="1.5"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                                    android:id="@+id/fab_doctor_call"
+                                    android:layout_centerInParent="true"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="@dimen/standard_margin"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    app:fabSize="mini"
+                                    app:srcCompat="@drawable/ic_call_white_24dp" />
+
+                            </RelativeLayout>
+
+                        </LinearLayout>
+
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/text_input_layout_emergency_contact_name"
+                            app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:layout_marginTop="8dp">
+
+                            <EditText
+                                android:id="@+id/edit_text_emergency_contact_name"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                android:ems="10"
+                                android:hint="Enter emergency contact name ..."
+                                android:inputType="textPersonName"
+                                android:lines="1"
+                                android:maxLines="1"
+                                android:minLines="1"
+                                android:textAlignment="center" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="4dp"
+                            android:layout_marginTop="4dp"
+                            android:weightSum="10"
+                            android:baselineAligned="false">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/text_input_layout_emergency_contact_phone_number"
+                                app:errorTextAppearance="@style/MyAppTheme.TextInputLayout"
+                                android:layout_margin="2dp"
+                                android:layout_weight="8.5"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                >
+                                <EditText
+                                    android:id="@+id/edit_text_emergency_contact_phone_number"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_margin="8dp"
+                                    android:ems="10"
+                                    android:hint="Enter emergency contact phone number ..."
+                                    android:inputType="phone"
+                                    android:lines="1"
+                                    android:maxLines="1"
+                                    android:minLines="1"
+                                    android:textAlignment="center" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <RelativeLayout
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center"
+                                android:layout_margin="2dp"
+                                android:layout_weight="1.5"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                                    android:id="@+id/fab_emergency_contact_call"
+                                    android:layout_centerInParent="true"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginBottom="@dimen/standard_margin"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    app:fabSize="mini"
+                                    app:srcCompat="@drawable/ic_call_white_24dp" />
+
+                            </RelativeLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="96dp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_send"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
+        android:layout_marginBottom="@dimen/standard_margin"
+        android:layout_marginEnd="@dimen/standard_margin"
+        android:layout_marginRight="@dimen/standard_margin"
+        android:clickable="true"
+        android:focusable="true"
+        app:borderWidth="0dp"
+        app:fabSize="mini"
+        app:layout_behavior="in.thinktek.aayaa.tools.ScrollAwareFABBehavior"
+        app:srcCompat="@drawable/ic_send_white_24dp" />
+
+</RelativeLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

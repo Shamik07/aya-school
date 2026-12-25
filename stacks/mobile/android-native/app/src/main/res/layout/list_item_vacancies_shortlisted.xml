@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:layout_marginStart="12sp"
+    android:layout_marginLeft="12sp"
+    android:layout_marginEnd="12sp"
+    android:layout_marginRight="12sp"
+    android:layout_marginBottom="6sp"
+    android:layout_marginTop="6sp"
+    app:cardBackgroundColor="@color/ColorCardBackground"
+    app:cardCornerRadius="@dimen/card_radius"
+    app:cardElevation="@dimen/card_elevation">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="2sp"
+                android:layout_marginEnd="2sp"
+                android:layout_marginLeft="2sp"
+                android:layout_marginRight="2sp"
+                android:layout_marginStart="2sp"
+                android:layout_marginTop="2sp">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/circle_image_view_user_pic"
+                    android:layout_width="@dimen/list_item_profile_image_circle_big"
+                    android:layout_height="@dimen/list_item_profile_image_circle_big"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:src="@mipmap/ic_launcher" />
+
+                <ImageView
+                    android:id="@+id/image_view_favorite"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_alignBottom="@+id/circle_image_view_user_pic"
+                    android:layout_alignEnd="@+id/circle_image_view_user_pic"
+                    android:layout_alignRight="@+id/circle_image_view_user_pic"
+                    android:layout_margin="2sp"
+                    android:background="@drawable/ic_fav_yellow_24dp"
+                    android:contentDescription="TODO" />
+
+            </RelativeLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="6dp"
+                    android:layout_marginStart="6dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/text_view_user_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="marquee"
+                        android:singleLine="true"
+                        android:paddingBottom="2dp"
+                        android:paddingLeft="2dp"
+                        android:paddingRight="2dp"
+                        android:paddingTop="2dp"
+                        android:text="Teacher Name"
+                        android:textColor="@color/ColorPrimaryText"
+                        android:textSize="@dimen/list_item_heading_text_size"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/text_view_work_experience_vacancy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:paddingBottom="2dp"
+                        android:paddingLeft="2dp"
+                        android:paddingRight="2dp"
+                        android:paddingTop="2dp"
+                        android:text="2 years"
+                        android:textColor="@color/ColorPrimaryText"
+                        android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                    <TextView
+                        android:id="@+id/text_view_subject_experience_vacancy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:paddingBottom="2dp"
+                        android:paddingLeft="2dp"
+                        android:paddingRight="2dp"
+                        android:paddingTop="2dp"
+                        android:text="Subject - 2 years"
+                        android:textColor="@color/ColorPrimaryText"
+                        android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                    <TextView
+                        android:id="@+id/text_view_qualification_vacancy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:paddingBottom="2dp"
+                        android:paddingLeft="2dp"
+                        android:paddingRight="2dp"
+                        android:paddingTop="2dp"
+                        android:text="BE TECH"
+                        android:textColor="@color/ColorPrimaryText"
+                        android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                    <TextView
+                        android:id="@+id/text_view_currently_working_at_vacancy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:paddingBottom="2dp"
+                        android:paddingLeft="2dp"
+                        android:paddingRight="2dp"
+                        android:paddingTop="2dp"
+                        android:text="Bombay International School"
+                        android:textColor="@color/ColorPrimaryText"
+                        android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start"
+                        android:paddingBottom="2dp"
+                        android:paddingTop="2dp"
+                        android:gravity="start">
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:scaleX="0.7"
+                            android:scaleY="0.7"
+                            app:srcCompat="@drawable/ic_cake_grey_800_24dp" />
+
+                        <TextView
+                            android:id="@+id/text_view_date_of_birth_vacancy"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_marginLeft="4dp"
+                            android:layout_gravity="center"
+                            android:ellipsize="end"
+                            android:gravity="start"
+                            android:maxLines="1"
+                            android:text="3/01/2001"
+                            android:textColor="@color/ColorPrimaryText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start"
+                        android:paddingBottom="2dp"
+                        android:paddingTop="2dp"
+                        android:gravity="start">
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:scaleX="0.7"
+                            android:scaleY="0.7"
+                            app:srcCompat="@drawable/ic_query_builder_grey_800_24dp" />
+
+                        <TextView
+                            android:id="@+id/text_view_age_vacancy"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_marginLeft="4dp"
+                            android:layout_gravity="center"
+                            android:ellipsize="end"
+                            android:gravity="start"
+                            android:maxLines="1"
+                            android:text="22 years"
+                            android:textColor="@color/ColorPrimaryText"
+                            android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/text_view_bio_vacancy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="8"
+                        android:paddingBottom="2dp"
+                        android:paddingLeft="2dp"
+                        android:paddingRight="2dp"
+                        android:paddingTop="2dp"
+                        android:text="@string/lorem_ipsum_short"
+                        android:textColor="@color/ColorPrimaryText"
+                        android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start">
+
+                <ImageView
+                    android:id="@+id/image_view_applying_for_post"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="5dp"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
+                    android:paddingTop="5dp"
+                    android:scaleX="0.75"
+                    android:scaleY="0.75"
+                    app:srcCompat="@drawable/ic_work_grey_800_24dp" />
+
+                <TextView
+                    android:id="@+id/text_view_applying_for_post"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:layout_gravity="center"
+                    android:maxLines="1"
+                    android:paddingBottom="5dp"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
+                    android:paddingTop="5dp"
+                    android:text="Applying for - Post of science teacher"
+                    android:textAlignment="center"
+                    android:textColor="@color/ColorPrimaryText"
+                    android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/linear_layout_interview_count_down"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="2sp"
+                android:layout_marginEnd="2sp"
+                android:layout_marginLeft="2sp"
+                android:layout_marginRight="2sp"
+                android:layout_marginStart="2sp"
+                android:layout_marginTop="2sp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/text_view_starts_in"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginLeft="2dp"
+                    android:ellipsize="marquee"
+                    android:singleLine="true"
+                    android:text="Starts in : "
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/MainColorPrimary"
+                    android:textSize="@dimen/list_item_title_text_size"
+                    android:textStyle="bold" />
+
+                <cn.iwgang.countdownview.CountdownView
+                    android:id="@+id/count_down_view_starts_in_countdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:isHideTimeBackground="true"
+                    app:isConvertDaysToHours="false"
+                    app:isShowDay="true"
+                    app:isShowHour="true"
+                    app:isShowMinute="true"
+                    app:isShowSecond="true"
+                    app:isShowMillisecond="false"
+                    app:timeTextColor="#000000"
+                    app:timeTextSize="@dimen/list_item_heading_text_size"
+                    app:isTimeTextBold="true"
+                    app:suffixGravity="center"
+                    app:suffixTextColor="#000000"
+                    app:suffixTextSize="@dimen/list_item_sub_heading_text_size"
+                    app:suffixDay="d"
+                    app:suffixHour="hr"
+                    app:suffixMinute="min"
+                    app:suffixSecond="sec"/>
+
+            </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/linear_layout_bottom_buttons_vacancy"
+            android:weightSum="3"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/button_application_decline_vacancy"
+                android:layout_weight="1"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/ColorRed"
+                android:text="Decline"
+                android:textColor="@color/ColorText" />
+
+            <Button
+                android:id="@+id/button_application_interview_vacancy"
+                android:layout_weight="1"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/MainColorPrimary"
+                android:text="Interview"
+                android:textColor="@color/ColorText" />
+
+            <Button
+                android:id="@+id/button_application_approve_vacancy"
+                android:layout_weight="1"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/colorHighestMarks"
+                android:text="Approve"
+                android:textColor="@color/ColorText" />
+
+        </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>

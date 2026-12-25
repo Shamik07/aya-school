@@ -1,0 +1,21 @@
+# External Managed MySQL 8.4 override (AWS RDS, GCP Cloud SQL, Azure MySQL Flexible Server).
+# Usage:
+#   docker compose -f compose.yaml -f compose.external-db.yaml --env-file .env up -d
+# Required in .env:
+#   AYA_DB_HOST=<managed-db-hostname>
+#   AYA_DB_PORT=3306
+#   AYA_DB_NAME=aya_production
+#   AYA_DB_USER=<db-user>
+#   AYA_DB_PASS=<db-password>
+#   AYA_AUTH_SECRET=<32+ byte random secret>
+
+services:
+  mysql:
+    profiles:
+      - local-db
+
+  php:
+    depends_on: !reset {}
+    environment:
+      AYA_DB_HOST: ${AYA_DB_HOST:?set AYA_DB_HOST in .env for external MySQL}
+      AYA_DB_PORT: ${AYA_DB_PORT:-3306}

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_layout_notice"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ColorBackground"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:minHeight="72dp"
+        android:orientation="horizontal"
+        android:weightSum="4">
+
+        <RelativeLayout
+            android:id="@+id/relative_layout_circle_image_view_notice_user"
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="0.75"
+            android:visibility="visible">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/circle_image_view_notice_user_pic"
+                android:layout_width="@dimen/list_item_profile_image_circle_medium"
+                android:layout_height="@dimen/list_item_profile_image_circle_medium"
+                android:layout_centerHorizontal="true"
+                android:layout_centerVertical="true"
+                android:src="@mipmap/ic_launcher"
+                android:visibility="visible" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/relative_layout_outer_text_view_notice_user_abb"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+            android:layout_gravity="center"
+            android:layout_marginLeft="8dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="0.75"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <RelativeLayout
+                android:id="@+id/relative_layout_inner_text_view_notice_user_abb"
+                android:layout_width="@dimen/list_item_text_view_circle_medium_stroke"
+                android:layout_height="@dimen/list_item_text_view_circle_medium_stroke"
+                android:layout_gravity="center"
+                android:layout_marginLeft="6dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/circle_primary_dark_color_male_student"
+                android:gravity="center"
+                android:visibility="visible">
+
+                <TextView
+                    android:id="@+id/text_view_notice_user_abb"
+                    android:layout_width="@dimen/list_item_text_view_circle_medium"
+                    android:layout_height="@dimen/list_item_text_view_circle_medium"
+                    android:background="@drawable/circle_primary_color_male_student"
+                    android:gravity="center"
+                    android:text="ABC"
+                    android:textColor="@color/ColorText"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:visibility="visible" />
+            </RelativeLayout>
+        </RelativeLayout>
+
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="8dp"
+            android:layout_weight="2.5"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_view_notice_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:ellipsize="marquee"
+                android:maxLines="1"
+                android:text="Notice Title"
+                android:textAlignment="viewStart"
+                android:textColor="@color/MainColorPrimary"
+                android:textSize="@dimen/list_item_heading_text_size"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/text_view_notice_sent_to"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Sent to -"
+                android:textColor="@color/ColorSecondaryText"
+                android:textSize="@dimen/list_item_heading_text_size" />
+
+            <TextView
+                android:id="@+id/text_view_notice_description"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:ellipsize="end"
+                android:maxLines="3"
+                android:text="Description"
+                android:textColor="@color/ColorSecondaryText"
+                android:textSize="@dimen/list_item_sub_heading_text_size" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="4dp"
+            android:layout_marginRight="4dp"
+            android:layout_weight="0.75"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/text_view_notice_date"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="28th Nov 2016"
+                android:textSize="@dimen/list_item_time_stamp_text_size"
+                android:textAlignment="center"
+                android:textColor="@color/ColorSecondaryText" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_gravity="bottom"
+        android:background="@color/colorDivide" />
+</LinearLayout>

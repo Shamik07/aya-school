@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context="in.thinktek.aayaa.ui.activity.start.CouldNotReachServerErrorActivity">
+
+<ImageView
+    android:id="@+id/image_view_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_above="@+id/linear_layout_buttons"
+    android:scaleType="centerCrop"
+    android:src="@color/ColorErrorPageBackground" />
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_centerInParent="true"
+    android:layout_marginBottom="6dp"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <in.thinktek.aayaa.tools.SquareLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="32dp"
+            android:gravity="center"
+            android:layout_centerInParent="true">
+        <ImageView
+            android:id="@+id/image_view_gif"
+            android:layout_width="256dp"
+            android:layout_height="256dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/aayaa_notification_logo_white" />
+
+        </in.thinktek.aayaa.tools.SquareLayout>
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/text_view_error_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginBottom="16dp"
+        android:ellipsize="marquee"
+        android:maxLines="2"
+        android:text="@string/activity_server_error_500_title"
+        android:gravity="center_horizontal"
+        android:textColor="@color/ColorWhite"
+        android:textSize="@dimen/list_item_large_size"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/text_view_error_description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:ellipsize="marquee"
+        android:text="@string/activity_server_error_500_description"
+        android:gravity="center_horizontal"
+        android:textColor="@color/ColorWhite"
+        android:textSize="@dimen/list_item_main_title_text_size" />
+
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/linear_layout_buttons"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_alignParentBottom="true"
+    android:orientation="horizontal"
+    android:weightSum="2">
+
+    <Button
+        android:id="@+id/button_retry"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@color/GuestColorAccent"
+        android:text="Retry"
+        android:textColor="@color/ColorText" />
+
+    <Button
+        android:id="@+id/button_close"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@color/MainColorPrimary"
+        android:text="Close app"
+        android:textColor="@color/ColorText" />
+
+</LinearLayout>
+
+</RelativeLayout>

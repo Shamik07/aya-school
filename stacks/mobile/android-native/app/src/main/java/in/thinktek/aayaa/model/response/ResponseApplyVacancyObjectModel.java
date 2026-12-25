@@ -1,0 +1,35 @@
+package in.thinktek.aayaa.model.response;
+
+import com.google.gson.annotations.SerializedName;
+
+/**
+ * Created by shamik on 20-07-2016.
+ */
+
+public class ResponseApplyVacancyObjectModel {
+    @SerializedName("apply_vacancy")
+    private final ResponseApplyVacancyModel responseApplyVacancyModel;
+    @SerializedName("error_message")
+    private final String errorMessage;
+    @SerializedName("error")
+    private final boolean error;
+
+    public ResponseApplyVacancyObjectModel(ResponseApplyVacancyModel responseApplyVacancyModel,
+                                           String errorMessage, boolean error) {
+        this.responseApplyVacancyModel = responseApplyVacancyModel;
+        this.errorMessage = errorMessage;
+        this.error = error;
+    }
+
+    public ResponseApplyVacancyModel getResponseApplyVacancyModel() {
+        return responseApplyVacancyModel;
+    }
+
+    public String getErrorMessage() {
+        return errorMessage;
+    }
+
+    public boolean isError() {
+        return error;
+    }
+}
