@@ -17,19 +17,21 @@ final class SecretBox
 
     private readonly string $keyBytes;
 
-    public function __construct(string $rawSecret)
-    {
+    public function __construct(
+        string $rawSecret,
+        string $hkdfInfo = 'aya-tenant-storage-credentials-v1'
+    ) {
         $trimmed = trim($rawSecret);
         if (strlen($trimmed) < 16) {
             throw new RuntimeException('Storage encryption secret must be at least 16 bytes');
         }
-        $this->keyBytes = hash_hkdf('sha256', $trimmed, 32, 'aya-tenant-storage-credentials-v1');
+        $this->keyBytes = hash_hkdf('sha256', $trimmed, 32, $hkdfInfo);
     }
 
     /**
      * @return array{ciphertext: string, iv: string, tag: string}
      */
-    public function encrypt(string $plaintext): array
+    public function encrypt(string $plaintext, string $aad = ''): array
     {
         $iv = random_bytes(self::IV_LENGTH);
         $tag = '';
@@ -40,11 +42,11 @@ final class SecretBox
             OPENSSL_RAW_DATA,
             $iv,
             $tag,
-            '',
+            $aad,
             self::TAG_LENGTH
         );
         if (!is_string($rawCipher) || strlen($tag) !== self::TAG_LENGTH) {
-            throw new RuntimeException('Failed to encrypt storage credentials');
+            throw new RuntimeException('Failed to encrypt credentials');
         }
 
         return [
@@ -54,7 +56,7 @@ final class SecretBox
         ];
     }
 
-    public function decrypt(string $ciphertextB64, string $ivHex, string $tagHex): string
+    public function decrypt(string $ciphertextB64, string $ivHex, string $tagHex, string $aad = ''): string
     {
         $rawCipher = base64_decode($ciphertextB64, true);
         $iv = hex2bin($ivHex);
@@ -67,7 +69,7 @@ final class SecretBox
             || strlen($iv) !== self::IV_LENGTH
             || strlen($tag) !== self::TAG_LENGTH
         ) {
-            throw new RuntimeException('Corrupted encrypted storage credential envelope');
+            throw new RuntimeException('Corrupted encrypted credential envelope');
         }
 
         $plaintext = openssl_decrypt(
@@ -76,10 +78,11 @@ final class SecretBox
             $this->keyBytes,
             OPENSSL_RAW_DATA,
             $iv,
-            $tag
+            $tag,
+            $aad
         );
         if (!is_string($plaintext)) {
-            throw new RuntimeException('Failed to decrypt storage credentials (authentication tag mismatch)');
+            throw new RuntimeException('Failed to decrypt credentials (authentication tag mismatch)');
         }
 
         return $plaintext;

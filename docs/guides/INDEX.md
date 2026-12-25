@@ -17,7 +17,7 @@ Download clean, print-ready PDF editions styled in Aya's Chalk & Timber palette:
 
 ## Technical References
 
-- **API Contract (OpenAPI 3.1):** [`spec/openapi/aya-v1.yaml`](../../spec/openapi/aya-v1.yaml) (235 paths / 412 operations)
+- **API Contract (OpenAPI 3.1):** [`spec/openapi/aya-v1.yaml`](../../spec/openapi/aya-v1.yaml) (248 paths / 426 operations)
 - **Environment & Contract Rules:** [`spec/CONTRACT_AND_ENV.md`](../../spec/CONTRACT_AND_ENV.md)
 - **Stack Parity Matrix:** [`docs/project/MATRIX.md`](../project/MATRIX.md)
 - **Self-Hosting (Free Forever):** [`deploy/self-host/README.md`](../../deploy/self-host/README.md)

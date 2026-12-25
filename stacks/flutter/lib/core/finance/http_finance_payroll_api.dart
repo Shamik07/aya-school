@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../api/aya_api_client.dart';
 import 'finance_payroll_api.dart';
 import 'finance_payroll_models.dart';
@@ -693,5 +695,127 @@ final class HttpFinancePayrollApi implements FinancePayrollApi {
   @override
   Future<void> deleteAdminClientNote(int noteId) async {
     await _client.deleteJson('/api/v1/admin/client-notes/$noteId');
+  }
+
+  // ---------------------------------------------------------------------------
+  // BYO Bharatiya Payment Gateways, Signed /p/{token} Links & T+1 Settlements
+  // ---------------------------------------------------------------------------
+
+  @override
+  Future<List<PaymentGatewayProviderSpec>> listPaymentGatewayProviders() async {
+    final res = await _client.getJson('/api/v1/fees/gateway/providers');
+    final raw = res['providers'] as List<dynamic>? ?? const <dynamic>[];
+    return <PaymentGatewayProviderSpec>[
+      for (final item in raw)
+        if (item is Map<String, dynamic>)
+          PaymentGatewayProviderSpec.fromJson(item),
+    ];
+  }
+
+  @override
+  Future<SchoolPaymentGatewayConfig> getPaymentGatewayConfig() async {
+    final res = await _client.getJson('/api/v1/fees/gateway/config');
+    return SchoolPaymentGatewayConfig.fromJson(res);
+  }
+
+  @override
+  Future<SchoolPaymentGatewayConfig> updatePaymentGatewayConfig({
+    required String provider,
+    required String environment,
+    required bool isActive,
+    Map<String, String> credentials = const <String, String>{},
+  }) async {
+    final res = await _client.putJson('/api/v1/fees/gateway/config', {
+      'provider': provider.trim(),
+      'environment': environment.trim(),
+      'is_active': isActive,
+      'credentials': credentials,
+    });
+    return SchoolPaymentGatewayConfig.fromJson(res);
+  }
+
+  @override
+  Future<PaymentGatewayTestResult> testPaymentGatewayConfig() async {
+    final res = await _client.postJson(
+      '/api/v1/fees/gateway/test',
+      const <String, dynamic>{},
+    );
+    return PaymentGatewayTestResult.fromJson(res);
+  }
+
+  @override
+  Future<GatewayCheckoutSession> createFeeGatewayCheckout(
+    int feeStudentId, {
+    String? purpose,
+  }) async {
+    final res = await _client.postJson(
+      '/api/v1/fees/students/$feeStudentId/gateway-checkout',
+      <String, dynamic>{if (purpose != null) 'purpose': purpose},
+    );
+    return GatewayCheckoutSession.fromJson(res);
+  }
+
+  @override
+  Future<GatewayOrderStatus> syncGatewayOrderStatus(
+    String orderRef, {
+    bool forceSync = false,
+  }) async {
+    final res =
+        forceSync
+            ? await _client.postJson(
+              '/api/v1/fees/gateway/orders/$orderRef/sync',
+              const <String, dynamic>{},
+            )
+            : await _client.getJson('/api/v1/fees/gateway/orders/$orderRef');
+    return GatewayOrderStatus.fromJson(res);
+  }
+
+  @override
+  Future<List<GatewayOrderStatus>> listGatewayOrders({String? status}) async {
+    final res = await _client.getJson(
+      '/api/v1/fees/gateway/orders',
+      query: <String, String>{
+        if (status != null && status.trim().isNotEmpty) 'status': status.trim(),
+      },
+    );
+    final raw = res['orders'] as List<dynamic>? ?? const <dynamic>[];
+    return <GatewayOrderStatus>[
+      for (final item in raw)
+        if (item is Map<String, dynamic>) GatewayOrderStatus.fromJson(item),
+    ];
+  }
+
+  @override
+  Future<PublicFeePaymentLink> createPublicFeePaymentLink(
+    int feeStudentId,
+  ) async {
+    final res = await _client.postJson(
+      '/api/v1/fees/students/$feeStudentId/payment-link',
+      const <String, dynamic>{},
+    );
+    return PublicFeePaymentLink.fromJson(res);
+  }
+
+  @override
+  Future<Map<String, dynamic>> reconcileGatewaySettlements({
+    required String settlementUtr,
+    required List<Map<String, dynamic>> items,
+  }) async {
+    return _client.postJson('/api/v1/fees/gateway/settlements/reconcile', {
+      'settlement_utr': settlementUtr.trim(),
+      'items': items,
+    });
+  }
+
+  @override
+  Future<String> exportSettlementsTallyCsv({String? settlementUtr}) async {
+    final resp = await _client.getBytes(
+      '/api/v1/fees/gateway/settlements/export-tally',
+      query: <String, String>{
+        if (settlementUtr != null && settlementUtr.trim().isNotEmpty)
+          'settlement_utr': settlementUtr.trim(),
+      },
+    );
+    return utf8.decode(resp.bytes, allowMalformed: true);
   }
 }

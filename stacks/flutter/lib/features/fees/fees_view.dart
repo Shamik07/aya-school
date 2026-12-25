@@ -23,6 +23,7 @@ import '../dms/dms_inline_preview.dart';
 import '../dms/entity_document_vault.dart';
 import 'fees_sheets.dart';
 import 'fees_view_model.dart';
+import 'payment_gateway_widgets.dart';
 
 String _formatShortDate(String? raw) {
   if (raw == null || raw.trim().isEmpty) return '';
@@ -389,6 +390,13 @@ class _FeesViewState extends State<FeesView> {
               receiptCount == 1 ? '1 receipt' : '$receiptCount receipts',
           tone: AppStatusTone.positive,
         ),
+        if (model.canViewFinanceGovernance && model.feeSettings.mdrSavedInr > 0)
+          _FinanceKpiItem(
+            label: 'Gateway Fees Saved',
+            value: AppUpiCheckoutCard.formatInr(model.feeSettings.mdrSavedInr),
+            badgeLabel: 'Direct UPI ₹0',
+            tone: AppStatusTone.positive,
+          ),
         if (model.canViewFinanceGovernance)
           _FinanceKpiItem(
             label: 'Fee Plans',
@@ -698,6 +706,7 @@ class _StudentFeesDomainView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        PaymentReturnStatusBanner(model: model, onOpenReceipt: onOpenReceipt),
         if (tabs.length > 1) ...[
           AyaUnderlineTabs(
             horizontalPadding: 0,
@@ -727,6 +736,7 @@ class _StudentFeesDomainView extends StatelessWidget {
           StudentFeesTab.utrQueue => _UtrVerificationQueueTab(
             model: model,
             filePicker: filePicker,
+            fileDownloader: fileDownloader,
             onOpenReceipt: onOpenReceipt,
           ),
           StudentFeesTab.paidLedger => _PaidLedgerTab(
@@ -735,7 +745,10 @@ class _StudentFeesDomainView extends StatelessWidget {
           ),
           StudentFeesTab.feePlans => _FeePlansCrudTab(model: model),
           StudentFeesTab.yearlyFees => _YearlyClassFeesCrudTab(model: model),
-          StudentFeesTab.upiSettings => _UpiGstSettingsTab(model: model),
+          StudentFeesTab.upiSettings => _UpiGstSettingsTab(
+            model: model,
+            fileDownloader: fileDownloader,
+          ),
         },
       ],
     );
@@ -1026,91 +1039,103 @@ class _BillUpiCheckoutInspector extends StatelessWidget {
             intent == null &&
             (intentFailed || intentLoading))
           const SizedBox(height: 8),
-        AppUpiCheckoutCard(
-          payeeName: payee,
-          receiverUpiId: vpa,
-          gstin: gstin,
-          title: bill.feeTitle,
-          subtitle:
-              '${bill.studentName}'
-              '${formattedExpiry.isNotEmpty ? ' • Due $formattedExpiry' : ''}',
-          totalPayableLabel: AppUpiCheckoutCard.formatInr(payable),
-          status: bill.upiStatus,
-          lineItems: intent?.checkoutLineItems ?? bill.checkoutLineItems,
-          qrCodeWidget: qrWidget,
-          onLaunchUpiApp: launchCallback,
-          submittedUtr: bill.utrNumber,
-          rejectionReason: bill.reconciliationNote,
-          receiptNumber:
-              bill.receiptDocumentId != null
-                  ? '#${bill.receiptDocumentId}'
-                  : null,
-          isSubmittingUtr: model.isSaving,
-          onSubmitUtr:
-              (model.isExStudent || model.isPrincipal || model.isTrustee)
-                  ? null
-                  : (utr) async {
-                    final ok = await model.submitStudentUtr(
-                      bill.feeStudentId,
-                      utr,
-                    );
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          ok
-                              ? 'Payment ID $utr submitted for Accounts verification.'
-                              : (model.actionErrorMessage ??
-                                  'Could not submit payment ID.'),
+        OnlineGatewayCheckoutPanel(
+          model: model,
+          bill: bill,
+          directUpiChild: AppUpiCheckoutCard(
+            payeeName: payee,
+            receiverUpiId: vpa,
+            gstin: gstin,
+            title: bill.feeTitle,
+            subtitle:
+                '${bill.studentName}'
+                '${formattedExpiry.isNotEmpty ? ' • Due $formattedExpiry' : ''}',
+            totalPayableLabel: AppUpiCheckoutCard.formatInr(payable),
+            status: bill.upiStatus,
+            lineItems: intent?.checkoutLineItems ?? bill.checkoutLineItems,
+            qrCodeWidget: qrWidget,
+            onLaunchUpiApp: launchCallback,
+            submittedUtr: bill.utrNumber,
+            rejectionReason: bill.reconciliationNote,
+            receiptNumber:
+                bill.receiptDocumentId != null
+                    ? '#${bill.receiptDocumentId}'
+                    : null,
+            isSubmittingUtr: model.isSaving,
+            onSubmitUtr:
+                (model.isExStudent || model.isPrincipal || model.isTrustee)
+                    ? null
+                    : (utr) async {
+                      final ok = await model.submitStudentUtr(
+                        bill.feeStudentId,
+                        utr,
+                      );
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            ok
+                                ? 'Payment ID $utr submitted for Accounts verification.'
+                                : (model.actionErrorMessage ??
+                                    'Could not submit payment ID.'),
+                          ),
                         ),
-                      ),
-                    );
-                  },
-          showAdminReconcileActions: model.canReconcileFees,
-          isReconciling: model.isSaving,
-          onAdminApprove: () async {
-            final confirmed = await _confirmFinanceAction(
-              context: context,
-              title: 'Approve payment?',
-              message:
-                  'Verify payment ID ${bill.utrNumber ?? 'N/A'} from ${bill.studentName} for ${AppUpiCheckoutCard.formatInr(payable)} and issue an official PDF receipt?',
-              confirmLabel: 'Approve & Issue Receipt',
-            );
-            if (!confirmed || !context.mounted) return;
-            final settled = await model.reconcileStudentUtr(
-              bill.feeStudentId,
-              approve: true,
-            );
-            if (!context.mounted || settled == null) return;
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Payment verified & official PDF receipt archived.',
+                      );
+                    },
+            showAdminReconcileActions: model.canReconcileFees,
+            isReconciling: model.isSaving,
+            onAdminApprove: () async {
+              final confirmed = await _confirmFinanceAction(
+                context: context,
+                title: 'Approve payment?',
+                message:
+                    'Verify payment ID ${bill.utrNumber ?? 'N/A'} from ${bill.studentName} for ${AppUpiCheckoutCard.formatInr(payable)} and issue an official PDF receipt?',
+                confirmLabel: 'Approve & Issue Receipt',
+              );
+              if (!confirmed || !context.mounted) return;
+              final settled = await model.reconcileStudentUtr(
+                bill.feeStudentId,
+                approve: true,
+              );
+              if (!context.mounted || settled == null) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'Payment verified & official PDF receipt archived.',
+                  ),
                 ),
-              ),
-            );
-          },
-          onAdminReject:
-              () => unawaited(
-                showRejectUtrSheet(context: context, model: model, bill: bill),
-              ),
-          onViewReceipt:
-              bill.receiptDocumentId == null
-                  ? null
-                  : () => unawaited(onOpenReceipt(bill.receiptDocumentId)),
+              );
+            },
+            onAdminReject:
+                () => unawaited(
+                  showRejectUtrSheet(
+                    context: context,
+                    model: model,
+                    bill: bill,
+                  ),
+                ),
+            onViewReceipt:
+                bill.receiptDocumentId == null
+                    ? null
+                    : () => unawaited(onOpenReceipt(bill.receiptDocumentId)),
+          ),
         ),
-        if (!bill.isPaid && model.isPrincipal) ...[
+        if (!bill.isPaid && (model.isPrincipal || model.canReconcileFees)) ...[
           const SizedBox(height: 12),
           Align(
             alignment: Alignment.centerRight,
             child: OutlinedButton.icon(
               key: ValueKey<String>('remind_parent_btn_${bill.feeStudentId}'),
-              onPressed: () {
+              onPressed: () async {
+                final signed = await model.createSignedPaymentLink(
+                  bill.feeStudentId,
+                );
                 final text =
+                    signed?.whatsappText ??
                     'Gentle reminder from Aya: ${bill.feeTitle} '
-                    '(${AyaLabels.formatIndianCurrency(payable)}) is awaiting payment'
-                    '${formattedExpiry.isNotEmpty ? ' (due $formattedExpiry)' : ''}. '
-                    'Please view details in the Aya app.';
+                        '(${AyaLabels.formatIndianCurrency(payable)}) is awaiting payment'
+                        '${formattedExpiry.isNotEmpty ? ' (due $formattedExpiry)' : ''}. '
+                        'Please view details in the Aya app.';
                 final uri = Uri.https('wa.me', '/', {'text': text});
                 unawaited(
                   launchUrl(
@@ -1179,11 +1204,13 @@ class _UtrVerificationQueueTab extends StatelessWidget {
   const _UtrVerificationQueueTab({
     required this.model,
     required this.filePicker,
+    required this.fileDownloader,
     required this.onOpenReceipt,
   });
 
   final FeesViewModel model;
   final FilePickerAdapter filePicker;
+  final FileDownloadAdapter fileDownloader;
   final Future<void> Function(int? documentId) onOpenReceipt;
 
   @override
@@ -1262,6 +1289,10 @@ class _UtrVerificationQueueTab extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
+        GatewayAccountsAlertAndSettlementCard(
+          model: model,
+          fileDownloader: fileDownloader,
+        ),
         if (queue.isEmpty)
           const AppEmptyState(
             title: 'All payments reviewed',
@@ -1643,9 +1674,10 @@ class _YearlyClassFeesCrudTab extends StatelessWidget {
 }
 
 class _UpiGstSettingsTab extends StatefulWidget {
-  const _UpiGstSettingsTab({required this.model});
+  const _UpiGstSettingsTab({required this.model, required this.fileDownloader});
 
   final FeesViewModel model;
+  final FileDownloadAdapter fileDownloader;
 
   @override
   State<_UpiGstSettingsTab> createState() => _UpiGstSettingsTabState();
@@ -1719,152 +1751,166 @@ class _UpiGstSettingsTabState extends State<_UpiGstSettingsTab> {
   @override
   Widget build(BuildContext context) {
     final readOnly = !widget.model.canReconcileFees;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const AppSectionHeader(title: 'Direct School UPI & GST Settings'),
-              const SizedBox(height: 16),
-              AppTextField(
-                label: 'School UPI ID',
-                controller: _vpaCtrl,
-                enabled: !readOnly,
-                validator:
-                    (v) =>
-                        (v == null || !v.contains('@'))
-                            ? 'Enter valid UPI ID (e.g. ayacampus@sbi)'
-                            : null,
-              ),
-              const SizedBox(height: 12),
-              AppTextField(
-                label: 'Legal Merchant / Trust Payee Name',
-                controller: _merchantCtrl,
-                enabled: !readOnly,
-                validator:
-                    (v) =>
-                        (v == null || v.trim().isEmpty)
-                            ? 'Merchant name is required'
-                            : null,
-              ),
-              const SizedBox(height: 12),
-              AppTextField(
-                label: 'School / Trust GSTIN (optional)',
-                controller: _gstinCtrl,
-                enabled: !readOnly,
-              ),
-              const SizedBox(height: 12),
-              Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: AppTextField(
-                      label: 'Default Tax Title',
-                      controller: _taxTitleCtrl,
-                      enabled: !readOnly,
-                    ),
+                  const AppSectionHeader(
+                    title: 'Direct School UPI & GST Settings',
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: AppTextField(
-                      label: 'Default Tax Rate (%)',
-                      controller: _taxRateCtrl,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                      enabled: !readOnly,
-                      validator: (v) {
-                        final parsed = double.tryParse(v?.trim() ?? '');
-                        if (parsed == null ||
-                            !parsed.isFinite ||
-                            parsed < 0 ||
-                            parsed > 100) {
-                          return 'Enter 0 to 100';
-                        }
-                        return null;
-                      },
-                    ),
+                  const SizedBox(height: 16),
+                  AppTextField(
+                    label: 'School UPI ID',
+                    controller: _vpaCtrl,
+                    enabled: !readOnly,
+                    validator:
+                        (v) =>
+                            (v == null || !v.contains('@'))
+                                ? 'Enter valid UPI ID (e.g. ayacampus@sbi)'
+                                : null,
                   ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: AppTextField(
-                      label: 'Late-Fee Grace Days',
-                      controller: _graceCtrl,
-                      keyboardType: TextInputType.number,
-                      enabled: !readOnly,
-                      validator: (v) {
-                        final parsed = int.tryParse(v?.trim() ?? '');
-                        if (parsed == null || parsed < 0 || parsed > 365) {
-                          return 'Enter 0 to 365';
-                        }
-                        return null;
-                      },
-                    ),
+                  const SizedBox(height: 12),
+                  AppTextField(
+                    label: 'Legal Merchant / Trust Payee Name',
+                    controller: _merchantCtrl,
+                    enabled: !readOnly,
+                    validator:
+                        (v) =>
+                            (v == null || v.trim().isEmpty)
+                                ? 'Merchant name is required'
+                                : null,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: AppTextField(
-                      label: 'Flat Late Fee (INR)',
-                      controller: _lateFeeCtrl,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                      enabled: !readOnly,
-                      validator: (v) {
-                        final parsed = double.tryParse(v?.trim() ?? '');
-                        if (parsed == null || !parsed.isFinite || parsed < 0) {
-                          return 'Enter 0 or more';
-                        }
-                        return null;
-                      },
-                    ),
+                  const SizedBox(height: 12),
+                  AppTextField(
+                    label: 'School / Trust GSTIN (optional)',
+                    controller: _gstinCtrl,
+                    enabled: !readOnly,
                   ),
-                ],
-              ),
-              if (!readOnly) ...[
-                const SizedBox(height: 16),
-                AppButton(
-                  key: const ValueKey<String>('save_upi_settings_btn'),
-                  label: 'Save UPI & GST Settings',
-                  icon: Icons.save_outlined,
-                  isBusy: widget.model.isSaving,
-                  onPressed: () async {
-                    if (!_formKey.currentState!.validate()) return;
-                    final ok = await widget.model.saveUpiAndGstSettings(
-                      receiverUpiId: _vpaCtrl.text,
-                      merchantName: _merchantCtrl.text,
-                      gstin: _gstinCtrl.text,
-                      defaultTaxRate:
-                          double.tryParse(_taxRateCtrl.text.trim()) ?? 0,
-                      defaultTaxTitle: _taxTitleCtrl.text,
-                      lateFeeGraceDays:
-                          int.tryParse(_graceCtrl.text.trim()) ?? 7,
-                      lateFeeFlatAmount:
-                          double.tryParse(_lateFeeCtrl.text.trim()) ?? 0,
-                    );
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          ok
-                              ? 'School UPI & GST settings updated.'
-                              : 'Could not save settings.',
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppTextField(
+                          label: 'Default Tax Title',
+                          controller: _taxTitleCtrl,
+                          enabled: !readOnly,
                         ),
                       ),
-                    );
-                  },
-                ),
-              ],
-            ],
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: AppTextField(
+                          label: 'Default Tax Rate (%)',
+                          controller: _taxRateCtrl,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          enabled: !readOnly,
+                          validator: (v) {
+                            final parsed = double.tryParse(v?.trim() ?? '');
+                            if (parsed == null ||
+                                !parsed.isFinite ||
+                                parsed < 0 ||
+                                parsed > 100) {
+                              return 'Enter 0 to 100';
+                            }
+                            return null;
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppTextField(
+                          label: 'Late-Fee Grace Days',
+                          controller: _graceCtrl,
+                          keyboardType: TextInputType.number,
+                          enabled: !readOnly,
+                          validator: (v) {
+                            final parsed = int.tryParse(v?.trim() ?? '');
+                            if (parsed == null || parsed < 0 || parsed > 365) {
+                              return 'Enter 0 to 365';
+                            }
+                            return null;
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: AppTextField(
+                          label: 'Flat Late Fee (INR)',
+                          controller: _lateFeeCtrl,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          enabled: !readOnly,
+                          validator: (v) {
+                            final parsed = double.tryParse(v?.trim() ?? '');
+                            if (parsed == null ||
+                                !parsed.isFinite ||
+                                parsed < 0) {
+                              return 'Enter 0 or more';
+                            }
+                            return null;
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (!readOnly) ...[
+                    const SizedBox(height: 16),
+                    AppButton(
+                      key: const ValueKey<String>('save_upi_settings_btn'),
+                      label: 'Save UPI & GST Settings',
+                      icon: Icons.save_outlined,
+                      isBusy: widget.model.isSaving,
+                      onPressed: () async {
+                        if (!_formKey.currentState!.validate()) return;
+                        final ok = await widget.model.saveUpiAndGstSettings(
+                          receiverUpiId: _vpaCtrl.text,
+                          merchantName: _merchantCtrl.text,
+                          gstin: _gstinCtrl.text,
+                          defaultTaxRate:
+                              double.tryParse(_taxRateCtrl.text.trim()) ?? 0,
+                          defaultTaxTitle: _taxTitleCtrl.text,
+                          lateFeeGraceDays:
+                              int.tryParse(_graceCtrl.text.trim()) ?? 7,
+                          lateFeeFlatAmount:
+                              double.tryParse(_lateFeeCtrl.text.trim()) ?? 0,
+                        );
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              ok
+                                  ? 'School UPI & GST settings updated.'
+                                  : 'Could not save settings.',
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ),
         ),
-      ),
+        const SizedBox(height: 16),
+        PaymentGatewaySettingsCard(
+          model: widget.model,
+          fileDownloader: widget.fileDownloader,
+        ),
+      ],
     );
   }
 }

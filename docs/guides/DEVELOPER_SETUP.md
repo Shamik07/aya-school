@@ -92,9 +92,9 @@ Reference-port checks (when working on those stacks): `make check-rust`, `make c
 ## 5. How the Monorepo Fits Together
 
 ```text
-spec/openapi/aya-v1.yaml      # Single source of truth (235 paths / 412 operations)
-stacks/db/mysql/              # MySQL 8.4 LTS (386 tables, migrations 001..013, synthetic seeds)
-stacks/backend/php/           # PHP 8.4-FPM + Slim 4 (424 routes across 19 controllers)
+spec/openapi/aya-v1.yaml      # Single source of truth (248 paths / 426 operations)
+stacks/db/mysql/              # MySQL 8.4 LTS (389 tables, migrations 001..014, synthetic seeds)
+stacks/backend/php/           # PHP 8.4-FPM + Slim 4 (443 routes across 20 controllers)
 stacks/flutter/               # Live Web + FOSS Android/iOS app (+ packages/aya_ui)
 site/                         # Public landing page (aya.shamik.app, React 19 + Vite 8 + Tailwind v4)
 deploy/self-host/             # Free-forever Docker Compose stack for schools
@@ -105,7 +105,7 @@ docs/guides/                  # Public onboarding, role, DB & developer guides (
 
 ## 6. Common Contributor Workflows
 
-- **Adding a database change:** Add an idempotent `014_<name>.sql` migration in `stacks/db/mysql/migrations/`. Use `DECIMAL(15,2)` for money and lead multi-tenant indexes with `school_id`. See [`stacks/db/mysql/README.md`](../../stacks/db/mysql/README.md).
+- **Adding a database change:** Add an idempotent `015_<name>.sql` migration in `stacks/db/mysql/migrations/`. Use `DECIMAL(15,2)` for money and lead multi-tenant indexes with `school_id`. See [`stacks/db/mysql/README.md`](../../stacks/db/mysql/README.md).
 - **Adding or changing an API route:** Update `spec/openapi/aya-v1.yaml` first, implement the route in `stacks/backend/php/src/AppBootstrap.php` + its controller/service, verify tenant scoping (`school_id`), and run `make check-contracts && make check-php`.
 - **Changing UI screens:** Follow [`DESIGN.md`](../../DESIGN.md) (one screen, one objective, one intent; 8px grid; WCAG AA contrast; fixed status ramp separated from role accents). Run `make check-flutter`.
 - **Before opening a PR:**

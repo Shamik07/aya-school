@@ -3590,6 +3590,202 @@ paths:
         "503":
           $ref: "#/components/responses/ServiceUnavailable"
 
+  /api/v1/fees/gateway/providers:
+    get:
+      tags: [Fees]
+      operationId: listPaymentGatewayProviders
+      summary: List supported Bharatiya BYO payment gateway providers and dynamic credential field metadata
+      responses:
+        "200":
+          description: Provider catalog returned
+
+  /api/v1/fees/gateway/config:
+    get:
+      tags: [Fees]
+      operationId: getPaymentGatewayConfig
+      summary: Get active per-school BYO payment gateway configuration with masked credentials
+      responses:
+        "200":
+          description: Gateway configuration returned
+    put:
+      tags: [Fees]
+      operationId: updatePaymentGatewayConfig
+      summary: Save or rotate per-school encrypted BYO payment gateway credentials (School Admin only)
+      responses:
+        "200":
+          description: Gateway configuration updated
+
+  /api/v1/fees/gateway/test:
+    post:
+      tags: [Fees]
+      operationId: testPaymentGatewayConfig
+      summary: Test active BYO payment gateway credentials (rate-limited 5/min/school)
+      responses:
+        "200":
+          description: Connection check completed
+
+  /api/v1/fees/students/{fee_student_id}/gateway-checkout:
+    post:
+      tags: [Fees]
+      operationId: createFeeGatewayCheckout
+      summary: Create or reuse a hosted BYO payment gateway checkout session for a student fee bill
+      parameters:
+        - name: fee_student_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "201":
+          description: Hosted checkout session created
+
+  /api/v1/fees/students/{fee_student_id}/payment-link:
+    post:
+      tags: [Fees]
+      operationId: createPublicFeePaymentLink
+      summary: Mint a signed 7-day zero-login /p/{token} WhatsApp parent checkout link
+      parameters:
+        - name: fee_student_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "201":
+          description: Signed payment link created
+
+  /api/v1/fees/gateway/orders:
+    get:
+      tags: [Fees]
+      operationId: listPaymentGatewayOrders
+      summary: List school payment gateway orders including manual review and duplicate-payment refund alerts
+      responses:
+        "200":
+          description: Gateway orders returned
+
+  /api/v1/fees/gateway/orders/{order_ref}:
+    get:
+      tags: [Fees]
+      operationId: getPaymentGatewayOrderStatus
+      summary: Fetch and S2S-sync payment gateway order status (5s atomic cooldown)
+      parameters:
+        - name: order_ref
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Order status returned
+
+  /api/v1/fees/gateway/orders/{order_ref}/sync:
+    post:
+      tags: [Fees]
+      operationId: syncPaymentGatewayOrderStatus
+      summary: Force server-to-server payment gateway order status sync
+      parameters:
+        - name: order_ref
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Order status synced
+
+  /api/v1/fees/gateway/settlements/reconcile:
+    post:
+      tags: [Fees]
+      operationId: reconcilePaymentGatewaySettlements
+      summary: Match T+1/T+2 lump-sum gateway settlement bank UTR against paid student fee orders
+      responses:
+        "200":
+          description: Settlement batch reconciled
+
+  /api/v1/fees/gateway/settlements/export-tally:
+    get:
+      tags: [Fees]
+      operationId: exportPaymentGatewaySettlementsTallyCsv
+      summary: Export Tally/CA CSV mapping lump-sum settlement UTRs to student receipts, MDR, and GST
+      responses:
+        "200":
+          description: Tally/CA CSV stream
+
+  /api/v1/webhooks/payments/{provider}/{school_id}/{environment}:
+    post:
+      tags: [Fees]
+      operationId: handleProviderPaymentWebhook
+      summary: Provider, school, and environment scoped payment gateway webhook
+      security: []
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: school_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: environment
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [sandbox, production]
+      responses:
+        "200":
+          description: Webhook verified and processed
+
+  /api/v1/payments/return/{provider}/{school_id}/{environment}/{order_ref}:
+    get:
+      tags: [Fees]
+      operationId: handlePaymentGatewayReturn
+      summary: Browser return URL verifying status via S2S API and redirecting to /app/#/fees
+      security: []
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: school_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: environment
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [sandbox, production]
+        - name: order_ref
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "303":
+          description: Redirects back to Flutter Fees screen with payment_status and order_ref
+
+  /api/v1/p/{token}:
+    get:
+      tags: [Fees]
+      operationId: renderPublicFeePaymentPage
+      summary: Signed zero-login parent checkout page (Direct School UPI + BYO Gateway)
+      security: []
+      parameters:
+        - name: token
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Branded zero-login HTML checkout page
+
   /api/v1/finances/cashflow:
     get:
       tags: [Fees]

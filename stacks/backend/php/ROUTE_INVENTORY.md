@@ -1,21 +1,22 @@
 # Aya PHP Backend Route Inventory (`stacks/backend/php/`)
 
-> **Live Status (Updated 2026-12-25):** Slim 4 (`src/AppBootstrap.php`) now registers **424 route handlers across 19 controllers** implementing [`spec/openapi/aya-v1.yaml`](../../../spec/openapi/aya-v1.yaml) (`235` paths / `412` operations). Zero legacy `app/api/features/*.php` or `app/api/register.php` routes are loaded or reachable directly.
+> **Live Status (Updated 2026-12-25):** Slim 4 (`src/AppBootstrap.php`) now registers **443 route handlers across 20 controllers** implementing [`spec/openapi/aya-v1.yaml`](../../../spec/openapi/aya-v1.yaml) (`248` paths / `426` operations). Zero legacy `app/api/features/*.php` or `app/api/register.php` routes are loaded or reachable directly.
 
 ## Current Active Surface (`src/AppBootstrap.php`)
 
-- **OpenAPI 3.1 Contract:** `235` paths / `412` operations (`GET: 120`, `POST: 134`, `PATCH: 83`, `DELETE: 70`, `PUT: 5`).
-- **Registered Slim 4 Handlers:** `424` route registrations in `src/AppBootstrap.php` (`GET: 125`, `POST: 140`, `PATCH: 84`, `DELETE: 70`, `PUT: 5` — includes public auth/health/verify/webhook/guest-school endpoints plus `/api/v1/*` authenticated tenant routes).
+- **OpenAPI 3.1 Contract:** `248` paths / `426` operations (`GET: 127`, `POST: 140`, `PATCH: 83`, `DELETE: 70`, `PUT: 6`).
+- **Registered Slim 4 Handlers:** `443` route registrations in `src/AppBootstrap.php` (`GET: 132`, `POST: 148`, `PATCH: 85`, `DELETE: 70`, `PUT: 6`, `MAP: 2` — includes public auth/health/verify/webhook/guest-school/`/p/{token}` endpoints plus `/api/v1/*` authenticated tenant routes).
 - **BYO Storage & NGO Profile Endpoints (`013`):** `GET/PUT /api/v1/dms/storage/config`, `POST /api/v1/dms/storage/test`, `POST /api/v1/dms/storage/verify-integrity`, `POST /api/v1/dms/org-profile/seed-ngo-starter`.
+- **BYO Payment Gateway Endpoints (`014`, `PaymentGatewayController`):** `GET /api/v1/fees/gateway/providers`, `GET/PUT/PATCH /api/v1/fees/gateway/config`, `POST /api/v1/fees/gateway/test`, `GET /api/v1/fees/gateway/orders`, `GET /api/v1/fees/gateway/orders/{order_ref}`, `POST /api/v1/fees/gateway/orders/{order_ref}/sync`, `POST /api/v1/fees/gateway/settlements/reconcile`, `GET /api/v1/fees/gateway/settlements/export-tally`, `POST /api/v1/fees/students/{fee_student_id}/gateway-checkout`, `POST /api/v1/fees/students/{fee_student_id}/payment-link`, public `/api/v1/p/{token}` & `/p/{token}` checkout, redirect, return, and per-provider webhooks.
 - **Deny-by-Default Posture:** Any unregistered `/api/*` request returns `404` (`not_found`) with the standard JSON error envelope.
-- **Active Controllers (`19` files in `src/Controller/`):**
-  `AttendanceController`, `AuthController`, `CampusErpController`, `ClassesController`, `ContextController`, `DashboardController`, `DmsController`, `EvaluationController`, `FinanceExamController`, `HealthController`, `LearningController`, `MastersController`, `NoticeController`, `OpsController`, `ProfileController`, `SettingsController`, `Stage3Controller`, `Stage4Controller`, `TimetableController`.
+- **Active Controllers (`20` files in `src/Controller/`):**
+  `AttendanceController`, `AuthController`, `CampusErpController`, `ClassesController`, `ContextController`, `DashboardController`, `DmsController`, `EvaluationController`, `FinanceExamController`, `HealthController`, `LearningController`, `MastersController`, `NoticeController`, `OpsController`, `PaymentGatewayController`, `ProfileController`, `SettingsController`, `Stage3Controller`, `Stage4Controller`, `TimetableController`.
 
 ---
 
 ## Historical Wave 1 Baseline Audit (Commit `91ed6c5`, Pre-Stage 1–4 Expansion)
 
-> *The tables below preserve the original Wave 1 baseline audit of the legacy Slim 3 codebase (`67` modules / `788` routes) reconciled against [`docs/audit/MODULE_MIGRATION_PLAN.md`](../../docs/audit/MODULE_MIGRATION_PLAN.md). At Wave 1 start, only the initial 12 core slice routes were migrated; Stages 1–4 and BYO Storage subsequently expanded the Slim 4 `/api/v1/*` surface to the current 424 handlers listed above.*
+> *The tables below preserve the original Wave 1 baseline audit of the legacy Slim 3 codebase (`67` modules / `788` routes) reconciled against [`docs/audit/MODULE_MIGRATION_PLAN.md`](../../docs/audit/MODULE_MIGRATION_PLAN.md). At Wave 1 start, only the initial 12 core slice routes were migrated; Stages 1–4, BYO Storage, and BYO Payment Gateways subsequently expanded the Slim 4 `/api/v1/*` surface to the current 443 handlers listed above.*
 
 - **Legacy Surface Audited:** **67 modules / 788 routes** in `MODULE_MIGRATION_PLAN.md` (`temporary/books.php` + `temporary/hello.php` = 2 routes were already deleted in baseline commit `91ed6c5`, leaving **65 files / 786 legacy route definitions** at branch start).
 - **Legacy Security Cleanup:** Removed unauthenticated `fileUpload.php`, `tasks.php`, `updateToken.php`, `register.php` test-token endpoints (`generateTestApiToken`, `verifyTestApiToken`), debug `/hello/{name}`, `temporary/*`, and `gzcompress()`/`gzencode()` payload modes. All modern endpoints use Slim 4 PSR-7 controllers, prepared statements, and `aya_sessions`.

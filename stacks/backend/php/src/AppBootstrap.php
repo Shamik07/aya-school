@@ -19,6 +19,7 @@ use Aya\Controller\LearningController;
 use Aya\Controller\MastersController;
 use Aya\Controller\NoticeController;
 use Aya\Controller\OpsController;
+use Aya\Controller\PaymentGatewayController;
 use Aya\Controller\ProfileController;
 use Aya\Controller\SettingsController;
 use Aya\Controller\Stage3Controller;
@@ -45,6 +46,7 @@ use Aya\Service\LearningService;
 use Aya\Service\MastersService;
 use Aya\Service\NoticeService;
 use Aya\Service\OpsService;
+use Aya\Service\PaymentGatewayService;
 use Aya\Service\ProfileService;
 use Aya\Service\SettingsService;
 use Aya\Service\Stage3FinancePayrollService;
@@ -156,6 +158,21 @@ final class AppBootstrap
         };
         $app->post('/api/v1/webhooks/payments', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $stage3Controller()->paymentWebhook($req, $res));
 
+        // BYO Bharatiya Payment Gateways (9 providers), single-use redirect bridge & signed zero-login /p/{token} page
+        $paymentGatewayController = static function () use ($dbProvider, $config): PaymentGatewayController {
+            $db = $dbProvider->pdo();
+            $auth = new AuthContextService($db, $config);
+            $finance = new Stage3FinancePayrollService($db, $auth, StorageFactory::create($config), $config);
+            return new PaymentGatewayController(new PaymentGatewayService($db, $config, $finance));
+        };
+        $app->post('/api/v1/webhooks/payments/{provider}/{school_id}/{environment}', fn (ServerRequestInterface $req, ResponseInterface $res, array $args): ResponseInterface => $paymentGatewayController()->providerWebhook($req, $res, $args));
+        $app->map(['GET', 'POST'], '/api/v1/payments/return/{provider}/{school_id}/{environment}/{order_ref}', fn (ServerRequestInterface $req, ResponseInterface $res, array $args): ResponseInterface => $paymentGatewayController()->paymentReturn($req, $res, $args));
+        $app->map(['GET', 'HEAD'], '/api/v1/payments/checkout-redirect/{redirect_token}', fn (ServerRequestInterface $req, ResponseInterface $res, array $args): ResponseInterface => $paymentGatewayController()->checkoutRedirect($req, $res, $args));
+        $app->get('/api/v1/p/{token}', fn (ServerRequestInterface $req, ResponseInterface $res, array $args): ResponseInterface => $paymentGatewayController()->publicPaymentPage($req, $res, $args));
+        $app->post('/api/v1/p/{token}/checkout', fn (ServerRequestInterface $req, ResponseInterface $res, array $args): ResponseInterface => $paymentGatewayController()->startPublicPaymentCheckout($req, $res, $args));
+        $app->get('/p/{token}', fn (ServerRequestInterface $req, ResponseInterface $res, array $args): ResponseInterface => $paymentGatewayController()->publicPaymentPage($req, $res, $args));
+        $app->post('/p/{token}/checkout', fn (ServerRequestInterface $req, ResponseInterface $res, array $args): ResponseInterface => $paymentGatewayController()->startPublicPaymentCheckout($req, $res, $args));
+
         $stage4Controller = static function () use ($dbProvider, $config): Stage4Controller {
             $db = $dbProvider->pdo();
             $auth = new AuthContextService($db, $config);
@@ -197,7 +214,7 @@ final class AppBootstrap
             }
         };
 
-        $app->group('/api/v1', function (RouteCollectorProxy $group) use ($dbProvider, $config, $dmsController, $profileController, $stage3Controller, $stage4Controller): void {
+        $app->group('/api/v1', function (RouteCollectorProxy $group) use ($dbProvider, $config, $dmsController, $profileController, $stage3Controller, $stage4Controller, $paymentGatewayController): void {
             $erpController = static function () use ($dbProvider, $config): CampusErpController {
                 $db = $dbProvider->pdo();
                 $auth = new AuthContextService($db, $config);
@@ -459,6 +476,20 @@ final class AppBootstrap
             $group->get('/fees/settings', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $stage3Controller()->getFeeSettings($req, $res));
             $group->patch('/fees/settings', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $stage3Controller()->updateFeeSettings($req, $res));
             $group->put('/fees/settings', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $stage3Controller()->updateFeeSettings($req, $res));
+
+            // BYO Bharatiya Payment Gateway Config, Orders, Sync, Zero-Login WhatsApp Links & T+1 Settlement Reconciliation
+            $group->get('/fees/gateway/providers', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $paymentGatewayController()->listProviders($req, $res));
+            $group->get('/fees/gateway/config', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $paymentGatewayController()->getConfig($req, $res));
+            $group->put('/fees/gateway/config', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $paymentGatewayController()->updateConfig($req, $res));
+            $group->patch('/fees/gateway/config', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $paymentGatewayController()->updateConfig($req, $res));
+            $group->post('/fees/gateway/test', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $paymentGatewayController()->testConfig($req, $res));
+            $group->get('/fees/gateway/orders', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $paymentGatewayController()->listOrders($req, $res));
+            $group->get('/fees/gateway/orders/{order_ref}', fn (ServerRequestInterface $req, ResponseInterface $res, array $args): ResponseInterface => $paymentGatewayController()->getOrderStatus($req, $res, $args));
+            $group->post('/fees/gateway/orders/{order_ref}/sync', fn (ServerRequestInterface $req, ResponseInterface $res, array $args): ResponseInterface => $paymentGatewayController()->syncOrderStatus($req, $res, $args));
+            $group->post('/fees/gateway/settlements/reconcile', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $paymentGatewayController()->reconcileSettlements($req, $res));
+            $group->get('/fees/gateway/settlements/export-tally', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $paymentGatewayController()->exportSettlementsTallyCsv($req, $res));
+            $group->post('/fees/students/{fee_student_id}/gateway-checkout', fn (ServerRequestInterface $req, ResponseInterface $res, array $args): ResponseInterface => $paymentGatewayController()->createFeeCheckout($req, $res, $args));
+            $group->post('/fees/students/{fee_student_id}/payment-link', fn (ServerRequestInterface $req, ResponseInterface $res, array $args): ResponseInterface => $paymentGatewayController()->createPublicPaymentLink($req, $res, $args));
 
             $group->get('/fees/plans', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $stage3Controller()->listFeePlans($req, $res));
             $group->post('/fees/plans', fn (ServerRequestInterface $req, ResponseInterface $res): ResponseInterface => $stage3Controller()->createFeePlan($req, $res));

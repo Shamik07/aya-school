@@ -2836,4 +2836,430 @@ final class MockFinancePayrollApi implements FinancePayrollApi {
     _requireMainSuperAdmin(session);
     _clientNotes.removeWhere((n) => n.clientNoteId == noteId);
   }
+
+  // ---------------------------------------------------------------------------
+  // BYO Bharatiya Payment Gateways (Mock)
+  // ---------------------------------------------------------------------------
+
+  final Map<int, SchoolPaymentGatewayConfig> _gatewayBySchool =
+      <int, SchoolPaymentGatewayConfig>{};
+  final Map<String, GatewayOrderStatus> _gatewayOrders =
+      <String, GatewayOrderStatus>{};
+
+  static const List<PaymentGatewayProviderSpec>
+  _mockProviders = <PaymentGatewayProviderSpec>[
+    PaymentGatewayProviderSpec(
+      provider: 'razorpay',
+      label: 'Razorpay',
+      tagline: 'Cards, NetBanking, Wallets & UPI via Razorpay Payment Links',
+      setupSteps: <String>[
+        'In Razorpay Dashboard: Settings -> API Keys -> copy Key ID and Key Secret.',
+        'In Settings -> Webhooks: paste the Auto-Receipt Notification Link and set Webhook Secret.',
+      ],
+      supportsWhatsappDirectLink: true,
+      supportsLivePing: true,
+      fields: <PaymentGatewayFieldSpec>[
+        PaymentGatewayFieldSpec(
+          key: 'key_id',
+          label: 'Key ID',
+          placeholder: 'rzp_test_... or rzp_live_...',
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'key_secret',
+          label: 'Key Secret',
+          placeholder: 'Enter Key Secret',
+          secret: true,
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'webhook_secret',
+          label: 'Webhook Secret',
+          placeholder: 'Secret set in Razorpay Webhooks',
+          secret: true,
+        ),
+      ],
+    ),
+    PaymentGatewayProviderSpec(
+      provider: 'cashfree',
+      label: 'Cashfree Payments',
+      tagline: 'Cards, NetBanking, Wallets & UPI via Cashfree Payment Links',
+      supportsWhatsappDirectLink: true,
+      supportsLivePing: true,
+      fields: <PaymentGatewayFieldSpec>[
+        PaymentGatewayFieldSpec(
+          key: 'app_id',
+          label: 'Client ID (App ID)',
+          placeholder: 'TEST... or CF...',
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'secret_key',
+          label: 'Client Secret',
+          placeholder: 'Enter Client Secret',
+          secret: true,
+        ),
+      ],
+    ),
+    PaymentGatewayProviderSpec(
+      provider: 'phonepe',
+      label: 'PhonePe PG',
+      tagline: 'UPI, Cards & NetBanking via PhonePe Business PG',
+      supportsWhatsappDirectLink: true,
+      supportsLivePing: true,
+      fields: <PaymentGatewayFieldSpec>[
+        PaymentGatewayFieldSpec(
+          key: 'api_version',
+          label: 'Account Type (v2 = New Account, v1 = Older Salt Key)',
+          placeholder: 'v2',
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'client_id',
+          label: 'Client ID (v2) / Merchant ID (v1)',
+          placeholder: 'Enter Client ID',
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'client_secret',
+          label: 'Client Secret (v2) / Salt Key (v1)',
+          placeholder: 'Enter Client Secret',
+          secret: true,
+        ),
+      ],
+    ),
+    PaymentGatewayProviderSpec(
+      provider: 'payu',
+      label: 'PayU India',
+      tagline: 'Cards, NetBanking, Wallets & UPI via PayU Hosted Checkout',
+      fields: <PaymentGatewayFieldSpec>[
+        PaymentGatewayFieldSpec(
+          key: 'merchant_key',
+          label: 'Merchant Key',
+          placeholder: 'Enter PayU Merchant Key',
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'merchant_salt',
+          label: 'Merchant Salt',
+          placeholder: 'Enter PayU Salt',
+          secret: true,
+        ),
+      ],
+    ),
+    PaymentGatewayProviderSpec(
+      provider: 'easebuzz',
+      label: 'Easebuzz',
+      tagline: 'Popular Indian school fee gateway (UPI, Cards, NetBanking)',
+      supportsWhatsappDirectLink: true,
+      fields: <PaymentGatewayFieldSpec>[
+        PaymentGatewayFieldSpec(
+          key: 'merchant_key',
+          label: 'Merchant Key',
+          placeholder: 'Enter Easebuzz Key',
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'merchant_salt',
+          label: 'Salt',
+          placeholder: 'Enter Easebuzz Salt',
+          secret: true,
+        ),
+      ],
+    ),
+    PaymentGatewayProviderSpec(
+      provider: 'instamojo',
+      label: 'Instamojo',
+      tagline: 'Simple payment links for Indian schools & coaching',
+      requiresDashboardWebhookUrl: false,
+      supportsWhatsappDirectLink: true,
+      supportsLivePing: true,
+      fields: <PaymentGatewayFieldSpec>[
+        PaymentGatewayFieldSpec(
+          key: 'client_id',
+          label: 'Client ID',
+          placeholder: 'Enter Client ID',
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'client_secret',
+          label: 'Client Secret',
+          placeholder: 'Enter Client Secret',
+          secret: true,
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'salt',
+          label: 'Private Salt',
+          placeholder: 'Enter Private Salt',
+          secret: true,
+        ),
+      ],
+    ),
+    PaymentGatewayProviderSpec(
+      provider: 'paytm',
+      label: 'Paytm PG',
+      tagline: 'Paytm UPI, Wallet, Cards & NetBanking',
+      fields: <PaymentGatewayFieldSpec>[
+        PaymentGatewayFieldSpec(
+          key: 'merchant_id',
+          label: 'Merchant ID (MID)',
+          placeholder: 'Enter Paytm MID',
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'merchant_key',
+          label: 'Merchant Key',
+          placeholder: '16-char Merchant Key',
+          secret: true,
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'website',
+          label: 'Website Name',
+          placeholder: 'WEBSTAGING or DEFAULT',
+        ),
+      ],
+    ),
+    PaymentGatewayProviderSpec(
+      provider: 'ccavenue',
+      label: 'CCAvenue',
+      tagline: 'Wide Indian bank & NetBanking coverage via CCAvenue',
+      requiresDashboardWebhookUrl: false,
+      requiresDashboardReturnUrl: true,
+      fields: <PaymentGatewayFieldSpec>[
+        PaymentGatewayFieldSpec(
+          key: 'merchant_id',
+          label: 'Merchant ID',
+          placeholder: 'Enter Merchant ID',
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'access_code',
+          label: 'Access Code',
+          placeholder: 'Enter Access Code',
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'working_key',
+          label: 'Working Key',
+          placeholder: '32-char Working Key',
+          secret: true,
+        ),
+      ],
+    ),
+    PaymentGatewayProviderSpec(
+      provider: 'billdesk',
+      label: 'BillDesk',
+      tagline: 'Enterprise Indian school & university fee collection',
+      supportsWhatsappDirectLink: true,
+      fields: <PaymentGatewayFieldSpec>[
+        PaymentGatewayFieldSpec(
+          key: 'merchant_id',
+          label: 'Merchant ID',
+          placeholder: 'Enter Merchant ID',
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'client_id',
+          label: 'Client ID',
+          placeholder: 'Enter Client ID',
+        ),
+        PaymentGatewayFieldSpec(
+          key: 'secret_key',
+          label: 'HMAC Secret Key',
+          placeholder: 'Enter Secret Key',
+          secret: true,
+        ),
+      ],
+    ),
+  ];
+
+  @override
+  Future<List<PaymentGatewayProviderSpec>> listPaymentGatewayProviders() async {
+    await _wait();
+    return _mockProviders;
+  }
+
+  @override
+  Future<SchoolPaymentGatewayConfig> getPaymentGatewayConfig() async {
+    await _wait();
+    final session = _requireSession();
+    final schoolId = _requireSchoolId(session);
+    return _gatewayBySchool[schoolId] ?? const SchoolPaymentGatewayConfig();
+  }
+
+  @override
+  Future<SchoolPaymentGatewayConfig> updatePaymentGatewayConfig({
+    required String provider,
+    required String environment,
+    required bool isActive,
+    Map<String, String> credentials = const <String, String>{},
+  }) async {
+    await _wait();
+    final session = _requireSession();
+    final schoolId = _requireSchoolId(session);
+    if (provider == 'none' || provider.trim().isEmpty) {
+      const disabled = SchoolPaymentGatewayConfig();
+      _gatewayBySchool[schoolId] = disabled;
+      return disabled;
+    }
+    final spec = _mockProviders.firstWhere(
+      (p) => p.provider == provider,
+      orElse: () => _mockProviders.first,
+    );
+    final masked = <String, String>{};
+    credentials.forEach((k, v) {
+      final isSecret = spec.fields.any((f) => f.key == k && f.secret);
+      masked[k] =
+          isSecret && v.length > 4
+              ? '••••••${v.substring(v.length - 4)}'
+              : (isSecret ? '••••••' : v);
+    });
+    final cfg = SchoolPaymentGatewayConfig(
+      configured: true,
+      isActive: isActive,
+      provider: provider,
+      providerLabel: spec.label,
+      environment: environment,
+      connectionStatus: 'configured',
+      webhookUrl:
+          'https://aya.shamik.app/api/v1/webhooks/payments/$provider/$schoolId/$environment',
+      returnUrl:
+          'https://aya.shamik.app/api/v1/payments/return/$provider/$schoolId/$environment',
+      requiresDashboardWebhookUrl: spec.requiresDashboardWebhookUrl,
+      requiresDashboardReturnUrl: spec.requiresDashboardReturnUrl,
+      supportsWhatsappDirectLink: spec.supportsWhatsappDirectLink,
+      maskedCredentials: masked,
+      canParentPayOnline: isActive && environment == 'production',
+      canAdminTestOnline: isActive,
+    );
+    _gatewayBySchool[schoolId] = cfg;
+    return cfg;
+  }
+
+  @override
+  Future<PaymentGatewayTestResult> testPaymentGatewayConfig() async {
+    await _wait();
+    final session = _requireSession();
+    final schoolId = _requireSchoolId(session);
+    final cur = _gatewayBySchool[schoolId];
+    if (cur == null || !cur.configured) {
+      return const PaymentGatewayTestResult(
+        ok: false,
+        mode: 'credential_probe',
+        connectionStatus: 'error',
+        message: 'No payment gateway configured yet.',
+      );
+    }
+    return PaymentGatewayTestResult(
+      ok: true,
+      mode: 'live_api',
+      connectionStatus: 'verified',
+      message:
+          '${cur.providerLabel} keys verified! Make sure you pasted the Auto-Receipt Notification Link.',
+    );
+  }
+
+  @override
+  Future<GatewayCheckoutSession> createFeeGatewayCheckout(
+    int feeStudentId, {
+    String? purpose,
+  }) async {
+    await _wait();
+    final session = _requireSession();
+    final schoolId = _requireSchoolId(session);
+    final cfg =
+        _gatewayBySchool[schoolId] ?? const SchoolPaymentGatewayConfig();
+    final bill = _studentFees.firstWhere(
+      (b) => b.feeStudentId == feeStudentId,
+      orElse:
+          () =>
+              throw const ApiException(
+                statusCode: 404,
+                code: 'not_found',
+                message: 'Fee bill not found.',
+              ),
+    );
+    final orderRef = 'AYAMOCK${feeStudentId}0001';
+    _gatewayOrders[orderRef] = GatewayOrderStatus(
+      orderRef: orderRef,
+      provider: cfg.provider,
+      environment: cfg.environment,
+      status: 'pending',
+      amountInr: bill.totalPayable,
+      studentName: bill.studentName,
+      feeTitle: bill.feeTitle,
+    );
+    return GatewayCheckoutSession(
+      orderRef: orderRef,
+      provider: cfg.provider,
+      providerLabel: cfg.providerLabel,
+      environment: cfg.environment,
+      checkoutUrl: 'https://aya.shamik.app/api/v1/mock-checkout/$orderRef',
+      amountInr: bill.totalPayable,
+    );
+  }
+
+  @override
+  Future<GatewayOrderStatus> syncGatewayOrderStatus(
+    String orderRef, {
+    bool forceSync = false,
+  }) async {
+    await _wait();
+    return _gatewayOrders[orderRef] ??
+        GatewayOrderStatus(
+          orderRef: orderRef,
+          provider: 'razorpay',
+          environment: 'sandbox',
+          status: 'pending',
+          amountInr: 0,
+        );
+  }
+
+  @override
+  Future<List<GatewayOrderStatus>> listGatewayOrders({String? status}) async {
+    await _wait();
+    return _gatewayOrders.values
+        .where((o) => status == null || o.status == status)
+        .toList();
+  }
+
+  @override
+  Future<PublicFeePaymentLink> createPublicFeePaymentLink(
+    int feeStudentId,
+  ) async {
+    await _wait();
+    final bill = _studentFees.firstWhere(
+      (b) => b.feeStudentId == feeStudentId,
+      orElse:
+          () =>
+              throw const ApiException(
+                statusCode: 404,
+                code: 'not_found',
+                message: 'Fee bill not found.',
+              ),
+    );
+    final url = 'https://aya.shamik.app/api/v1/p/mocktoken$feeStudentId';
+    return PublicFeePaymentLink(
+      url: url,
+      expiresAt: DateTime.now().add(const Duration(days: 7)).toIso8601String(),
+      feeStudentId: feeStudentId,
+      amountInr: bill.totalPayable,
+      whatsappText:
+          "Hello! Friendly reminder for ${bill.studentName}'s ${bill.feeTitle} (INR ${bill.totalPayable.toStringAsFixed(2)}). Pay via Direct UPI (Rs 0 fee) or online: $url",
+    );
+  }
+
+  @override
+  Future<Map<String, dynamic>> reconcileGatewaySettlements({
+    required String settlementUtr,
+    required List<Map<String, dynamic>> items,
+  }) async {
+    await _wait();
+    var matched = 0;
+    for (final item in items) {
+      final ref = (item['order_ref'] as String?)?.trim() ?? '';
+      if (ref.isNotEmpty && _gatewayOrders.containsKey(ref)) {
+        matched++;
+      }
+    }
+    return <String, dynamic>{
+      'settlement_utr': settlementUtr.trim(),
+      'matched_count': matched,
+      'unmatched_count': items.length - matched,
+    };
+  }
+
+  @override
+  Future<String> exportSettlementsTallyCsv({String? settlementUtr}) async {
+    await _wait();
+    return 'VoucherDate,SettlementUTR,Gateway,OrderRef,GatewayPaymentId,ReceiptDocId,StudentName,FeeTitle,GrossFeeINR,ConvenienceFeeINR,GatewayMDRFeeINR,GatewayGSTINR,NetBankCreditINR,ReconciliationStatus\n';
+  }
 }

@@ -55,6 +55,8 @@ final class SchoolFinanceSettings {
     this.lateFeeGraceDays = 7,
     this.lateFeeFlatAmount = 250.0,
     this.lateFeeRules = const <String, dynamic>{},
+    this.directUpiCollectedInr = 0.0,
+    this.mdrSavedInr = 0.0,
   });
 
   final String receiverUpiId;
@@ -65,6 +67,8 @@ final class SchoolFinanceSettings {
   final int lateFeeGraceDays;
   final double lateFeeFlatAmount;
   final Map<String, dynamic> lateFeeRules;
+  final double directUpiCollectedInr;
+  final double mdrSavedInr;
 
   factory SchoolFinanceSettings.fromJson(Map<String, dynamic> json) {
     final inner =
@@ -87,6 +91,8 @@ final class SchoolFinanceSettings {
           rawRules is Map<String, dynamic>
               ? rawRules
               : const <String, dynamic>{},
+      directUpiCollectedInr: _asDouble(inner['direct_upi_collected_inr']),
+      mdrSavedInr: _asDouble(inner['mdr_saved_inr']),
     );
   }
 
@@ -1703,6 +1709,303 @@ final class BankCsvReconcileResult {
         for (final r in rawRows)
           if (r is Map<String, dynamic>) BankCsvMatchRow.fromJson(r),
       ],
+    );
+  }
+}
+
+// =============================================================================
+// BYO Bharatiya Payment Gateways (9 Providers), /p/{token} & T+1 Settlements
+// =============================================================================
+
+@immutable
+final class PaymentGatewayFieldSpec {
+  const PaymentGatewayFieldSpec({
+    required this.key,
+    required this.label,
+    required this.placeholder,
+    this.secret = false,
+    this.required = true,
+  });
+
+  final String key;
+  final String label;
+  final String placeholder;
+  final bool secret;
+  final bool required;
+
+  factory PaymentGatewayFieldSpec.fromJson(Map<String, dynamic> json) {
+    return PaymentGatewayFieldSpec(
+      key: (json['key'] as String?)?.trim() ?? '',
+      label: (json['label'] as String?)?.trim() ?? '',
+      placeholder: (json['placeholder'] as String?)?.trim() ?? '',
+      secret: _asBool(json['secret']),
+      required: _asBool(json['required'], true),
+    );
+  }
+}
+
+@immutable
+final class PaymentGatewayProviderSpec {
+  const PaymentGatewayProviderSpec({
+    required this.provider,
+    required this.label,
+    required this.tagline,
+    this.setupSteps = const <String>[],
+    this.requiresDashboardWebhookUrl = true,
+    this.requiresDashboardReturnUrl = false,
+    this.supportsWhatsappDirectLink = false,
+    this.supportsLivePing = false,
+    this.fields = const <PaymentGatewayFieldSpec>[],
+  });
+
+  final String provider;
+  final String label;
+  final String tagline;
+  final List<String> setupSteps;
+  final bool requiresDashboardWebhookUrl;
+  final bool requiresDashboardReturnUrl;
+  final bool supportsWhatsappDirectLink;
+  final bool supportsLivePing;
+  final List<PaymentGatewayFieldSpec> fields;
+
+  factory PaymentGatewayProviderSpec.fromJson(Map<String, dynamic> json) {
+    final rawSteps = json['setup_steps'] as List<dynamic>? ?? const <dynamic>[];
+    final rawFields = json['fields'] as List<dynamic>? ?? const <dynamic>[];
+    return PaymentGatewayProviderSpec(
+      provider: (json['provider'] as String?)?.trim() ?? '',
+      label: (json['label'] as String?)?.trim() ?? '',
+      tagline: (json['tagline'] as String?)?.trim() ?? '',
+      setupSteps: <String>[
+        for (final s in rawSteps)
+          if (s is String && s.trim().isNotEmpty) s.trim(),
+      ],
+      requiresDashboardWebhookUrl: _asBool(
+        json['requires_dashboard_webhook_url'],
+        true,
+      ),
+      requiresDashboardReturnUrl: _asBool(
+        json['requires_dashboard_return_url'],
+      ),
+      supportsWhatsappDirectLink: _asBool(
+        json['supports_whatsapp_direct_link'],
+      ),
+      supportsLivePing: _asBool(json['supports_live_ping']),
+      fields: <PaymentGatewayFieldSpec>[
+        for (final f in rawFields)
+          if (f is Map<String, dynamic>) PaymentGatewayFieldSpec.fromJson(f),
+      ],
+    );
+  }
+}
+
+@immutable
+final class SchoolPaymentGatewayConfig {
+  const SchoolPaymentGatewayConfig({
+    this.configured = false,
+    this.isActive = false,
+    this.provider = 'none',
+    this.providerLabel = 'Direct School UPI Only',
+    this.environment = 'sandbox',
+    this.connectionStatus = 'unconfigured',
+    this.publicUrlReady = true,
+    this.publicUrlWarning,
+    this.webhookUrl,
+    this.returnUrl,
+    this.requiresDashboardWebhookUrl = true,
+    this.requiresDashboardReturnUrl = false,
+    this.supportsWhatsappDirectLink = false,
+    this.maskedCredentials = const <String, String>{},
+    this.lastTestedAt,
+    this.lastError,
+    this.canParentPayOnline = false,
+    this.canAdminTestOnline = false,
+  });
+
+  final bool configured;
+  final bool isActive;
+  final String provider;
+  final String providerLabel;
+  final String environment;
+  final String connectionStatus;
+  final bool publicUrlReady;
+  final String? publicUrlWarning;
+  final String? webhookUrl;
+  final String? returnUrl;
+  final bool requiresDashboardWebhookUrl;
+  final bool requiresDashboardReturnUrl;
+  final bool supportsWhatsappDirectLink;
+  final Map<String, String> maskedCredentials;
+  final String? lastTestedAt;
+  final String? lastError;
+  final bool canParentPayOnline;
+  final bool canAdminTestOnline;
+
+  factory SchoolPaymentGatewayConfig.fromJson(Map<String, dynamic> json) {
+    final rawMasked = json['masked_credentials'];
+    final masked = <String, String>{};
+    if (rawMasked is Map) {
+      rawMasked.forEach((k, v) {
+        if (k is String && v != null) {
+          masked[k] = v.toString();
+        }
+      });
+    }
+    return SchoolPaymentGatewayConfig(
+      configured: _asBool(json['configured']),
+      isActive: _asBool(json['is_active']),
+      provider: (json['provider'] as String?)?.trim() ?? 'none',
+      providerLabel:
+          (json['provider_label'] as String?)?.trim() ??
+          'Direct School UPI Only',
+      environment: (json['environment'] as String?)?.trim() ?? 'sandbox',
+      connectionStatus:
+          (json['connection_status'] as String?)?.trim() ?? 'unconfigured',
+      publicUrlReady: _asBool(json['public_url_ready'], true),
+      publicUrlWarning: _asNullableString(json['public_url_warning']),
+      webhookUrl: _asNullableString(json['webhook_url']),
+      returnUrl: _asNullableString(json['return_url']),
+      requiresDashboardWebhookUrl: _asBool(
+        json['requires_dashboard_webhook_url'],
+        true,
+      ),
+      requiresDashboardReturnUrl: _asBool(
+        json['requires_dashboard_return_url'],
+      ),
+      supportsWhatsappDirectLink: _asBool(
+        json['supports_whatsapp_direct_link'],
+      ),
+      maskedCredentials: masked,
+      lastTestedAt: _asNullableString(json['last_tested_at']),
+      lastError: _asNullableString(json['last_error']),
+      canParentPayOnline: _asBool(json['can_parent_pay_online']),
+      canAdminTestOnline: _asBool(json['can_admin_test_online']),
+    );
+  }
+}
+
+@immutable
+final class PaymentGatewayTestResult {
+  const PaymentGatewayTestResult({
+    required this.ok,
+    required this.mode,
+    required this.connectionStatus,
+    required this.message,
+  });
+
+  final bool ok;
+  final String mode;
+  final String connectionStatus;
+  final String message;
+
+  factory PaymentGatewayTestResult.fromJson(Map<String, dynamic> json) {
+    return PaymentGatewayTestResult(
+      ok: _asBool(json['ok']),
+      mode: (json['mode'] as String?)?.trim() ?? 'credential_probe',
+      connectionStatus:
+          (json['connection_status'] as String?)?.trim() ?? 'error',
+      message: (json['message'] as String?)?.trim() ?? '',
+    );
+  }
+}
+
+@immutable
+final class GatewayCheckoutSession {
+  const GatewayCheckoutSession({
+    required this.orderRef,
+    required this.provider,
+    required this.providerLabel,
+    required this.environment,
+    required this.checkoutUrl,
+    required this.amountInr,
+    this.reused = false,
+  });
+
+  final String orderRef;
+  final String provider;
+  final String providerLabel;
+  final String environment;
+  final String checkoutUrl;
+  final double amountInr;
+  final bool reused;
+
+  factory GatewayCheckoutSession.fromJson(Map<String, dynamic> json) {
+    return GatewayCheckoutSession(
+      orderRef: (json['order_ref'] as String?)?.trim() ?? '',
+      provider: (json['provider'] as String?)?.trim() ?? '',
+      providerLabel: (json['provider_label'] as String?)?.trim() ?? '',
+      environment: (json['environment'] as String?)?.trim() ?? 'sandbox',
+      checkoutUrl: (json['checkout_url'] as String?)?.trim() ?? '',
+      amountInr: _asDouble(json['amount_inr']),
+      reused: _asBool(json['reused']),
+    );
+  }
+}
+
+@immutable
+final class GatewayOrderStatus {
+  const GatewayOrderStatus({
+    required this.orderRef,
+    required this.provider,
+    required this.environment,
+    required this.status,
+    required this.amountInr,
+    this.providerPaymentId,
+    this.settlementUtr,
+    this.receiptDocumentId,
+    this.studentName,
+    this.feeTitle,
+  });
+
+  final String orderRef;
+  final String provider;
+  final String environment;
+  final String status;
+  final double amountInr;
+  final String? providerPaymentId;
+  final String? settlementUtr;
+  final int? receiptDocumentId;
+  final String? studentName;
+  final String? feeTitle;
+
+  factory GatewayOrderStatus.fromJson(Map<String, dynamic> json) {
+    return GatewayOrderStatus(
+      orderRef: (json['order_ref'] as String?)?.trim() ?? '',
+      provider: (json['provider'] as String?)?.trim() ?? '',
+      environment: (json['environment'] as String?)?.trim() ?? 'sandbox',
+      status: (json['status'] as String?)?.trim() ?? 'pending',
+      amountInr: _asDouble(json['amount_inr']),
+      providerPaymentId: _asNullableString(json['provider_payment_id']),
+      settlementUtr: _asNullableString(json['settlement_utr']),
+      receiptDocumentId: _asNullableInt(json['receipt_document_id']),
+      studentName: _asNullableString(json['student_name']),
+      feeTitle: _asNullableString(json['fee_title']),
+    );
+  }
+}
+
+@immutable
+final class PublicFeePaymentLink {
+  const PublicFeePaymentLink({
+    required this.url,
+    required this.expiresAt,
+    required this.feeStudentId,
+    required this.amountInr,
+    required this.whatsappText,
+  });
+
+  final String url;
+  final String expiresAt;
+  final int feeStudentId;
+  final double amountInr;
+  final String whatsappText;
+
+  factory PublicFeePaymentLink.fromJson(Map<String, dynamic> json) {
+    return PublicFeePaymentLink(
+      url: (json['url'] as String?)?.trim() ?? '',
+      expiresAt: (json['expires_at'] as String?)?.trim() ?? '',
+      feeStudentId: _asInt(json['fee_student_id']),
+      amountInr: _asDouble(json['amount_inr']),
+      whatsappText: (json['whatsapp_text'] as String?)?.trim() ?? '',
     );
   }
 }

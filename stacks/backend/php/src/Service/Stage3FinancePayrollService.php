@@ -56,10 +56,66 @@ final class Stage3FinancePayrollService
     {
         $schoolId = $session->requireSchoolId();
         $session->requireRole();
+        $upiStmt = $this->pdo->prepare(
+            'SELECT COALESCE(SUM(amount_paid), 0)
+             FROM fee_students
+             WHERE school_id = :sid AND is_paid = 1 AND collected_method = "upi" AND (is_deleted = 0 OR is_deleted IS NULL)'
+        );
+        $upiStmt->execute([':sid' => $schoolId]);
+        $upiTotal = (float) $upiStmt->fetchColumn();
+        $settings = $this->loadOrDefaultSchoolFinanceSettings($schoolId);
+        $settings['direct_upi_collected_inr'] = round($upiTotal, 2);
+        $settings['mdr_saved_inr'] = round($upiTotal * 0.02, 2);
+
         return [
             'school_id' => $schoolId,
-            'settings' => $this->loadOrDefaultSchoolFinanceSettings($schoolId),
+            'settings' => $settings,
         ];
+    }
+
+    /**
+     * Internal read-only helper for zero-login `/p/{token}` checkout page.
+     *
+     * @return array<string, mixed>
+     */
+    public function loadSchoolFinanceSettingsPublic(int $schoolId): array
+    {
+        return $this->loadOrDefaultSchoolFinanceSettings($schoolId);
+    }
+
+    /**
+     * Settle a student fee from a verified BYO Payment Gateway order (joins outer transaction when manageTransaction=false).
+     *
+     * @return array<string, mixed>
+     */
+    public function settleFeeFromGatewayOrder(
+        int $schoolId,
+        int $feeStudentId,
+        float $quotedAmountInr,
+        string $provider,
+        string $providerPaymentId,
+        ?string $utrNumber,
+        bool $manageTransaction = false
+    ): array {
+        [$sysUserId, $sysPrimeId] = $this->resolveSchoolSystemActor($schoolId);
+        if ($utrNumber !== null) {
+            $this->assertUtrNotDuplicate($utrNumber, $feeStudentId, null);
+        }
+
+        return $this->executeIdempotentFeeSettlement(
+            schoolId: $schoolId,
+            feeStudentId: $feeStudentId,
+            method: 'online_gateway',
+            overrideAmount: $quotedAmountInr,
+            utrNumber: $utrNumber,
+            details: 'Gateway ' . strtoupper($provider) . ' (' . $providerPaymentId . ')',
+            actorUserId: $sysUserId,
+            actorPrimeId: $sysPrimeId,
+            actorRole: 'school_admin',
+            actorEntityId: null,
+            manageTransaction: $manageTransaction,
+            trustLockedQuote: true
+        );
     }
 
     /**
@@ -1491,9 +1547,9 @@ final class Stage3FinancePayrollService
             throw new ValidationException($errors);
         }
 
-        // Check event_id idempotency table
+        // Check event_id idempotency table (scoped to legacy generic webhook)
         $evChk = $this->pdo->prepare(
-            'SELECT target_type, target_id, receipt_document_id FROM aya_payment_webhook_events WHERE event_id = :eid LIMIT 1'
+            'SELECT target_type, target_id, receipt_document_id FROM aya_payment_webhook_events WHERE school_id = 0 AND provider = "generic" AND event_id = :eid LIMIT 1'
         );
         $evChk->execute([':eid' => $eventId]);
         $existingEv = $evChk->fetch(PDO::FETCH_ASSOC);
@@ -3246,10 +3302,15 @@ final class Stage3FinancePayrollService
         int $actorUserId,
         int $actorPrimeId,
         string $actorRole,
-        ?int $actorEntityId
+        ?int $actorEntityId,
+        bool $manageTransaction = true,
+        bool $trustLockedQuote = false
     ): array {
         $storedKeys = [];
-        $this->pdo->beginTransaction();
+        $ownTx = $manageTransaction && !$this->pdo->inTransaction();
+        if ($ownTx) {
+            $this->pdo->beginTransaction();
+        }
         try {
             $lockStmt = $this->pdo->prepare(
                 'SELECT fs.*,
@@ -3288,7 +3349,9 @@ final class Stage3FinancePayrollService
             $existingDocId = $row['receipt_document_id'] !== null ? (int) $row['receipt_document_id'] : null;
 
             if ((int) ($row['is_paid'] ?? 0) === 1 && $existingCfId !== null && $existingDocId !== null) {
-                $this->pdo->commit();
+                if ($ownTx) {
+                    $this->pdo->commit();
+                }
                 return [
                     'idempotent_replay' => true,
                     'receipt_document_id' => $existingDocId,
@@ -3301,7 +3364,7 @@ final class Stage3FinancePayrollService
 
             $breakdown = $this->computeFeeStudentPayable($row);
             $expectedPaise = (int) round($breakdown['total_payable'] * 100);
-            if ($overrideAmount !== null) {
+            if ($overrideAmount !== null && !$trustLockedQuote) {
                 $suppliedPaise = (int) round($overrideAmount * 100);
                 if ($suppliedPaise <= 0 || $suppliedPaise !== $expectedPaise) {
                     throw new ValidationException([
@@ -3312,7 +3375,9 @@ final class Stage3FinancePayrollService
                     ]);
                 }
             }
-            $finalAmount = $breakdown['total_payable'];
+            $finalAmount = ($trustLockedQuote && $overrideAmount !== null && $overrideAmount > 0.0)
+                ? round($overrideAmount, 2)
+                : $breakdown['total_payable'];
             if ($finalAmount <= 0.0) {
                 $finalAmount = max(1.0, (float) $row['total_due']);
             }
@@ -3441,9 +3506,11 @@ final class Stage3FinancePayrollService
             $upd->bindValue(':sid', $schoolId, PDO::PARAM_INT);
             $upd->execute();
 
-            $this->pdo->commit();
+            if ($ownTx) {
+                $this->pdo->commit();
+            }
         } catch (Throwable $e) {
-            if ($this->pdo->inTransaction()) {
+            if ($ownTx) {
                 $this->pdo->rollBack();
             }
             foreach ($storedKeys as $k) {

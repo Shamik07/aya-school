@@ -186,6 +186,17 @@ final class AppConfig
         return $this->requireAuthSecret();
     }
 
+    public function requirePaymentEncryptionKey(): string
+    {
+        if (strlen($this->storageEncryptionKey) >= 32) {
+            return $this->storageEncryptionKey;
+        }
+        if ($this->env !== 'production') {
+            return $this->requireAuthSecret();
+        }
+        throw new RuntimeException('AYA_STORAGE_ENCRYPTION_KEY must be at least 32 bytes in production for payment gateway credentials');
+    }
+
     public function isOriginAllowed(string $origin): bool
     {
         $normalized = rtrim(trim($origin), '/');

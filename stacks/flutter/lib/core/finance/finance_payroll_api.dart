@@ -262,4 +262,42 @@ abstract interface class FinancePayrollApi {
   });
 
   Future<void> deleteAdminClientNote(int noteId);
+
+  // ---------------------------------------------------------------------------
+  // BYO Bharatiya Payment Gateways, Signed /p/{token} Links & T+1 Settlements
+  // ---------------------------------------------------------------------------
+
+  Future<List<PaymentGatewayProviderSpec>> listPaymentGatewayProviders();
+
+  Future<SchoolPaymentGatewayConfig> getPaymentGatewayConfig();
+
+  Future<SchoolPaymentGatewayConfig> updatePaymentGatewayConfig({
+    required String provider,
+    required String environment,
+    required bool isActive,
+    Map<String, String> credentials = const <String, String>{},
+  });
+
+  Future<PaymentGatewayTestResult> testPaymentGatewayConfig();
+
+  Future<GatewayCheckoutSession> createFeeGatewayCheckout(
+    int feeStudentId, {
+    String? purpose,
+  });
+
+  Future<GatewayOrderStatus> syncGatewayOrderStatus(
+    String orderRef, {
+    bool forceSync = false,
+  });
+
+  Future<List<GatewayOrderStatus>> listGatewayOrders({String? status});
+
+  Future<PublicFeePaymentLink> createPublicFeePaymentLink(int feeStudentId);
+
+  Future<Map<String, dynamic>> reconcileGatewaySettlements({
+    required String settlementUtr,
+    required List<Map<String, dynamic>> items,
+  });
+
+  Future<String> exportSettlementsTallyCsv({String? settlementUtr});
 }

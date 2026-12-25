@@ -53,6 +53,15 @@ class FeesViewModel extends BaseViewModel {
     receiverUpiId: 'ayacampus@sbi',
     merchantName: 'Aya Campus',
   );
+  List<PaymentGatewayProviderSpec> gatewayProviders =
+      const <PaymentGatewayProviderSpec>[];
+  SchoolPaymentGatewayConfig gatewayConfig = const SchoolPaymentGatewayConfig();
+  List<GatewayOrderStatus> gatewayOrders = const <GatewayOrderStatus>[];
+  String? activeGatewayOrderRef;
+  GatewayOrderStatus? activeGatewayOrderStatus;
+  String? returnPaymentStatus;
+  String? returnOrderRef;
+  bool _parsedInitialReturnUri = false;
   List<Stage3StudentFeeBill> studentFees = const <Stage3StudentFeeBill>[];
   List<SchoolFeePlan> feePlans = const <SchoolFeePlan>[];
   List<Stage3FeeStructure> feesCatalog = const <Stage3FeeStructure>[];
@@ -425,12 +434,35 @@ class FeesViewModel extends BaseViewModel {
             Future<List<Stage3FeeStructure>>.value(
               const <Stage3FeeStructure>[],
             ),
+          _financeApi.getPaymentGatewayConfig().catchError(
+            (_) => const SchoolPaymentGatewayConfig(),
+          ),
+          if (canViewFinanceGovernance)
+            _financeApi.listPaymentGatewayProviders().catchError(
+              (_) => const <PaymentGatewayProviderSpec>[],
+            )
+          else
+            Future<List<PaymentGatewayProviderSpec>>.value(
+              const <PaymentGatewayProviderSpec>[],
+            ),
+          if (canReconcileFees)
+            _financeApi.listGatewayOrders().catchError(
+              (_) => const <GatewayOrderStatus>[],
+            )
+          else
+            Future<List<GatewayOrderStatus>>.value(
+              const <GatewayOrderStatus>[],
+            ),
         ]);
         if (requestId != _loadCounter) return;
         feeSettings = results[0] as SchoolFinanceSettings;
         studentFees = results[1] as List<Stage3StudentFeeBill>;
         feePlans = results[2] as List<SchoolFeePlan>;
         feesCatalog = results[3] as List<Stage3FeeStructure>;
+        gatewayConfig = results[4] as SchoolPaymentGatewayConfig;
+        gatewayProviders = results[5] as List<PaymentGatewayProviderSpec>;
+        gatewayOrders = results[6] as List<GatewayOrderStatus>;
+        _parseReturnPaymentQueryOnce();
 
         selectedFeeVaultId ??=
             studentFees.firstOrNull?.feeId ?? feesCatalog.firstOrNull?.feeId;
@@ -850,6 +882,195 @@ class FeesViewModel extends BaseViewModel {
     } finally {
       isSaving = false;
       notifyListeners();
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // BYO Bharatiya Payment Gateways, Signed /p/{token} Links & Tally Export
+  // ---------------------------------------------------------------------------
+
+  Future<bool> savePaymentGatewayConfig({
+    required String provider,
+    required String environment,
+    required bool isActive,
+    Map<String, String> credentials = const <String, String>{},
+  }) async {
+    return _runWrite(() async {
+      gatewayConfig = await _financeApi.updatePaymentGatewayConfig(
+        provider: provider,
+        environment: environment,
+        isActive: isActive,
+        credentials: credentials,
+      );
+    });
+  }
+
+  Future<PaymentGatewayTestResult?> testPaymentGatewayConnection() async {
+    isSaving = true;
+    actionErrorMessage = null;
+    notifyListeners();
+    try {
+      final res = await _financeApi.testPaymentGatewayConfig();
+      gatewayConfig = await _financeApi.getPaymentGatewayConfig();
+      return res;
+    } on ApiException catch (error, stackTrace) {
+      actionErrorMessage = error.message;
+      _diagnostics.recordError(
+        DiagnosticEvent.opsWriteFailed,
+        error,
+        stackTrace,
+      );
+      return null;
+    } catch (error, stackTrace) {
+      actionErrorMessage = 'Could not test payment gateway connection.';
+      _diagnostics.recordError(
+        DiagnosticEvent.opsWriteFailed,
+        error,
+        stackTrace,
+      );
+      return null;
+    } finally {
+      isSaving = false;
+      notifyListeners();
+    }
+  }
+
+  Future<GatewayCheckoutSession?> startOnlineGatewayCheckout(
+    int feeStudentId,
+  ) async {
+    isSaving = true;
+    actionErrorMessage = null;
+    notifyListeners();
+    try {
+      final session = await _financeApi.createFeeGatewayCheckout(feeStudentId);
+      activeGatewayOrderRef = session.orderRef;
+      activeGatewayOrderStatus = GatewayOrderStatus(
+        orderRef: session.orderRef,
+        provider: session.provider,
+        environment: session.environment,
+        status: 'pending',
+        amountInr: session.amountInr,
+      );
+      return session;
+    } on ApiException catch (error, stackTrace) {
+      actionErrorMessage = error.message;
+      _diagnostics.recordError(
+        DiagnosticEvent.opsWriteFailed,
+        error,
+        stackTrace,
+      );
+      return null;
+    } catch (error, stackTrace) {
+      actionErrorMessage = 'Could not start online payment right now.';
+      _diagnostics.recordError(
+        DiagnosticEvent.opsWriteFailed,
+        error,
+        stackTrace,
+      );
+      return null;
+    } finally {
+      isSaving = false;
+      notifyListeners();
+    }
+  }
+
+  Future<GatewayOrderStatus?> syncActiveGatewayOrder({
+    bool forceSync = false,
+  }) async {
+    final ref = activeGatewayOrderRef;
+    if (ref == null || ref.isEmpty) return null;
+    try {
+      final st = await _financeApi.syncGatewayOrderStatus(
+        ref,
+        forceSync: forceSync,
+      );
+      activeGatewayOrderStatus = st;
+      if (st.status == 'paid') {
+        activeGatewayOrderRef = null;
+        await load();
+      } else {
+        notifyListeners();
+      }
+      return st;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  void clearActiveGatewayOrder() {
+    activeGatewayOrderRef = null;
+    activeGatewayOrderStatus = null;
+    notifyListeners();
+  }
+
+  Future<PublicFeePaymentLink?> createSignedPaymentLink(
+    int feeStudentId,
+  ) async {
+    try {
+      return await _financeApi.createPublicFeePaymentLink(feeStudentId);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  List<GatewayOrderStatus> get gatewayAlertOrders =>
+      gatewayOrders
+          .where(
+            (o) =>
+                o.status == 'duplicate_paid_needs_refund' ||
+                o.status == 'needs_manual_review',
+          )
+          .toList();
+
+  void _parseReturnPaymentQueryOnce() {
+    if (_parsedInitialReturnUri) return;
+    _parsedInitialReturnUri = true;
+    final params = <String, String>{...Uri.base.queryParameters};
+    final frag = Uri.base.fragment;
+    final qIdx = frag.indexOf('?');
+    if (qIdx >= 0 && qIdx + 1 < frag.length) {
+      params.addAll(Uri.splitQueryString(frag.substring(qIdx + 1)));
+    }
+    final status = params['payment_status']?.trim().toLowerCase();
+    final ref = params['order_ref']?.trim();
+    if (status == 'success' || status == 'pending' || status == 'failed') {
+      returnPaymentStatus = status;
+      returnOrderRef = (ref != null && ref.isNotEmpty) ? ref : null;
+      if (status == 'pending' && returnOrderRef != null) {
+        activeGatewayOrderRef = returnOrderRef;
+        unawaited(syncActiveGatewayOrder(forceSync: false));
+      }
+    }
+  }
+
+  void dismissReturnPaymentBanner() {
+    returnPaymentStatus = null;
+    returnOrderRef = null;
+    notifyListeners();
+  }
+
+  Future<Map<String, dynamic>?> reconcileGatewaySettlementBatch({
+    required String settlementUtr,
+    required List<Map<String, dynamic>> items,
+  }) async {
+    Map<String, dynamic>? result;
+    final ok = await _runWrite(() async {
+      result = await _financeApi.reconcileGatewaySettlements(
+        settlementUtr: settlementUtr,
+        items: items,
+      );
+      if (canReconcileFees) {
+        gatewayOrders = await _financeApi.listGatewayOrders();
+      }
+    });
+    return ok ? result : null;
+  }
+
+  Future<String?> exportSettlementsTallyCsv() async {
+    try {
+      return await _financeApi.exportSettlementsTallyCsv();
+    } catch (_) {
+      return null;
     }
   }
 }

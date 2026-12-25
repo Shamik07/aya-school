@@ -279,6 +279,12 @@ if [ "$EXTERNAL_DB" = false ]; then
   fi
 fi
 
+STORAGE_ENC_VAL="$(env_get AYA_STORAGE_ENCRYPTION_KEY "$ENV_FILE")"
+if is_missing_or_placeholder "$STORAGE_ENC_VAL"; then
+  echo "[setup] generating AYA_STORAGE_ENCRYPTION_KEY"
+  env_upsert "$ENV_FILE" AYA_STORAGE_ENCRYPTION_KEY "$(generate_secret)"
+fi
+
 # Domain configuration (--domain or existing AYA_DOMAIN).
 if [ "$DOMAIN_ARG_SET" = true ]; then
   AYA_DOMAIN="$DOMAIN_ARG"
