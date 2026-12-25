@@ -180,9 +180,9 @@ export const PILLARS = [
   },
   {
     id: 'fees',
-    title: 'Direct School UPI Fees & Payroll',
+    title: 'Direct UPI, 9 Payment Gateways & Payroll',
     description:
-      'Parents pay straight into your school’s own bank UPI ID with ₹0 gateway cut. Confirm 12-digit UPI reference numbers (UTRs) in one click, issue numbered PDF receipts, and run monthly staff payroll cleanly.',
+      'Collect fees straight into your school’s bank UPI ID with ₹0 gateway cut, or connect your own merchant account from Razorpay, Cashfree, PhonePe, PayU, Easebuzz, CCAvenue, BillDesk, Paytm, or Instamojo. Share short WhatsApp payment links, reconcile T+1 settlements with Tally CSV export, issue numbered PDF receipts, and run monthly staff payroll.',
   },
   {
     id: 'switching',
@@ -436,6 +436,12 @@ export const FAQ_ITEMS = [
     question: 'Can we export our data if we ever leave?',
     answer:
       'Yes, at any time. One click exports your school’s records and uploaded documents. Even if a hosted renewal is overdue past 30 days, your account switches to read-only mode so your records stay safe and exportable.',
+  },
+  {
+    id: 'payment-gateways',
+    question: 'Can parents pay by card or netbanking using our own payment gateway?',
+    answer:
+      'Yes. Direct-to-school UPI stays ₹0 extra fee forever. Whenever you want cards, netbanking, or instant receipts, connect your own merchant account from Razorpay, Cashfree, PhonePe, PayU, Easebuzz, CCAvenue, BillDesk, Paytm, or Instamojo right in Settings. Aya encrypts your keys, supports short WhatsApp payment links, and exports T+1 settlements for Tally with zero markup.',
   },
   {
     id: 'dpdp-protection',

@@ -227,14 +227,16 @@ class _OnboardingCarouselViewState extends State<OnboardingCarouselView> {
     return Scaffold(
       appBar: AppBar(
         scrolledUnderElevation: 0,
-        title: const Row(
+        title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            AyaBrandMark(size: 24, showWordmark: false),
-            SizedBox(width: 10),
+            const AyaBrandMark(size: 24, showWordmark: false),
+            const SizedBox(width: 8),
             Flexible(
               child: Text(
-                'Welcome to Aya',
+                MediaQuery.sizeOf(context).width < 430
+                    ? 'Welcome'
+                    : 'Welcome to Aya',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -796,8 +798,8 @@ class _RoleStepPills extends StatelessWidget {
                       AppTheme.fastMotion,
                     ),
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 7,
+                      horizontal: 9,
+                      vertical: 6,
                     ),
                     decoration: BoxDecoration(
                       color: isSelected ? surfaces.card : Colors.transparent,

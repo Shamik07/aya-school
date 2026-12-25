@@ -195,6 +195,8 @@ final class PaymentGatewayController
         return $response
             ->withStatus(200)
             ->withHeader('Content-Type', 'text/html; charset=utf-8')
+            ->withHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
+            ->withHeader('X-Content-Type-Options', 'nosniff')
             ->withHeader('X-Frame-Options', 'DENY')
             ->withHeader('Referrer-Policy', 'no-referrer')
             ->withHeader('Cache-Control', 'no-store');

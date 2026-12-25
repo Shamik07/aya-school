@@ -836,32 +836,35 @@ HTML;
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{$schoolName} — Fee Payment</title>
   <style>
-    body{font-family:system-ui,-apple-system,sans-serif;background:#faf8f5;color:#1f2937;margin:0;padding:20px;display:flex;justify-content:center}
-    .card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:24px;max-width:440px;width:100%;box-shadow:0 6px 24px rgba(0,0,0,.06)}
-    .school{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8b3a2b}
-    h1{font-size:20px;margin:6px 0 4px}
-    .meta{font-size:14px;color:#4b5563;margin-bottom:16px}
-    .amount{font-size:32px;font-weight:800;color:#111827;margin:12px 0 20px}
-    .upi-box{background:#f9fafb;border:1px solid #e5e7eb;border-radius:14px;padding:16px;text-align:center}
-    .upi-tag{display:inline-block;background:#ecfdf5;color:#065f46;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px}
-    .upi-vpa{font-family:monospace;font-size:15px;font-weight:600;margin-bottom:12px;word-break:break-all}
-    .btn-upi,.btn-pg{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;border:none;border-radius:12px;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer}
-    .btn-upi{background:#065f46;color:#fff}
-    .btn-pg{background:#8b3a2b;color:#fff}
-    .divider{text-align:center;margin:18px 0;font-size:11px;font-weight:700;color:#6b7280;letter-spacing:.08em}
-    .hint{font-size:12px;color:#6b7280;margin:10px 0 0;line-height:1.45;text-align:center}
-    .badge-paid{background:#ecfdf5;color:#065f46;font-weight:700;padding:12px;border-radius:12px;text-align:center}
-    .badge-warn{background:#fffbeb;color:#92400e;font-weight:700;padding:12px;border-radius:12px;text-align:center}
+    body{font-family:system-ui,-apple-system,sans-serif;background:#F5EFE6;color:#1C1917;margin:0;padding:24px 16px;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;box-sizing:border-box}
+    .card{background:#FFFDF9;border:1px solid #DDD2C2;border-radius:16px;padding:24px;max-width:420px;width:100%;box-shadow:0 8px 24px rgba(31,54,43,.08)}
+    .school{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6F4120}
+    h1{font-size:20px;line-height:1.3;margin:8px 0 4px;color:#1F362B}
+    .meta{font-size:14px;color:#4B443C;margin-bottom:16px}
+    .amount{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:#1C1917;margin:8px 0 20px}
+    .upi-box{background:#F5EFE6;border:1px solid #DDD2C2;border-radius:14px;padding:16px;text-align:center}
+    .upi-tag{display:inline-block;background:#E3EFE8;color:#1F362B;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+    .upi-vpa{font-family:ui-monospace,SFMono-Regular,monospace;font-size:15px;font-weight:600;color:#1C1917;margin-bottom:14px;word-break:break-all}
+    .btn-upi,.btn-pg{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;border:none;border-radius:10px;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer}
+    .btn-upi{background:#1F362B;color:#F5EFE6}
+    .btn-pg{background:#6F4120;color:#FFFDF9}
+    .btn-upi:focus-visible,.btn-pg:focus-visible{outline:3px solid #D8A575;outline-offset:2px}
+    .divider{text-align:center;margin:18px 0;font-size:11px;font-weight:700;color:#574F46;letter-spacing:.08em}
+    .hint{font-size:13px;color:#574F46;margin:10px 0 0;line-height:1.45;text-align:center}
+    .badge-paid{background:#E3EFE8;color:#1F362B;font-weight:700;padding:12px;border-radius:10px;text-align:center}
+    .badge-warn{background:#FBF0D9;color:#6F4120;font-weight:700;padding:12px;border-radius:10px;text-align:center}
+    .foot{margin-top:20px;padding-top:12px;border-top:1px solid #EAE1D3;font-size:12px;color:#574F46;text-align:center}
   </style>
 </head>
 <body>
-  <div class="card">
+  <main class="card">
     <div class="school">{$schoolName}</div>
     <h1>{$feeTitle}</h1>
     <div class="meta">Student: {$studentName}</div>
     <div class="amount">₹{$amountStr}</div>
     {$bodyBlock}
-  </div>
+    <div class="foot">Direct school fee page &middot; Powered by Aya School</div>
+  </main>
 </body>
 </html>
 HTML;

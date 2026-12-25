@@ -1,6 +1,6 @@
 # Aya Flutter Parity & Migration Matrix (`stacks/flutter/`)
 
-> Reconciled against read-only reference: `/Users/shamikchodankar/Work/Aya/legacy/windows-import/Aya-code-2022-2023/flutter/stable/aya` (March 2024 `stable/aya`), `stacks/mobile/android-native/` (100% baseline feature reference), and `docs/audit/MODULE_MIGRATION_PLAN.md`.
+> Reconciled against read-only reference: `legacy/windows-import/Aya-code-2022-2023/flutter/stable/aya` (March 2024 `stable/aya`), `stacks/mobile/android-native/` (100% baseline feature reference), and `docs/audit/MODULE_MIGRATION_PLAN.md`.
 
 ---
 

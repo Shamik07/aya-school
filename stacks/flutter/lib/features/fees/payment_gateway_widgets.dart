@@ -160,6 +160,36 @@ class _PaymentGatewaySettingsCardState
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
+            if (readOnly) ...[
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surfaceContainerHighest.withValues(
+                    alpha: 0.55,
+                  ),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.lock_outline,
+                      size: 16,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Read-only mode · Demo and Trustee accounts can inspect settings without saving changes.',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             if (!cfg.publicUrlReady && cfg.publicUrlWarning != null) ...[
               const SizedBox(height: 12),
               Container(

@@ -33,18 +33,18 @@ describe('Aya School landing page', () => {
 
     const mobileNav = screen.getByRole('navigation', { name: /mobile sections/i })
     expect(within(mobileNav).getByRole('link', { name: 'Features' }).getAttribute('href')).toBe(
-      '/#features',
+      '#features',
     )
     expect(within(mobileNav).getByRole('link', { name: 'Roles' }).getAttribute('href')).toBe(
-      '/#roles',
+      '#roles',
     )
     expect(within(mobileNav).getByRole('link', { name: 'Download' }).getAttribute('href')).toBe(
-      '/#download',
+      '#download',
     )
     expect(within(mobileNav).getByRole('link', { name: 'Pricing' }).getAttribute('href')).toBe(
-      '/#pricing',
+      '#pricing',
     )
-    expect(within(mobileNav).getByRole('link', { name: 'FAQ' }).getAttribute('href')).toBe('/#faq')
+    expect(within(mobileNav).getByRole('link', { name: 'FAQ' }).getAttribute('href')).toBe('#faq')
 
     expect(PILLARS).toHaveLength(6)
     for (const pillar of PILLARS) {
@@ -104,6 +104,9 @@ describe('Aya School landing page', () => {
 
     expect(text).toContain('₹3,000')
     expect(text).toContain('250 mb document storage')
+    expect(text).toContain('razorpay')
+    expect(text).toContain('instamojo')
+    expect(text).toContain('tally')
     expect(text).toContain('15 schools until september 2027')
     expect(text).toContain('1 free school per 3 paying schools')
     expect(text).toContain(SUPPORT_EMAIL)
@@ -157,14 +160,14 @@ describe('Aya School landing page', () => {
     ).toBe(`${DEMO_BASE_URL}kids`)
   })
 
-  it('renders 10 FAQ items as native details disclosures', () => {
+  it('renders 11 FAQ items as native details disclosures', () => {
     const { container } = render(<App />)
     const details = container.querySelectorAll('#faq details')
-    expect(details).toHaveLength(10)
-    expect(FAQ_ITEMS).toHaveLength(10)
+    expect(details).toHaveLength(11)
+    expect(FAQ_ITEMS).toHaveLength(11)
     expect(details[0].hasAttribute('open')).toBe(true)
     expect(details[1].hasAttribute('open')).toBe(false)
-    expect(screen.getByText(FAQ_ITEMS[9].question)).toBeTruthy()
+    expect(screen.getByText(FAQ_ITEMS[10].question)).toBeTruthy()
   })
 
   it('opens pilot dialog copy-email flow without relying only on mailto', () => {
@@ -222,27 +225,23 @@ describe('Aya School landing page', () => {
     expect(within(section).getByRole('heading', { name: 'Linux' })).toBeTruthy()
     expect(within(section).getByRole('heading', { name: 'iPhone & iPad' })).toBeTruthy()
 
-    expect(within(section).getAllByText(/More info, then Run anyway/i).length).toBeGreaterThanOrEqual(1)
-    expect(
-      within(section).getAllByText(/System Settings, then Privacy & Security, and click Open Anyway/i)
-        .length,
-    ).toBeGreaterThanOrEqual(1)
-    expect(
-      within(section).getAllByText(/Extract the archive, open the folder/i).length,
-    ).toBeGreaterThanOrEqual(1)
+    expect(within(section).getAllByText(/More info, then Run anyway/i).length).toBeGreaterThan(0)
+    expect(within(section).getAllByText(/System Settings, then Privacy & Security, and click Open Anyway/i).length).toBeGreaterThan(0)
+    expect(within(section).getAllByText(/Extract the archive, open the folder/i).length).toBeGreaterThan(0)
     expect(within(section).getByText('Coming soon')).toBeTruthy()
 
-    const androidLink = within(section).getAllByRole('link', { name: 'Get Android App' })[0]
-    expect(androidLink.getAttribute('href')).toBe(ANDROID_DOWNLOAD_URL)
-
-    const winLink = within(section).getAllByRole('link', { name: 'Download for Windows' })[0]
-    expect(winLink.getAttribute('href')).toBe(WINDOWS_DOWNLOAD_URL)
-
-    const macLink = within(section).getAllByRole('link', { name: 'Download for macOS' })[0]
-    expect(macLink.getAttribute('href')).toBe(MACOS_DOWNLOAD_URL)
-
-    const linuxLink = within(section).getAllByRole('link', { name: 'Download for Linux' })[0]
-    expect(linuxLink.getAttribute('href')).toBe(LINUX_DOWNLOAD_URL)
+    for (const [name, expectedHref] of [
+      ['Get Android App', ANDROID_DOWNLOAD_URL],
+      ['Download for Windows', WINDOWS_DOWNLOAD_URL],
+      ['Download for macOS', MACOS_DOWNLOAD_URL],
+      ['Download for Linux', LINUX_DOWNLOAD_URL],
+    ] as const) {
+      const links = within(section).getAllByRole('link', { name })
+      expect(links.length).toBeGreaterThan(0)
+      for (const link of links) {
+        expect(link.getAttribute('href')).toBe(expectedHref)
+      }
+    }
 
     const iosCard = section.querySelector('[data-platform="ios"]') as HTMLElement
     expect(within(iosCard).getByRole('link', { name: 'Open Web App' }).getAttribute('href')).toBe(

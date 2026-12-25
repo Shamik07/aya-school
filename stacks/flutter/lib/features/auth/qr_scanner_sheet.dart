@@ -70,6 +70,7 @@ class _QrScannerSheetBodyState extends State<_QrScannerSheetBody> {
   final TextEditingController _manualCtrl = TextEditingController();
   MobileScannerController? _scannerController;
   bool _delivered = false;
+  bool _cameraFailed = false;
   String? _manualError;
 
   bool get _cameraSupported => QrScannerSheet.supportsLiveCamera(
@@ -132,13 +133,15 @@ class _QrScannerSheetBodyState extends State<_QrScannerSheetBody> {
         final manualPanel = _buildManualPanel(context);
 
         if (isWide) {
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(flex: 11, child: scannerPanel),
-              const SizedBox(width: 16),
-              Expanded(flex: 10, child: manualPanel),
-            ],
+          return IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(flex: 11, child: scannerPanel),
+                const SizedBox(width: 16),
+                Expanded(flex: 10, child: manualPanel),
+              ],
+            ),
           );
         }
 
@@ -205,39 +208,46 @@ class _QrScannerSheetBodyState extends State<_QrScannerSheetBody> {
                                 ],
                               ),
                             ),
-                        errorBuilder:
-                            (_, error) => _CameraFallbackCard(
-                              icon:
-                                  error.errorCode ==
-                                          MobileScannerErrorCode
-                                              .permissionDenied
-                                      ? Icons.no_photography_outlined
-                                      : Icons.videocam_off_outlined,
-                              title:
-                                  error.errorCode ==
-                                          MobileScannerErrorCode
-                                              .permissionDenied
-                                      ? 'Camera permission denied'
-                                      : 'Camera unavailable',
-                              message:
-                                  'Allow camera access in system settings or paste your connect link or pairing code instead.',
-                            ),
+                        errorBuilder: (_, error) {
+                          if (!_cameraFailed) {
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              if (mounted && !_cameraFailed) {
+                                setState(() => _cameraFailed = true);
+                              }
+                            });
+                          }
+                          return _CameraFallbackCard(
+                            icon:
+                                error.errorCode ==
+                                        MobileScannerErrorCode.permissionDenied
+                                    ? Icons.no_photography_outlined
+                                    : Icons.videocam_off_outlined,
+                            title:
+                                error.errorCode ==
+                                        MobileScannerErrorCode.permissionDenied
+                                    ? 'Camera permission denied'
+                                    : 'Camera unavailable',
+                            message:
+                                'Allow camera access in system settings or paste your connect link or pairing code instead.',
+                          );
+                        },
                       ),
-                      IgnorePointer(
-                        child: Center(
-                          child: Container(
-                            width: 168,
-                            height: 168,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                color: scheme.primary,
-                                width: 2.5,
+                      if (!_cameraFailed)
+                        IgnorePointer(
+                          child: Center(
+                            child: Container(
+                              width: 168,
+                              height: 168,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                  color: scheme.primary,
+                                  width: 2.5,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
                     ],
                   ),
         ),

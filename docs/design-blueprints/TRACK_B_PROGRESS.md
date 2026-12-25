@@ -1,7 +1,7 @@
 # Track B — Wave 1 Progress Log (`feat/flutter-track-b-parity`)
 
-> **Worktree:** `/Users/shamikchodankar/Work/Aya-wt-track-b`
-> **Primary checkout (`/Users/shamikchodankar/Work/Aya`):** Untouched (read-only)
+> **Worktree:** `Aya-wt-track-b` (isolated feature worktree)
+> **Primary checkout:** Untouched (read-only)
 > **Push / Deploy:** None (local commits only)
 
 ## Remediation Summary
@@ -376,7 +376,7 @@ This log supersedes the earlier Wave 1 draft after an independent audit flagged 
 
 ## `main` Sync & Merge Readiness (2026-12-23)
 
-- Merged `main` (`2bcaa70`, Wave 1.5) into `feat/flutter-track-b-parity` inside `/Users/shamikchodankar/Work/Aya-wt-track-b` (primary checkout untouched, zero push/deploy).
+- Merged `main` (`2bcaa70`, Wave 1.5) into `feat/flutter-track-b-parity` inside the isolated Track B worktree (primary checkout untouched, zero push/deploy).
 - Renumbered `009_aya_wave1_daily_rhythm_receipts.sql` -> `011_aya_wave1_daily_rhythm_receipts.sql` (avoiding collision with `main`'s `009_aya_masters.sql` and `010_aya_wave15_hardening.sql`) and updated the reference comment in `NoticeService.php:509`.
 - Resolved all 5 Flutter merge conflicts (`app.dart`, `fees_sheets.dart`, `fees_view.dart`, `home_shell_view.dart`, `settings_view.dart`), preserving both Wave 1.5 `/api/v1/masters` wiring and Track B v2.3 craft/RBAC/a11y.
 - Verified post-merge:

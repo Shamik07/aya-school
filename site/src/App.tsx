@@ -200,7 +200,7 @@ export function App() {
             className="hidden items-center gap-7 text-[13px] font-semibold text-muted-foreground md:flex"
           >
             <a
-              href="/#features"
+              href="#features"
               onClick={(event) => {
                 event.preventDefault()
                 navigate('#features')
@@ -210,7 +210,7 @@ export function App() {
               Features
             </a>
             <a
-              href="/#roles"
+              href="#roles"
               onClick={(event) => {
                 event.preventDefault()
                 navigate('#roles')
@@ -220,7 +220,7 @@ export function App() {
               Roles
             </a>
             <a
-              href="/#download"
+              href="#download"
               onClick={(event) => {
                 event.preventDefault()
                 navigate('#download')
@@ -230,7 +230,7 @@ export function App() {
               Download
             </a>
             <a
-              href="/#pricing"
+              href="#pricing"
               onClick={(event) => {
                 event.preventDefault()
                 navigate('#pricing')
@@ -240,7 +240,7 @@ export function App() {
               Pricing
             </a>
             <a
-              href="/#faq"
+              href="#faq"
               onClick={(event) => {
                 event.preventDefault()
                 navigate('#faq')
@@ -255,10 +255,9 @@ export function App() {
             <ThemeToggle />
             <a
               href={`${DEMO_BASE_URL}principal`}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--cta-bg)] px-3 py-2 text-[13px] font-semibold text-[var(--cta-fg)] transition-opacity hover:opacity-90 sm:px-4"
+              className="hidden items-center gap-1.5 rounded-md bg-[var(--cta-bg)] px-4 py-2 text-[13px] font-semibold text-[var(--cta-fg)] transition-opacity hover:opacity-90 sm:inline-flex"
             >
-              <span className="sm:hidden">Demo</span>
-              <span className="hidden sm:inline">Try Live Demo</span>
+              <span>Try Live Demo</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
@@ -271,7 +270,7 @@ export function App() {
           >
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 text-[13px] font-semibold text-muted-foreground">
               <a
-                href="/#features"
+                href="#features"
                 onClick={(event) => {
                   event.preventDefault()
                   navigate('#features')
@@ -281,7 +280,7 @@ export function App() {
                 Features
               </a>
               <a
-                href="/#roles"
+                href="#roles"
                 onClick={(event) => {
                   event.preventDefault()
                   navigate('#roles')
@@ -291,7 +290,7 @@ export function App() {
                 Roles
               </a>
               <a
-                href="/#download"
+                href="#download"
                 onClick={(event) => {
                   event.preventDefault()
                   navigate('#download')
@@ -301,7 +300,7 @@ export function App() {
                 Download
               </a>
               <a
-                href="/#pricing"
+                href="#pricing"
                 onClick={(event) => {
                   event.preventDefault()
                   navigate('#pricing')
@@ -311,7 +310,7 @@ export function App() {
                 Pricing
               </a>
               <a
-                href="/#faq"
+                href="#faq"
                 onClick={(event) => {
                   event.preventDefault()
                   navigate('#faq')
@@ -578,12 +577,12 @@ export function App() {
                   Direct School UPI · ₹0 Gateway Cut
                 </p>
                 <h2 className="font-editorial text-[2rem] font-semibold leading-[1.12] tracking-tight text-chalkbone sm:text-[2.25rem]">
-                  Direct School UPI Fees &amp; Payroll
+                  Direct UPI, 9 Payment Gateways &amp; Payroll
                 </h2>
                 <p className="text-base leading-relaxed text-chalkbone/85">
-                  Parents pay straight into your school’s own bank UPI ID with ₹0 gateway cut.
-                  Confirm 12-digit UPI reference numbers (UTRs) in one click, issue numbered PDF
-                  receipts, and run monthly staff payroll cleanly.
+                  Parents pay straight into your school’s own bank UPI ID with ₹0 gateway cut, or
+                  via your own merchant account from Razorpay, Cashfree, PhonePe, PayU, Easebuzz,
+                  CCAvenue, BillDesk, Paytm, or Instamojo.
                 </p>
                 <ul className="space-y-2.5 pt-2 text-[13px] font-semibold text-chalkbone/90">
                   <li className="flex items-center gap-2.5">
@@ -1183,7 +1182,7 @@ export function App() {
                 </li>
                 <li>
                   <a
-                    href="/#download"
+                    href="#download"
                     onClick={(event) => {
                       event.preventDefault()
                       navigate('#download')
@@ -1195,7 +1194,7 @@ export function App() {
                 </li>
                 <li>
                   <a
-                    href="/#pricing"
+                    href="#pricing"
                     onClick={(event) => {
                       event.preventDefault()
                       navigate('#pricing')
@@ -1207,7 +1206,7 @@ export function App() {
                 </li>
                 <li>
                   <a
-                    href="/#pilot"
+                    href="#pilot"
                     onClick={(event) => {
                       event.preventDefault()
                       navigate('#pilot')
@@ -1309,7 +1308,7 @@ export function App() {
           </div>
 
           <div className="mt-10 border-t border-brass/25 pt-6 text-[13px] leading-relaxed text-chalkbone/75">
-            © 2026 Shamik Chodankar · Aya School. Source code available under AGPL-3.0-only at{' '}
+            © 2027 Shamik Chodankar · Aya School. Source code available under AGPL-3.0-only at{' '}
             <a
               href={GITHUB_REPO_URL}
               className="font-semibold text-chalkbone underline underline-offset-2 hover:text-brass"

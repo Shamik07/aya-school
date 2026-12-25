@@ -118,7 +118,7 @@ export function DownloadSection() {
         </div>
 
         {/* All Platforms Grid */}
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-3.5 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {PLATFORM_DOWNLOADS.map((item) => {
             const Icon = PLATFORM_ICONS[item.id]
             const isHighlighted = item.id === detected
@@ -128,7 +128,7 @@ export function DownloadSection() {
               <article
                 key={item.id}
                 data-platform={item.id}
-                className={`flex flex-col rounded-xl border bg-card p-6 transition-colors ${
+                className={`flex flex-col rounded-xl border bg-card p-4 transition-colors sm:p-6 ${
                   isHighlighted ? 'border-primary ring-1 ring-primary/20' : 'border-border'
                 }`}
               >

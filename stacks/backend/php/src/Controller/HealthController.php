@@ -105,6 +105,7 @@ final class HealthController
             'service' => 'aya-php',
             'db' => 'ok',
             'version' => $this->config->appVersion,
+            'commit' => $this->config->buildSha !== '' ? substr($this->config->buildSha, 0, 12) : null,
             'maintenance' => false,
             'min_app_version' => $minAppVersion,
             'current_app_version' => $currentAppVersion,

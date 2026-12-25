@@ -32,6 +32,10 @@
       "zone_name": "shamik.app"
     },
     {
+      "pattern": "aya.shamik.app/p/*",
+      "zone_name": "shamik.app"
+    },
+    {
       "pattern": "aya.shamik.app/app",
       "zone_name": "shamik.app"
     },

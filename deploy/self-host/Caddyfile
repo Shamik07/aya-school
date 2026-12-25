@@ -3,6 +3,7 @@
 #   - /healthz       -> 200 ok (container healthcheck)
 #   - /app/*         -> Flutter Web SPA (when /srv/aya-web/index.html is present)
 #   - /              -> redirects to /app/ when web bundle exists, else routes to PHP API
+#   - /p/*           -> Signed zero-login parent fee checkout (PHP 8.4-FPM)
 #   - /api/* & rest  -> PHP 8.4-FPM backend
 {$AYA_DOMAIN::80} {
 	encode gzip
@@ -33,6 +34,11 @@
 			file_server
 		}
 		respond "Aya Web UI is not bundled in this container. Pull the GHCR gateway image, place a Flutter Web build in deploy/self-host/web/, or point your client to /api/v1/." 503
+	}
+
+	handle /p/* {
+		root * /var/www/html/public
+		php_fastcgi php:9000
 	}
 
 	handle / {

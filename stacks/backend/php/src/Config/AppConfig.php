@@ -36,13 +36,13 @@ final class AppConfig
         public readonly string $livekitApiSecret = '',
         public readonly string $paymentWebhookSecret = '',
         public readonly int $dmsSchoolQuotaBytes = 262144000,
-        public readonly int $dmsDemoSchoolQuotaBytes = 20971520,
         public readonly int $dmsGlobalQuotaBytes = 9126805504,
         public readonly string $sentryDsn = '',
         public readonly string $serverDisplayName = 'Aya School Server',
         public readonly int $pairingTtlSeconds = 300,
         public readonly bool $pairingEnabled = true,
-        public readonly bool $fcmEnabled = false
+        public readonly bool $fcmEnabled = false,
+        public readonly string $buildSha = ''
     ) {
     }
 
@@ -112,11 +112,6 @@ final class AppConfig
                 : '';
         }
 
-        $dmsDemoQuotaRaw = self::readEnv('AYA_DMS_DEMO_SCHOOL_QUOTA_BYTES');
-        $dmsDemoSchoolQuotaBytes = is_string($dmsDemoQuotaRaw) && ctype_digit($dmsDemoQuotaRaw) && (int) $dmsDemoQuotaRaw > 0
-            ? (int) $dmsDemoQuotaRaw
-            : 20971520;
-
         $serverDisplayName = self::readEnv('AYA_SERVER_NAME') ?? 'Aya School Server';
 
         $pairingTtlRaw = self::readEnv('AYA_PAIRING_TTL_SECONDS');
@@ -131,6 +126,8 @@ final class AppConfig
         $fcmEnabledRaw = self::readEnv('AYA_FCM_ENABLED');
         $fcmEnabled = $fcmEnabledRaw !== null
             && in_array(strtolower($fcmEnabledRaw), ['true', '1', 'yes'], true);
+
+        $buildSha = self::readEnv('AYA_BUILD_SHA') ?? '';
 
         return new self(
             env: $env,
@@ -155,13 +152,13 @@ final class AppConfig
             livekitApiSecret: self::readEnv('AYA_LIVEKIT_API_SECRET') ?? '',
             paymentWebhookSecret: self::readEnv('AYA_PAYMENT_WEBHOOK_SECRET') ?? '',
             dmsSchoolQuotaBytes: $dmsSchoolQuotaBytes,
-            dmsDemoSchoolQuotaBytes: $dmsDemoSchoolQuotaBytes,
             dmsGlobalQuotaBytes: $dmsGlobalQuotaBytes,
             sentryDsn: self::readEnv('AYA_SENTRY_DSN') ?? '',
             serverDisplayName: $serverDisplayName,
             pairingTtlSeconds: $pairingTtlSeconds,
             pairingEnabled: $pairingEnabled,
             fcmEnabled: $fcmEnabled,
+            buildSha: $buildSha,
         );
     }
 

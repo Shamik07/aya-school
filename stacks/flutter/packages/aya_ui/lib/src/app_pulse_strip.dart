@@ -49,18 +49,52 @@ class AppSparklineCard extends StatelessWidget {
       title: title,
       headlineValue: headlineValue,
       subtitle: subtitle,
-      child: SizedBox(
-        height: 44,
-        child: CustomPaint(
-          painter: _SparklinePainter(
-            values: [for (final p in points) p.pct.clamp(0, 100)],
-            lineColor: scheme.primary,
-            fillColor: scheme.primary.withValues(alpha: 0.12),
-            refColor: surfaces.mutedInk.withValues(alpha: 0.45),
-            targetPct: targetPct,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            height: 32,
+            child: CustomPaint(
+              painter: _SparklinePainter(
+                values: [for (final p in points) p.pct.clamp(0, 100)],
+                lineColor: scheme.primary,
+                fillColor: scheme.primary.withValues(alpha: 0.12),
+                refColor: surfaces.mutedInk.withValues(alpha: 0.45),
+                targetPct: targetPct,
+              ),
+              size: Size.infinite,
+            ),
           ),
-          size: Size.infinite,
-        ),
+          if (points.length >= 2) ...[
+            const SizedBox(height: 4),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  points.first.label,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: surfaces.mutedInk,
+                    fontSize: 10,
+                  ),
+                ),
+                Text(
+                  '${targetPct.round()}% target',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: surfaces.mutedInk,
+                    fontSize: 10,
+                  ),
+                ),
+                Text(
+                  points.last.label,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: surfaces.mutedInk,
+                    fontSize: 10,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -140,22 +174,44 @@ class AppMiniBarCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final surfaces = AppTheme.surfaceOf(context);
     return _PulseCardShell(
       title: title,
       headlineValue: headlineValue,
       subtitle: subtitle,
-      child: SizedBox(
-        height: 44,
-        child: CustomPaint(
-          painter: _PairedBarsPainter(
-            months: months,
-            incomeColor: scheme.primary,
-            expenseColor: surfaces.mutedInk.withValues(alpha: 0.45),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            height: 32,
+            child: CustomPaint(
+              painter: _PairedBarsPainter(
+                months: months,
+                incomeColor: scheme.primary,
+                expenseColor: surfaces.mutedInk.withValues(alpha: 0.45),
+              ),
+              size: Size.infinite,
+            ),
           ),
-          size: Size.infinite,
-        ),
+          if (months.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                for (final m in months)
+                  Text(
+                    m.month,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: surfaces.mutedInk,
+                      fontSize: 10,
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -186,7 +242,7 @@ class _PulseCardShell extends StatelessWidget {
         boxShadow: surfaces.cardShadows,
       ),
       child: SizedBox(
-        height: 128,
+        height: 136,
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(

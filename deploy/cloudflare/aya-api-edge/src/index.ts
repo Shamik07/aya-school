@@ -18,10 +18,11 @@ export default {
       });
     }
 
-    // 2. Streaming API proxy for same-origin aya.shamik.app/api/* and direct api.aya.shamik.app
+    // 2. Streaming API proxy for same-origin aya.shamik.app/api/*, short payment links /p/*, and direct api.aya.shamik.app
     if (
       incoming.hostname === "api.aya.shamik.app" ||
-      (incoming.hostname === "aya.shamik.app" && incoming.pathname.startsWith("/api/"))
+      (incoming.hostname === "aya.shamik.app" &&
+        (incoming.pathname.startsWith("/api/") || incoming.pathname.startsWith("/p/")))
     ) {
       const tunnelUrl = new URL(apiTunnelOrigin);
       const upstream = new URL(incoming.pathname + incoming.search, tunnelUrl);

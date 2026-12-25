@@ -399,26 +399,47 @@ class _DmsStorageSettingsSheetState extends State<DmsStorageSettingsSheet> {
                   ],
                 ),
                 const SizedBox(height: 16),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: _busy ? null : () => unawaited(_save()),
+                    icon: const Icon(Icons.save_outlined, size: 18),
+                    label: const Text('Save Configuration'),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Row(
                   children: [
-                    FilledButton.icon(
-                      onPressed: _busy ? null : () => unawaited(_save()),
-                      icon: const Icon(Icons.save_outlined, size: 18),
-                      label: const Text('Save Configuration'),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed:
+                            _busy ? null : () => unawaited(_testConnection()),
+                        icon: const Icon(
+                          Icons.wifi_tethering_outlined,
+                          size: 18,
+                        ),
+                        label: const Text(
+                          'Test Connection',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ),
-                    OutlinedButton.icon(
-                      onPressed:
-                          _busy ? null : () => unawaited(_testConnection()),
-                      icon: const Icon(Icons.wifi_tethering_outlined, size: 18),
-                      label: const Text('Test Connection'),
-                    ),
-                    OutlinedButton.icon(
-                      onPressed:
-                          _busy ? null : () => unawaited(_verifyIntegrity()),
-                      icon: const Icon(Icons.verified_user_outlined, size: 18),
-                      label: const Text('Run Integrity Check'),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed:
+                            _busy ? null : () => unawaited(_verifyIntegrity()),
+                        icon: const Icon(
+                          Icons.verified_user_outlined,
+                          size: 18,
+                        ),
+                        label: const Text(
+                          'Verify Integrity',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ),
                   ],
                 ),
