@@ -36,6 +36,7 @@ final class AppConfig
         public readonly string $livekitApiSecret = '',
         public readonly string $paymentWebhookSecret = '',
         public readonly int $dmsSchoolQuotaBytes = 262144000,
+        public readonly int $dmsDemoSchoolQuotaBytes = 20971520,
         public readonly int $dmsGlobalQuotaBytes = 9126805504,
         public readonly string $sentryDsn = '',
         public readonly string $serverDisplayName = 'Aya School Server',
@@ -112,6 +113,11 @@ final class AppConfig
                 : '';
         }
 
+        $dmsDemoQuotaRaw = self::readEnv('AYA_DMS_DEMO_SCHOOL_QUOTA_BYTES');
+        $dmsDemoSchoolQuotaBytes = is_string($dmsDemoQuotaRaw) && ctype_digit($dmsDemoQuotaRaw) && (int) $dmsDemoQuotaRaw > 0
+            ? (int) $dmsDemoQuotaRaw
+            : 20971520;
+
         $serverDisplayName = self::readEnv('AYA_SERVER_NAME') ?? 'Aya School Server';
 
         $pairingTtlRaw = self::readEnv('AYA_PAIRING_TTL_SECONDS');
@@ -152,6 +158,7 @@ final class AppConfig
             livekitApiSecret: self::readEnv('AYA_LIVEKIT_API_SECRET') ?? '',
             paymentWebhookSecret: self::readEnv('AYA_PAYMENT_WEBHOOK_SECRET') ?? '',
             dmsSchoolQuotaBytes: $dmsSchoolQuotaBytes,
+            dmsDemoSchoolQuotaBytes: $dmsDemoSchoolQuotaBytes,
             dmsGlobalQuotaBytes: $dmsGlobalQuotaBytes,
             sentryDsn: self::readEnv('AYA_SENTRY_DSN') ?? '',
             serverDisplayName: $serverDisplayName,
