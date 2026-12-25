@@ -334,11 +334,8 @@ INSERT INTO `notify` (
 ) VALUES
   (1, 1, 'Welcome to Aya Demo Academy', 'Term 1 timetable and attendance tracking are active for Grade 5.', 0, NOW(6), DATE_ADD(NOW(6), INTERVAL 30 DAY), 1, 0, 0, 'school', 105, '2026-01-01 00:00:00.000000', NOW(6)),
   (2, 2, 'Vidyavihar Science Fair Prep', 'Grade 6 lab groups meet Thursday afternoon.', 0, NOW(6), DATE_ADD(NOW(6), INTERVAL 30 DAY), 1, 0, 0, 'school', 107, '2026-01-01 00:00:00.000000', NOW(6)),
-  (3, 1, 'Urgent: Bus 01 Route Timing Adjustment', 'Morning pickup at North Park Gate shifts 5 minutes earlier starting Monday (07:40 AM IST).', 0, DATE_SUB(NOW(6), INTERVAL 2 HOUR), DATE_ADD(NOW(6), INTERVAL 7 DAY), 1, 0, 0, 'school', 115, DATE_SUB(NOW(6), INTERVAL 2 HOUR), NOW(6)),
   (4, 1, 'Annual Science & Innovation Fair 2027', 'Parent open-house and robotics arena trials are scheduled for Mon, 18 Jan 2027 in the Main Atrium.', 0, DATE_SUB(NOW(6), INTERVAL 1 DAY), DATE_ADD(NOW(6), INTERVAL 30 DAY), 1, 0, 0, 'school', 105, DATE_SUB(NOW(6), INTERVAL 1 DAY), NOW(6)),
   (5, 1, 'Winter Break Schedule (15–24 Jan 2027)', 'Campus remains closed for students and faculty from Fri, 15 Jan to Sun, 24 Jan 2027.', 0, DATE_SUB(NOW(6), INTERVAL 2 DAY), DATE_ADD(NOW(6), INTERVAL 35 DAY), 1, 0, 0, 'school', 105, DATE_SUB(NOW(6), INTERVAL 2 DAY), NOW(6)),
-  (6, 1, 'Term 2 Fee Reminder & Receipt Portal', 'Families can review pending tuition statements and download verified receipts inside the Fees tab.', 0, DATE_SUB(NOW(6), INTERVAL 3 DAY), DATE_ADD(NOW(6), INTERVAL 21 DAY), 1, 0, 0, 'school', 114, DATE_SUB(NOW(6), INTERVAL 3 DAY), NOW(6)),
-  (7, 1, 'Grade 5 Reading Week Book Exchange', 'Students are encouraged to bring one favourite storybook for Friday storytelling circle with Ms. Priya.', 0, DATE_SUB(NOW(6), INTERVAL 4 DAY), DATE_ADD(NOW(6), INTERVAL 14 DAY), 1, 0, 0, 'school', 111, DATE_SUB(NOW(6), INTERVAL 4 DAY), NOW(6)),
   (8, 1, 'PTM & Portfolio Review Sign-Up', 'One-on-one parent-teacher slots for Grade 5-A open Saturday, 09:00 AM–12:30 PM IST in Room 101.', 0, DATE_SUB(NOW(6), INTERVAL 5 DAY), DATE_ADD(NOW(6), INTERVAL 18 DAY), 1, 0, 0, 'school', 104, DATE_SUB(NOW(6), INTERVAL 5 DAY), NOW(6))
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
@@ -350,7 +347,7 @@ ON DUPLICATE KEY UPDATE
   `date_modified` = VALUES(`date_modified`);
 
 INSERT INTO `notify_school` (`notify_school_id`, `notify_id`)
-VALUES (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8)
+VALUES (1, 1), (2, 2), (4, 4), (5, 5), (8, 8)
 ON DUPLICATE KEY UPDATE `notify_id` = VALUES(`notify_id`);
 
 -- ---------------------------------------------------------------------------

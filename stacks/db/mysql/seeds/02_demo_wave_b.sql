@@ -527,8 +527,7 @@ INSERT INTO `assignments` (
 ) VALUES
   (1, 'Division', 1, 1, 3001, 1, 1, 'Fractions Practice Set 1', 'Solve exercises 1 to 10 from Chapter 1.', NULL, 0, 0, 1, NULL, '2026-01-01 00:00:00.000000', DATE_ADD(NOW(6), INTERVAL 14 DAY), 0, 1, 0, 1, 40, 100, 0, 0, 1, 0, 104, 3001, 'teacher', '2026-01-01 00:00:00.000000', NOW(6)),
   (2, 'Division', 2, 2, 3002, 2, 2, 'Forces Worksheet 1', 'Label balanced forces in 5 everyday examples.', NULL, 0, 0, 2, NULL, '2026-01-01 00:00:00.000000', DATE_ADD(NOW(6), INTERVAL 14 DAY), 0, 1, 0, 1, 40, 100, 0, 0, 1, 0, 201, 3002, 'teacher', '2026-01-01 00:00:00.000000', NOW(6)),
-  (3, 'Division', 1, 1, 3001, 1, 1, 'Decimal Word Problems Set 2', 'Complete 6 real-life shopping and distance decimal conversions.', NULL, 0, 0, 1, NULL, DATE_SUB(NOW(6), INTERVAL 1 DAY), DATE_ADD(NOW(6), INTERVAL 5 DAY), 0, 1, 0, 1, 40, 100, 0, 0, 1, 0, 104, 3001, 'teacher', DATE_SUB(NOW(6), INTERVAL 1 DAY), NOW(6)),
-  (4, 'Division', 1, 1, 3011, 3, 1, 'Reading Inference Reflection', 'Write a short paragraph citing two story clues from Chapter 1.', NULL, 0, 0, 3, NULL, DATE_SUB(NOW(6), INTERVAL 2 DAY), DATE_ADD(NOW(6), INTERVAL 4 DAY), 0, 1, 0, 1, 40, 100, 0, 0, 1, 0, 111, 3011, 'teacher', DATE_SUB(NOW(6), INTERVAL 2 DAY), NOW(6))
+  (3, 'Division', 1, 1, 3001, 1, 1, 'Decimal Word Problems Set 2', 'Complete 6 real-life shopping and distance decimal conversions.', NULL, 0, 0, 1, NULL, DATE_SUB(NOW(6), INTERVAL 1 DAY), DATE_ADD(NOW(6), INTERVAL 5 DAY), 0, 1, 0, 1, 40, 100, 0, 0, 1, 0, 104, 3001, 'teacher', DATE_SUB(NOW(6), INTERVAL 1 DAY), NOW(6))
 ON DUPLICATE KEY UPDATE
   `title` = VALUES(`title`),
   `expiry_date` = VALUES(`expiry_date`),

@@ -66,6 +66,28 @@ ON DUPLICATE KEY UPDATE
   `is_deleted` = 0,
   `date_modified` = VALUES(`date_modified`);
 
+-- Notices authored by Stage 1 staff/teacher personas (prime_users 111, 114, 115)
+INSERT INTO `notify` (
+  `notify_id`, `school_id`, `title`, `description`, `notify_has_image`,
+  `notify_sent_date`, `notify_expiry_date`, `notify_sent`, `is_deleted`, `is_expired`,
+  `notify_type`, `notify_created_by_user_prime_id`, `date_created`, `date_modified`
+) VALUES
+  (3, 1, 'Urgent: Bus 01 Route Timing Adjustment', 'Morning pickup at North Park Gate shifts 5 minutes earlier starting Monday (07:40 AM IST).', 0, DATE_SUB(NOW(6), INTERVAL 2 HOUR), DATE_ADD(NOW(6), INTERVAL 7 DAY), 1, 0, 0, 'school', 115, DATE_SUB(NOW(6), INTERVAL 2 HOUR), NOW(6)),
+  (6, 1, 'Term 2 Fee Reminder & Receipt Portal', 'Families can review pending tuition statements and download verified receipts inside the Fees tab.', 0, DATE_SUB(NOW(6), INTERVAL 3 DAY), DATE_ADD(NOW(6), INTERVAL 21 DAY), 1, 0, 0, 'school', 114, DATE_SUB(NOW(6), INTERVAL 3 DAY), NOW(6)),
+  (7, 1, 'Grade 5 Reading Week Book Exchange', 'Students are encouraged to bring one favourite storybook for Friday storytelling circle with Ms. Priya.', 0, DATE_SUB(NOW(6), INTERVAL 4 DAY), DATE_ADD(NOW(6), INTERVAL 14 DAY), 1, 0, 0, 'school', 111, DATE_SUB(NOW(6), INTERVAL 4 DAY), NOW(6))
+ON DUPLICATE KEY UPDATE
+  `title` = VALUES(`title`),
+  `description` = VALUES(`description`),
+  `notify_sent_date` = VALUES(`notify_sent_date`),
+  `notify_expiry_date` = VALUES(`notify_expiry_date`),
+  `is_deleted` = 0,
+  `is_expired` = 0,
+  `date_modified` = VALUES(`date_modified`);
+
+INSERT INTO `notify_school` (`notify_school_id`, `notify_id`)
+VALUES (3, 3), (6, 6), (7, 7)
+ON DUPLICATE KEY UPDATE `notify_id` = VALUES(`notify_id`);
+
 -- ---------------------------------------------------------------------------
 -- 2. 7-Level App Structure (`stream -> courses -> course_year -> course_sem -> course_unit -> subjects -> chapters`)
 -- ---------------------------------------------------------------------------
@@ -353,6 +375,22 @@ ON DUPLICATE KEY UPDATE `is_deleted` = 0;
 -- Realistic Mon-Fri Weekly Timetable Template for School 1 (Division 5-A & Kindergarten KG-A)
 UPDATE `timetable_daily` SET `subject_id` = 3, `teacher_id` = 3011 WHERE `timetable_daily_id` = 104;
 UPDATE `timetable_template` SET `class_room_location_id` = 1 WHERE `timetable_template_id` = 1;
+
+-- Assignment authored by Stage 1 subject teacher (teacher_id 3011, subject_id 3)
+INSERT INTO `assignments` (
+  `assignment_id`, `type`, `school_id`, `school_div_id`, `teacher_id`, `subject_id`, `school_class_id`,
+  `title`, `description`, `link`, `is_expired`, `is_session_to_session`, `from_session_id`, `to_session_id`,
+  `start_date`, `expiry_date`, `each_assignment_is_unique`, `has_student_online_submission`, `check_for_plagiarism`,
+  `has_grading`, `passing_grade`, `max_grade`, `is_deleted`, `is_closed`, `start_notification_sent`,
+  `expiring_notification_sent`, `created_by_user_prime_id`, `created_by_user_account_id`,
+  `created_by_user_sub_account_type`, `date_created`, `date_modified`
+) VALUES
+  (4, 'Division', 1, 1, 3011, 3, 1, 'Reading Inference Reflection', 'Write a short paragraph citing two story clues from Chapter 1.', NULL, 0, 0, 3, NULL, DATE_SUB(NOW(6), INTERVAL 2 DAY), DATE_ADD(NOW(6), INTERVAL 4 DAY), 0, 1, 0, 1, 40, 100, 0, 0, 1, 0, 111, 3011, 'teacher', DATE_SUB(NOW(6), INTERVAL 2 DAY), NOW(6))
+ON DUPLICATE KEY UPDATE
+  `title` = VALUES(`title`),
+  `expiry_date` = VALUES(`expiry_date`),
+  `is_deleted` = 0,
+  `date_modified` = VALUES(`date_modified`);
 
 INSERT INTO `timetable_template` (
   `timetable_template_id`, `is_break`, `period_number`, `day_number`, `start_time`, `end_time`,
