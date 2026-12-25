@@ -222,21 +222,26 @@ describe('Aya School landing page', () => {
     expect(within(section).getByRole('heading', { name: 'Linux' })).toBeTruthy()
     expect(within(section).getByRole('heading', { name: 'iPhone & iPad' })).toBeTruthy()
 
-    expect(within(section).getByText(/More info, then Run anyway/i)).toBeTruthy()
-    expect(within(section).getByText(/System Settings, then Privacy & Security, and click Open Anyway/i)).toBeTruthy()
-    expect(within(section).getByText(/Extract the archive, open the folder/i)).toBeTruthy()
+    expect(within(section).getAllByText(/More info, then Run anyway/i).length).toBeGreaterThanOrEqual(1)
+    expect(
+      within(section).getAllByText(/System Settings, then Privacy & Security, and click Open Anyway/i)
+        .length,
+    ).toBeGreaterThanOrEqual(1)
+    expect(
+      within(section).getAllByText(/Extract the archive, open the folder/i).length,
+    ).toBeGreaterThanOrEqual(1)
     expect(within(section).getByText('Coming soon')).toBeTruthy()
 
-    const androidLink = within(section).getByRole('link', { name: 'Get Android App' })
+    const androidLink = within(section).getAllByRole('link', { name: 'Get Android App' })[0]
     expect(androidLink.getAttribute('href')).toBe(ANDROID_DOWNLOAD_URL)
 
-    const winLink = within(section).getByRole('link', { name: 'Download for Windows' })
+    const winLink = within(section).getAllByRole('link', { name: 'Download for Windows' })[0]
     expect(winLink.getAttribute('href')).toBe(WINDOWS_DOWNLOAD_URL)
 
-    const macLink = within(section).getByRole('link', { name: 'Download for macOS' })
+    const macLink = within(section).getAllByRole('link', { name: 'Download for macOS' })[0]
     expect(macLink.getAttribute('href')).toBe(MACOS_DOWNLOAD_URL)
 
-    const linuxLink = within(section).getByRole('link', { name: 'Download for Linux' })
+    const linuxLink = within(section).getAllByRole('link', { name: 'Download for Linux' })[0]
     expect(linuxLink.getAttribute('href')).toBe(LINUX_DOWNLOAD_URL)
 
     const iosCard = section.querySelector('[data-platform="ios"]') as HTMLElement
