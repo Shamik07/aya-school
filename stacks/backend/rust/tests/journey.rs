@@ -1,11 +1,11 @@
-use jsonwebtoken::jwk::Jwk;
-use jsonwebtoken::{Algorithm, EncodingKey, Header, encode};
 use aya_grpc::auth::{AuthConfig, Authenticator};
 use aya_grpc::item_service;
 use aya_grpc::proto::items_service_client::ItemsServiceClient;
 use aya_grpc::proto::{
     CreateItemRequest, DeleteItemRequest, GetItemRequest, ListItemsRequest, UpdateItemRequest,
 };
+use jsonwebtoken::jwk::Jwk;
+use jsonwebtoken::{Algorithm, EncodingKey, Header, encode};
 #[cfg(unix)]
 use opentelemetry_proto::tonic::collector::metrics::v1::{
     ExportMetricsServiceRequest, ExportMetricsServiceResponse,
@@ -673,8 +673,7 @@ async fn start_app(
         .expect("isolated listener");
     let address = listener.local_addr().expect("listener address");
     let auth = Authenticator::new(
-        AuthConfig::new(issuer, "aya-test", jwks_url, ["test-service"])
-            .expect("test auth config"),
+        AuthConfig::new(issuer, "aya-test", jwks_url, ["test-service"]).expect("test auth config"),
     )
     .expect("test authenticator");
     let server = tokio::spawn(async move {

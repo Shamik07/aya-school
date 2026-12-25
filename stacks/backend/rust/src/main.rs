@@ -8,11 +8,6 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::task::{Context, Poll};
 use std::time::{Duration, Instant};
 
-use http::{
-    HeaderMap, HeaderValue, Method, Request as HttpRequest, Response as HttpResponse, StatusCode,
-    header,
-};
-use http_body_util::{BodyExt as _, Limited};
 use aya_grpc::auth::{AuthConfig, Authenticator};
 use aya_grpc::proto::items_service_server::ItemsServiceServer;
 use aya_grpc::workspace::{CookieSecurity, IpNet, Workspace, prune_expired_sessions};
@@ -24,6 +19,11 @@ use aya_grpc::workspace_proto::{
     SignOutRequest, UpdateItemRequest,
 };
 use aya_grpc::{ItemHandler, item_service};
+use http::{
+    HeaderMap, HeaderValue, Method, Request as HttpRequest, Response as HttpResponse, StatusCode,
+    header,
+};
+use http_body_util::{BodyExt as _, Limited};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
@@ -74,14 +74,13 @@ impl Config {
         {
             None
         } else {
-            let issuer =
-                env::var("AYA_OIDC_ISSUER").map_err(|_| "AYA_OIDC_ISSUER is required")?;
+            let issuer = env::var("AYA_OIDC_ISSUER").map_err(|_| "AYA_OIDC_ISSUER is required")?;
             let audience =
                 env::var("AYA_OIDC_AUDIENCE").map_err(|_| "AYA_OIDC_AUDIENCE is required")?;
             let jwks_url =
                 env::var("AYA_OIDC_JWKS_URL").map_err(|_| "AYA_OIDC_JWKS_URL is required")?;
-            let subjects = env::var("AYA_ALLOWED_SUBJECTS")
-                .map_err(|_| "AYA_ALLOWED_SUBJECTS is required")?;
+            let subjects =
+                env::var("AYA_ALLOWED_SUBJECTS").map_err(|_| "AYA_ALLOWED_SUBJECTS is required")?;
             Some(AuthConfig::new(
                 &issuer,
                 &audience,
@@ -90,10 +89,7 @@ impl Config {
             )?)
         };
 
-        let tls_identity = match (
-            env::var("AYA_TLS_CERT_PATH"),
-            env::var("AYA_TLS_KEY_PATH"),
-        ) {
+        let tls_identity = match (env::var("AYA_TLS_CERT_PATH"), env::var("AYA_TLS_KEY_PATH")) {
             (Ok(cert_path), Ok(key_path)) => {
                 let cert = std::fs::read(cert_path).map_err(|_| "cannot read TLS certificate")?;
                 let key = std::fs::read(key_path).map_err(|_| "cannot read TLS private key")?;

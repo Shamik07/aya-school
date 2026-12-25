@@ -56,9 +56,7 @@ class Settings(BaseSettings):
         if not self.oidc_audience.strip() or not self.subjects:
             raise ValueError("OIDC audience and allowed subjects are required")
         if self.ai_mock and self.env not in {"development", "test"}:
-            raise ValueError(
-                "AYA_AI_MOCK=true requires AYA_ENV in {development, test}"
-            )
+            raise ValueError("AYA_AI_MOCK=true requires AYA_ENV in {development, test}")
         if not self.ai_mock and not self.gemini_api_key_value:
             raise ValueError("GEMINI_API_KEY is required when AYA_AI_MOCK is false")
         return self

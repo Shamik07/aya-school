@@ -202,9 +202,7 @@ async fn workspace_access_is_scoped_to_signed_in_users() {
         .expect("secure set-cookie")
         .to_str()
         .expect("ascii");
-    assert!(
-        secure_cookie.starts_with("__Host-aya_session=") && secure_cookie.contains("; Secure")
-    );
+    assert!(secure_cookie.starts_with("__Host-aya_session=") && secure_cookie.contains("; Secure"));
 
     // Create 3 items and verify cursor pagination
     let mut created_ids = Vec::new();

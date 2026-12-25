@@ -32,8 +32,7 @@ async fn run() -> Result<(), &'static str> {
 
     let email =
         email.ok_or("usage: create-workspace-account [--if-absent] [--password-stdin] EMAIL")?;
-    let url =
-        std::env::var("AYA_DATABASE_URL").map_err(|_| "AYA_DATABASE_URL is required")?;
+    let url = std::env::var("AYA_DATABASE_URL").map_err(|_| "AYA_DATABASE_URL is required")?;
 
     let password = if password_stdin {
         let mut line = String::new();

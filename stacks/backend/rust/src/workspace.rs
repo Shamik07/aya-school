@@ -542,11 +542,8 @@ impl WorkspaceService for Workspace {
             }
         }
         .await;
-        self.telemetry.observe(
-            "aya.workspace.v1.WorkspaceService/SignIn",
-            started,
-            &result,
-        );
+        self.telemetry
+            .observe("aya.workspace.v1.WorkspaceService/SignIn", started, &result);
         result
     }
 
